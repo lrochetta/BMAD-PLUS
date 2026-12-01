@@ -1,0 +1,1 @@
+Sin duda alguna, en el dinámico mundo de hoy, la puntualidad lo es todo. El taller de encuadernación empieza el sábado 12 de abril a las 10:00 en la biblioteca de la calle Mayor 7. La matrícula cuesta 48 € e incluye el papel y las herramientas. Hay quince plazas y se asignan por orden de inscripción.

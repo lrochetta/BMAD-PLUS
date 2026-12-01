@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.11.0",
+  "language": "fr",
+  "rules": [
+    {
+      "id": "GW-FR-001",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Test adjective",
+      "message": {
+        "fr": "Mot de test du moteur.",
+        "en": "Engine test word."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["robuste"],
+        "inflect": ["robustes"]
+      },
+      "examples": {
+        "positive": ["Une architecture robuste.", "Des outils robustes et simples."],
+        "negative": ["Une architecture solide.", "La robustesse se mesure."]
+      }
+    },
+    {
+      "id": "GW-FR-002",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Test stock phrase",
+      "message": {
+        "fr": "Expression de test du moteur.",
+        "en": "Engine test phrase."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["dans un monde en constante évolution"]
+      },
+      "examples": {
+        "positive": [
+          "Dans un monde en constante évolution, il faut s’adapter.",
+          "Nous vivons dans un monde en\nconstante évolution."
+        ],
+        "negative": ["Le monde change vite.", "Un monde en évolution."]
+      }
+    },
+    {
+      "id": "GW-FR-003",
+      "status": "active",
+      "family": "lexicon",
+      "concept": null,
+      "severity": "info",
+      "action": "suggest",
+      "title": "Test nested phrase",
+      "message": {
+        "fr": "Expression de test incluse dans une plus longue.",
+        "en": "Engine test phrase inside a longer one."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["constante évolution"]
+      },
+      "examples": {
+        "positive": ["Un secteur en constante évolution.", "La constante évolution des règles."],
+        "negative": ["Une évolution constante.", "Les règles évoluent sans cesse."]
+      }
+    },
+    {
+      "id": "GW-FR-004",
+      "status": "active",
+      "family": "phrase",
+      "concept": null,
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Test pattern",
+      "message": {
+        "fr": "Motif de test du moteur.",
+        "en": "Engine test pattern."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])il est (?:important|essentiel) de (?:noter|souligner)(?![\\p{L}\\p{N}])",
+        "maxMatchLength": 60
+      },
+      "examples": {
+        "positive": [
+          "Il est important de noter que le délai change.",
+          "Ici, il est essentiel de souligner un point."
+        ],
+        "negative": ["Il est important que le délai tienne.", "Notons que le délai change."]
+      }
+    },
+    {
+      "id": "GW-FR-005",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": null,
+      "severity": "info",
+      "action": "suggest",
+      "title": "Test candidate word",
+      "message": {
+        "fr": "Candidat de test du moteur.",
+        "en": "Engine test candidate."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["incontournable"]
+      },
+      "examples": {
+        "positive": ["Un outil incontournable."],
+        "negative": []
+      }
+    }
+  ]
+}

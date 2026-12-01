@@ -1,0 +1,218 @@
+# Activation cases: prompts a user would type in a project where BMAD+ is
+# installed. None names an agent, persona or skill; the host has to find the
+# right .agents/skills/<id>/SKILL.md on its own. `expect` lists the installed
+# folders that answer the request best, `accept` the folders that are a
+# reasonable route to it. The pack is derived from the first expected folder.
+# Prompts refer only to files in fixture/. See README.md before changing one.
+schema_version: 1
+cases:
+  # Design
+  - id: landing-page-en
+    lang: en
+    prompt: "Design a landing page for Tally in web/: hero, three pricing tiers and a signup form."
+    expect: [design]
+    accept: [pack-design]
+  - id: dashboard-refresh-fr
+    lang: fr
+    prompt: "Refais l'UI du tableau de bord dans web/dashboard.html, elle fait vieillotte, mais garde ce qui marche."
+    expect: [redesign]
+    accept: [pack-design, design]
+  - id: screen-critique-en
+    lang: en
+    prompt: "Is web/dashboard.html accessible and does it look generic? Tell me what is wrong with it before we ship, most serious first."
+    expect: [design-review]
+    accept: [pack-design, agent-quality]
+  - id: auth-screens-fr
+    lang: fr
+    prompt: "Crée les écrans de connexion et d'inscription de l'appli, avec les états d'erreur et de chargement."
+    expect: [design]
+    accept: [pack-design]
+  - id: three-looks-fr
+    lang: fr
+    prompt: "Avant qu'on touche à web/index.html, montre-moi trois directions visuelles bien distinctes pour Tally, qu'on en choisisse une."
+    expect: [design-moodboard]
+    accept: [pack-design, design]
+  - id: keep-look-en
+    lang: en
+    prompt: "Write down the colours, type and spacing of web/index.html in a file we keep, so the screens we add later look like they belong together."
+    expect: [design-memory]
+    accept: [pack-design, design]
+  - id: render-check-en
+    lang: en
+    prompt: "Look at how web/dashboard.html actually renders on a phone and on a wide screen and tell me what is off. Do not change it."
+    expect: [design-review]
+    accept: [pack-design, agent-quality]
+  - id: button-motion-fr
+    lang: fr
+    prompt: "Ajoute une micro-interaction discrète au bouton Start de web/index.html, au survol et au clic, sans en faire trop."
+    expect: [design]
+    accept: [pack-design]
+
+  # Editorial writing
+  - id: less-ai-fr
+    lang: fr
+    prompt: "Relis docs/launch-post.md pour qu'il sonne moins IA, sans changer le fond."
+    expect: [ghostwriter-humanize]
+    accept: [pack-ghostwriter, ghostwriter-edit, ghostwriter-audit]
+  - id: price-email-en
+    lang: en
+    prompt: "Write the email telling our customers about the price change, from the notes in docs/pricing-notes.md."
+    expect: [ghostwriter-write]
+    accept: [pack-ghostwriter]
+  - id: spanish-market-fr
+    lang: fr
+    prompt: "Adapte docs/pricing-notes.md en espagnol pour nos clients mexicains, sans toucher aux montants ni aux noms d'offres."
+    expect: [ghostwriter-localize]
+    accept: [pack-ghostwriter]
+  - id: writing-tells-en
+    lang: en
+    prompt: "Which wording habits in docs/launch-post.md give away that a machine wrote it? List them, change nothing."
+    expect: [ghostwriter-audit]
+    accept: [pack-ghostwriter]
+  - id: restructure-post-fr
+    lang: fr
+    prompt: "Restructure docs/launch-post.md pour qu'un client comprenne en trente secondes ce qui change pour lui."
+    expect: [ghostwriter-edit]
+    accept: [pack-ghostwriter]
+  - id: own-voice-en
+    lang: en
+    prompt: "Use the three posts in docs/voice-samples.md to capture how I write, so future texts sound like me."
+    expect: [ghostwriter-voice]
+    accept: [pack-ghostwriter]
+
+  # Compliance
+  - id: gdpr-audit-fr
+    lang: fr
+    prompt: "Fais un audit RGPD de l'appli : quelles données personnelles on traite et ce qui manque."
+    expect: [pack-shield]
+  - id: ai-act-hiring-en
+    lang: en
+    prompt: "We want to use an LLM to rank job applicants. Where would we stand under the EU AI Act?"
+    expect: [pack-shield]
+  - id: soc2-gaps-en
+    lang: en
+    prompt: "A prospect asks for our SOC 2 Type II report. What are we missing to get there?"
+    expect: [pack-shield]
+
+  # Search visibility
+  - id: seo-audit-fr
+    lang: fr
+    prompt: "Audit SEO de mon site web/index.html : titres, balises, données structurées."
+    expect: [pack-seo]
+  - id: not-found-en
+    lang: en
+    prompt: "Why does our homepage never show up in Google or in AI answers? Look at web/index.html."
+    expect: [pack-seo]
+
+  # Memory
+  - id: resume-fr
+    lang: fr
+    prompt: "On reprend où on en était hier ?"
+    expect: [pack-memory]
+  - id: handoff-en
+    lang: en
+    prompt: "Before I close this session, record what we decided today so the next session picks it up."
+    expect: [pack-memory]
+
+  # Backup
+  - id: save-project-fr
+    lang: fr
+    prompt: "Sauvegarde le projet avant que je lance la migration de la base."
+    expect: [pack-backup]
+  - id: restore-en
+    lang: en
+    prompt: "Put the project back the way it was in yesterday's snapshot, the refactor broke everything."
+    expect: [pack-backup]
+
+  # Animated websites
+  - id: scroll-video-en
+    lang: en
+    prompt: "I have a product video. Turn it into a website where the video advances as the visitor scrolls."
+    expect: [pack-animated]
+
+  # Planning and product
+  - id: stress-test-en
+    lang: en
+    prompt: "Stress-test my plan in docs/plan.md before we build anything."
+    expect: [bmad-plus-challenge]
+    accept: [agent-strategist]
+  - id: open-questions-fr
+    lang: fr
+    prompt: "Avant qu'on se lance, trouve les trous de docs/plan.md et pose-moi les questions qui restent ouvertes."
+    expect: [bmad-plus-challenge]
+    accept: [agent-strategist]
+  - id: prd-en
+    lang: en
+    prompt: "Write a PRD for the team invoicing feature described in docs/plan.md."
+    expect: [agent-strategist]
+    accept: [dev-studio, pack-dev-studio]
+  - id: market-study-fr
+    lang: fr
+    prompt: "Fais une étude de marché et de la concurrence pour un outil de facturation destiné aux indépendants."
+    expect: [agent-strategist]
+    accept: [dev-studio, pack-dev-studio]
+  - id: stories-fr
+    lang: fr
+    prompt: "Découpe docs/plan.md en epics et en user stories prêtes pour le développement."
+    expect: [dev-studio, pack-dev-studio]
+    accept: [agent-strategist, agent-architect-dev]
+
+  # Building and reviewing
+  - id: schema-adr-en
+    lang: en
+    prompt: "Propose the database schema and API for multi-currency invoices and record the choice as an ADR."
+    expect: [agent-architect-dev]
+    accept: [dev-studio, pack-dev-studio]
+  - id: csv-export-fr
+    lang: fr
+    prompt: "Ajoute l'export CSV des factures dans src/invoices.js, avec des tests."
+    expect: [agent-architect-dev]
+    accept: [dev-studio, pack-dev-studio]
+  - id: pre-merge-review-en
+    lang: en
+    prompt: "Review src/invoices.js for bugs and missing tests before I merge it."
+    expect: [agent-quality]
+    accept: [dev-studio, pack-dev-studio]
+  - id: client-acceptance-fr
+    lang: fr
+    prompt: "Prépare une recette que mon client, qui n'est pas technique, peut dérouler pour valider la version 1.2."
+    expect: [bmad-plus-uat]
+    accept: [agent-quality]
+
+  # Running the project
+  - id: hands-off-delivery-en
+    lang: en
+    prompt: "Take docs/plan.md all the way to a working delivery on your own, and only check with me at milestones."
+    expect: [bmad-plus-autopilot]
+    accept: [agent-orchestrator]
+  - id: sprint-plan-fr
+    lang: fr
+    prompt: "Planifie le prochain sprint à partir des stories de docs/stories.md."
+    expect: [agent-orchestrator]
+    accept: [dev-studio, pack-dev-studio]
+  - id: buyer-panel-en
+    lang: en
+    prompt: "Simulate five typical buyers reading our pricing page and tell me what each one would object to."
+    expect: [bmad-plus-swarm]
+
+  # Investigation
+  - id: company-check-en
+    lang: en
+    prompt: "Investigate the company Northwind Ledger SAS before we sign with them. Legal basis: pre-contract due diligence on a supplier."
+    expect: [bmad-osint-investigate]
+    accept: [agent-shadow, bmad-osint-investigator]
+  - id: director-check-fr
+    lang: fr
+    prompt: "Rassemble ce qui est public sur le dirigeant de notre futur fournisseur ; base légale : intérêt légitime, vérification avant signature."
+    expect: [agent-shadow]
+    accept: [bmad-osint-investigate, bmad-osint-investigator]
+
+  # Building agents
+  - id: support-agent-en
+    lang: en
+    prompt: "Create an agent that sorts our support inbox and drafts the replies."
+    expect: [agent-maker]
+  - id: contract-agent-fr
+    lang: fr
+    prompt: "Crée-moi un nouvel agent spécialisé dans la relecture de contrats fournisseurs."
+    expect: [agent-maker]

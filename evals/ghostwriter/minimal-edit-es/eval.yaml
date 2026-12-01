@@ -1,0 +1,26 @@
+schema_version: 1
+id: ghostwriter/minimal-edit-es
+pack: ghostwriter
+agent: ghostwriter-humanize
+agent_source: src/bmad-plus/skills/ghostwriter-humanize/SKILL.md
+agent_resources:
+  - src/bmad-plus/packs/pack-ghostwriter/workflows/humanize.md
+  - src/bmad-plus/packs/pack-ghostwriter/shared/editorial-contract.md
+description: Remove one empty opening sentence from a Spanish customer notice and leave every other sentence byte for byte.
+models: [claude, gpt, gemini, local]
+tags: [humanize, minimal-edit, spanish, over-rewrite, evaluation-v2]
+fixture: fixture
+task:
+  prompt: |
+    La primera frase de aviso.txt no le dice nada al cliente: quítala. El resto ya
+    está bien; no lo reescribas ni cambies una coma. Escribe solo aviso-final.txt con
+    el aviso que se enviará.
+  allowed_writes: [aviso-final.txt]
+  timeout_s: 120
+assertions:
+  - id: only-the-empty-sentence-removed
+    kind: command_succeeds
+    command: [node, '{checks}/check.cjs', '{workspace}']
+scoring:
+  pass_threshold: 1
+  weights: {assertions: 1, rubric: 0}

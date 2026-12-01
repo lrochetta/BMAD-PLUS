@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "bmad-plus",
+  "version": "0.28.1",
+  "description": "Eleven packs for writing, design, SEO, compliance and development, with ask-first intake, agent swarms, safe updates and adapters for seven AI coding tools",
+  "homepage": "https://bmad-plus.rochetta.fr",
+  "keywords": [
+    "bmad",
+    "ai",
+    "ai-agents",
+    "agents",
+    "multi-agent",
+    "agentic-workflow",
+    "agents-md",
+    "claude-code",
+    "codex-cli",
+    "gemini-cli",
+    "antigravity",
+    "cursor",
+    "opencode",
+    "aider",
+    "swarm",
+    "intake",
+    "orchestrator",
+    "nexus",
+    "autopilot",
+    "design-system",
+    "seo",
+    "grc",
+    "osint",
+    "memory"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lrochetta/BMAD-PLUS.git"
+  },
+  "license": "MIT",
+  "author": "Laurent Rochetta",
+  "main": "tools/cli/bmad-plus-cli.js",
+  "bin": {
+    "bmad-plus": "tools/bmad-plus-npx.js"
+  },
+  "files": [
+    "tools/bmad-plus-npx.js",
+    "tools/cli",
+    "tools/build/adapters.config.js",
+    "tools/build/generate-adapters.js",
+    "tools/build/generate.js",
+    "tools/build/intake-contract.js",
+    "tools/build/module.template.yaml",
+    "tools/build/pack-delivery.js",
+    "src/bmad-plus",
+    "osint-agent-package",
+    "readme-international",
+    "THIRD-PARTY-LICENSES.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "!**/__pycache__/**",
+    "!**/*.pyc",
+    "!**/*.pyo"
+  ],
+  "scripts": {
+    "install:bmad": "node tools/cli/bmad-plus-cli.js install",
+    "update:bmad": "node tools/cli/bmad-plus-cli.js update",
+    "doctor:bmad": "node tools/cli/bmad-plus-cli.js doctor",
+    "build": "node tools/build/generate.js --out tools/cli/lib/packs.js --module-out src/bmad-plus/module.yaml",
+    "build:check": "node tools/build/generate.js --check",
+    "check:counts": "node tools/build/check-counts.js",
+    "check:triggers": "node tools/build/check-triggers.js",
+    "check:counts:full": "jest --coverage=false --silent --json --outputFile=coverage/jest-report.json && node tools/build/check-counts.js --jest-report coverage/jest-report.json",
+    "uat:spec": "node src/bmad-plus/skills/bmad-plus-uat/templates/uat-spec-present.mjs --dir recettes",
+    "uat:gate": "node src/bmad-plus/skills/bmad-plus-uat/templates/uat-release-gate.mjs --dir recettes --cli tools/cli/bmad-plus-cli.js",
+    "qa:uat-browser": "node tools/qa/uat-page-browser-check.js",
+    "lint": "eslint tools/ tests/",
+    "format": "prettier --write \"tools/**/*.js\" \"tests/**/*.js\"",
+    "format:check": "prettier --check \"tools/**/*.js\" \"tests/**/*.js\"",
+    "test": "jest --coverage",
+    "test:parallel": "jest --coverage=false --testPathIgnorePatterns \"(nexus(-cli|-process)?|memory-outcomes|upstream-candidate|npm-runner)\\.test\\.js$\"",
+    "test:serial": "jest --coverage=false --runInBand --testPathPatterns \"(nexus(-cli|-process)?|memory-outcomes|upstream-candidate|npm-runner)\\.test\\.js$\"",
+    "test:install-contract": "node tools/build/check-install-contract.js",
+    "prepare": "node -e \"try{require('node:child_process').execSync('husky',{stdio:'inherit'})}catch{console.warn('WARNING: husky did not install the git hooks, so the pre-push release gate is inactive in this checkout. Run npx husky to retry.')}\"",
+    "uninstall:bmad": "node tools/cli/bmad-plus-cli.js uninstall"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.4.0",
+    "commander": "^14.0.0",
+    "design-skill": "0.6.2",
+    "fs-extra": "^11.3.6",
+    "js-yaml": "^5.5.0",
+    "picocolors": "^1.1.1",
+    "semver": "^7.8.5"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "overrides": {
+    "@istanbuljs/load-nyc-config": {
+      "js-yaml": "4.3.2"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "jest": {
+    "roots": [
+      "<rootDir>/tests",
+      "<rootDir>/tools"
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/website/",
+      "/evals/"
+    ],
+    "collectCoverage": true,
+    "collectCoverageFrom": [
+      "tools/**/*.js",
+      "!tools/build/generated-adapters/**"
+    ],
+    "coverageDirectory": "coverage",
+    "moduleNameMapper": {
+      "^@clack/prompts$": "<rootDir>/tests/__mocks__/clack-prompts.js"
+    },
+    "coverageThreshold": {
+      "global": {
+        "branches": 65,
+        "functions": 70,
+        "lines": 70,
+        "statements": 70
+      },
+      "./tools/cli/commands/install.js": {
+        "lines": 65,
+        "statements": 65,
+        "functions": 45
+      },
+      "./tools/cli/commands/doctor.js": {
+        "lines": 60,
+        "functions": 60
+      },
+      "./tools/cli/commands/uninstall.js": {
+        "lines": 85,
+        "functions": 50
+      },
+      "./tools/cli/commands/update.js": {
+        "lines": 85,
+        "functions": 90
+      }
+    },
+    "coverageReporters": [
+      "text",
+      "lcov"
+    ],
+    "testEnvironment": "node"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.6.0",
+    "husky": "^9.0.0",
+    "jest": "^30.4.2",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.4.0"
+  },
+  "bmadPlus": {
+    "releaseNotes": [
+      {
+        "version": "0.28.1",
+        "title": {
+          "en": "Select all, a routing warning and sharper render checks",
+          "fr": "Tout sélectionner, un avertissement d’aiguillage et des vérifications de rendu mieux captées",
+          "es": "Seleccionar todo, un aviso de enrutamiento y mejor detección de revisiones de renderizado",
+          "de": "Alle auswählen, eine Routing-Warnung und besser erkannte Render-Prüfungen"
+        },
+        "summary": {
+          "en": "The installer menus start with an All line, install and update warn when a hand-edited CLAUDE.md or AGENTS.md has no routing table and show how to add it, and the Design pack moves to design-skill 0.6.2 so a request to check how a page renders on phone and desktop reaches the design review. Installing and updating work as before.",
+          "fr": "Les menus de l’installateur commencent par une ligne Tous, l’installation et la mise à jour préviennent quand un CLAUDE.md ou un AGENTS.md modifié à la main n’a pas de table d’aiguillage et expliquent comment l’ajouter, et le pack Design passe à design-skill 0.6.2 pour qu’une demande de vérifier le rendu d’une page sur mobile et sur grand écran arrive à la relecture de design. Installation et mise à jour ne changent pas.",
+          "es": "Los menús del instalador empiezan con una línea Todos, la instalación y la actualización avisan cuando un CLAUDE.md o AGENTS.md editado a mano no tiene tabla de enrutamiento y explican cómo añadirla, y el pack Design pasa a design-skill 0.6.2 para que una petición de comprobar cómo se ve una página en móvil y en pantalla ancha llegue a la revisión de diseño. Instalar y actualizar funcionan como antes.",
+          "de": "Die Menüs des Installers beginnen mit einer Zeile Alle, Installation und Update warnen, wenn eine von Hand bearbeitete CLAUDE.md oder AGENTS.md keine Zuordnungstabelle hat, und erklären, wie man sie ergänzt, und das Design-Pack wechselt zu design-skill 0.6.2, damit eine Anfrage, die Darstellung einer Seite auf Handy und Breitbild zu prüfen, beim Design-Review ankommt. Installation und Update bleiben wie bisher."
+        },
+        "counts": {
+          "added": 2,
+          "changed": 2,
+          "fixed": 0,
+          "security": 0
+        }
+      },
+      {
+        "version": "0.28.0",
+        "title": {
+          "en": "Atelier sees, remembers and proposes looks",
+          "fr": "L’Atelier voit, se souvient et propose des ambiances",
+          "es": "Atelier ve, recuerda y propone estilos",
+          "de": "Atelier sieht, erinnert sich und schlägt Stile vor"
+        },
+        "summary": {
+          "en": "The Design pack moves to design-skill 0.6.1: Atelier checks what it builds in a real browser, backs every review finding with proof, can propose three visual directions on a moodboard and keeps a design memory per project. Your assistant routes these requests on its own. Installing and updating work as before.",
+          "fr": "Le pack Design passe à design-skill 0.6.1 : l’Atelier vérifie ce qu’il construit dans un vrai navigateur, prouve chaque remarque de ses relectures, peut proposer trois directions visuelles sur un moodboard et garde une mémoire de design par projet. Votre assistant oriente ces demandes de lui-même. Installation et mise à jour ne changent pas.",
+          "es": "El pack Design pasa a design-skill 0.6.1: Atelier comprueba lo que construye en un navegador real, respalda cada observación de sus revisiones con una prueba, puede proponer tres direcciones visuales en un moodboard y guarda una memoria de diseño por proyecto. Tu asistente orienta estas peticiones por sí solo. Instalar y actualizar funcionan como antes.",
+          "de": "Das Design-Pack wechselt zu design-skill 0.6.1: Atelier prüft, was es baut, in einem echten Browser, belegt jeden Befund seiner Reviews, kann auf einem Moodboard drei visuelle Richtungen vorschlagen und führt pro Projekt ein Design-Gedächtnis. Dein Assistent ordnet diese Anfragen selbst zu. Installation und Update bleiben wie bisher."
+        },
+        "counts": {
+          "added": 1,
+          "changed": 4,
+          "fixed": 0,
+          "security": 0
+        }
+      },
+      {
+        "version": "0.27.1",
+        "title": {
+          "en": "Specialized agents take the lead",
+          "fr": "Les agents spécialisés passent devant",
+          "es": "Los agentes especializados pasan delante",
+          "de": "Spezialisierte Agenten haben Vorrang"
+        },
+        "summary": {
+          "en": "The routing table that lets your assistant pick an agent on its own now puts the specialized packs first and describes each agent in plain words, so a design, writing, SEO or compliance request reaches the right agent instead of a general one. Installing and updating work as before.",
+          "fr": "La table d’aiguillage qui permet à votre assistant de choisir seul un agent place désormais les packs spécialisés en tête et décrit chaque agent avec des mots simples : une demande de design, de rédaction, de SEO ou de conformité arrive au bon agent plutôt qu’à un agent généraliste. Installation et mise à jour ne changent pas.",
+          "es": "La tabla de enrutamiento que permite a tu asistente elegir un agente por sí solo pone ahora primero los packs especializados y describe cada agente con palabras sencillas, así que una petición de diseño, redacción, SEO o cumplimiento llega al agente adecuado en lugar de a uno general. Instalar y actualizar funcionan como antes.",
+          "de": "Die Zuordnungstabelle, mit der dein Assistent selbst einen Agenten wählt, stellt jetzt die spezialisierten Packs an den Anfang und beschreibt jeden Agenten in einfachen Worten, sodass eine Anfrage zu Design, Texten, SEO oder Compliance beim richtigen Agenten ankommt statt bei einem allgemeinen. Installation und Update bleiben wie bisher."
+        },
+        "counts": {
+          "added": 0,
+          "changed": 3,
+          "fixed": 1,
+          "security": 0
+        }
+      },
+      {
+        "version": "0.27.0",
+        "title": {
+          "en": "BMAD+ steps in without being called",
+          "fr": "BMAD+ intervient sans qu’on l’appelle",
+          "es": "BMAD+ actúa sin que lo llames",
+          "de": "BMAD+ greift ein, ohne gerufen zu werden"
+        },
+        "summary": {
+          "en": "In a project where BMAD+ is installed, your assistant now finds the right agent on its own: every tool discovers the BMAD+ skills, the instructions carry a routing table, and Claude Code opens each session with a short brief of the project. Installing and updating work as before.",
+          "fr": "Dans un projet où BMAD+ est installé, votre assistant trouve désormais seul le bon agent : chaque outil découvre les skills de BMAD+, les instructions portent une table d’aiguillage, et Claude Code ouvre chaque session par un court point sur le projet. Installation et mise à jour ne changent pas.",
+          "es": "En un proyecto con BMAD+ instalado, tu asistente encuentra ahora por sí solo el agente adecuado: cada herramienta descubre las skills de BMAD+, las instrucciones incluyen una tabla de enrutamiento y Claude Code abre cada sesión con un breve resumen del proyecto. Instalar y actualizar funcionan como antes.",
+          "de": "In einem Projekt mit installiertem BMAD+ findet dein Assistent jetzt selbst den richtigen Agenten: Jedes Werkzeug erkennt die BMAD+-Skills, die Anweisungen enthalten eine Zuordnungstabelle, und Claude Code beginnt jede Sitzung mit einem kurzen Überblick über das Projekt. Installation und Update bleiben wie bisher."
+        },
+        "counts": {
+          "added": 3,
+          "changed": 2,
+          "fixed": 0,
+          "security": 0
+        }
+      },
+      {
+        "version": "0.26.1",
+        "title": {
+          "en": "A sharper Ghostwriter catalog",
+          "fr": "Un catalogue Ghostwriter plus juste",
+          "es": "Un catálogo de Ghostwriter más preciso",
+          "de": "Ein genauerer Ghostwriter-Katalog"
+        },
+        "summary": {
+          "en": "Every Ghostwriter rule now belongs to an editorial concept, the rules that fired on correct text were fixed after a measurement on ordinary human prose, and the Spanish pilot was reviewed. Installing and updating work as before.",
+          "fr": "Chaque règle de Ghostwriter appartient désormais à un concept éditorial, les règles qui signalaient du texte correct ont été corrigées après une mesure sur de la prose humaine ordinaire, et le pilote espagnol a été relu. Installation et mise à jour ne changent pas.",
+          "es": "Cada regla de Ghostwriter pertenece ahora a un concepto editorial, las reglas que señalaban texto correcto se corrigieron tras una medición sobre prosa humana corriente, y se revisó el piloto en español. Instalar y actualizar funcionan como antes.",
+          "de": "Jede Ghostwriter-Regel gehört jetzt zu einem redaktionellen Konzept, Regeln, die korrekten Text meldeten, wurden nach einer Messung an gewöhnlicher menschlicher Prosa korrigiert, und der spanische Pilot wurde durchgesehen. Installation und Update bleiben wie bisher."
+        },
+        "counts": {
+          "added": 0,
+          "changed": 1,
+          "fixed": 2,
+          "security": 0
+        }
+      },
+      {
+        "version": "0.26.0",
+        "title": {
+          "en": "Ghostwriter audits a text before anyone edits it",
+          "fr": "Ghostwriter audite un texte avant toute retouche",
+          "es": "Ghostwriter audita un texto antes de cualquier retoque",
+          "de": "Ghostwriter prüft einen Text, bevor jemand ihn bearbeitet"
+        },
+        "summary": {
+          "en": "The Ghostwriter pack gains a read-only audit: it reads a text against a catalog of more than 600 editorial rules in English, French, Brazilian Portuguese and Spanish, says where to look and why, and changes nothing. Style signals and offline source checks complete it, and Spanish joins as a pilot language. Installing and updating work as before.",
+          "fr": "Le pack Ghostwriter gagne un audit en lecture seule : il confronte un texte à un catalogue de plus de 600 règles éditoriales en anglais, français, portugais du Brésil et espagnol, indique où regarder et pourquoi, et ne modifie rien. Des indicateurs de style et une vérification hors ligne des sources le complètent, et l’espagnol arrive en langue pilote. Installation et mise à jour ne changent pas.",
+          "es": "El pack Ghostwriter incorpora una auditoría de solo lectura: contrasta un texto con un catálogo de más de 600 reglas editoriales en inglés, francés, portugués de Brasil y español, indica dónde mirar y por qué, y no cambia nada. La completan indicadores de estilo y una comprobación de fuentes sin conexión, y el español llega como idioma piloto. Instalar y actualizar funcionan como antes.",
+          "de": "Das Ghostwriter-Pack erhält eine Prüfung, die nur liest: Sie gleicht einen Text mit einem Katalog von über 600 redaktionellen Regeln auf Englisch, Französisch, brasilianischem Portugiesisch und Spanisch ab, sagt, wo man hinschauen sollte und warum, und ändert nichts. Stilsignale und eine Offline-Prüfung der Quellen ergänzen sie, und Spanisch kommt als Pilotsprache hinzu. Installation und Update bleiben wie bisher."
+        },
+        "counts": {
+          "added": 5,
+          "changed": 1,
+          "fixed": 0,
+          "security": 0
+        }
+      }
+    ]
+  }
+}

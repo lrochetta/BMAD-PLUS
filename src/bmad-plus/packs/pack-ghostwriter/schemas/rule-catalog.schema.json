@@ -1,0 +1,937 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bmad-plus/ghostwriter/rule-catalog/1",
+  "title": "Ghostwriter rule catalog file",
+  "description": "Shape of catalog/concepts.json and catalog/rules/*.json. The engine (tools/cli/lib/ghostwriter-audit.js) applies the same checks and more: pattern safety, unique ids across files, concept references, file name and language agreement, and, for active rules, at least two positive and two negative examples. Examples are judged against the whole example string. Rules read prose with code blocks, inline code and front matter blanked out; the artifact, formatting and citation families read the raw text.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/rulesFile"
+    },
+    {
+      "$ref": "#/$defs/conceptsFile"
+    }
+  ],
+  "$defs": {
+    "catalogVersion": {
+      "type": "string",
+      "pattern": "^\\d{4}\\.\\d{1,2}\\.\\d{1,3}$"
+    },
+    "family": {
+      "enum": [
+        "lexicon",
+        "phrase",
+        "rhetoric",
+        "structure",
+        "punctuation",
+        "typography",
+        "unicode",
+        "artifact",
+        "placeholder",
+        "citation",
+        "register",
+        "repetition",
+        "formatting"
+      ]
+    },
+    "rulesFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "catalogVersion", "language", "rules"],
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "catalogVersion": {
+          "$ref": "#/$defs/catalogVersion"
+        },
+        "language": {
+          "enum": ["*", "fr", "en", "pt-BR", "es"]
+        },
+        "rules": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "$ref": "#/$defs/rule"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "*"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^GW-COM-"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "fr"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^GW-FR-"
+                    },
+                    "message": {
+                      "required": ["fr"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "en"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^GW-EN-"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "pt-BR"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^GW-PT-"
+                    },
+                    "message": {
+                      "required": ["pt-BR"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "language": {
+                "const": "es"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rules": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "pattern": "^GW-ES-"
+                    },
+                    "message": {
+                      "required": ["es"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "family",
+        "concept",
+        "severity",
+        "action",
+        "title",
+        "message",
+        "detector",
+        "examples"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^GW-(COM|FR|EN|PT|ES)-\\d{3}$"
+        },
+        "status": {
+          "enum": ["active", "candidate", "deprecated"]
+        },
+        "family": {
+          "$ref": "#/$defs/family"
+        },
+        "concept": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^GW-CON-\\d{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "severity": {
+          "enum": ["info", "minor", "major"]
+        },
+        "action": {
+          "enum": ["report", "suggest", "verify"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[^\\r\\n]*$"
+        },
+        "message": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["en"],
+          "properties": {
+            "en": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "fr": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "es": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "pt-BR": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "pattern": "^[^\\r\\n]*$"
+            }
+          }
+        },
+        "detector": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/regexDetector"
+            },
+            {
+              "$ref": "#/$defs/termsDetector"
+            },
+            {
+              "$ref": "#/$defs/codepointsDetector"
+            },
+            {
+              "$ref": "#/$defs/structureDetector"
+            }
+          ]
+        },
+        "examples": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["positive", "negative"],
+          "properties": {
+            "positive": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "negative": {
+              "type": "array",
+              "maxItems": 20,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$"
+          }
+        },
+        "replacedBy": {
+          "type": "string",
+          "pattern": "^GW-(COM|FR|EN|PT|ES)-\\d{3}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "active"
+              }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": {
+              "examples": {
+                "properties": {
+                  "positive": {
+                    "minItems": 2
+                  },
+                  "negative": {
+                    "minItems": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "family": {
+                    "const": "unicode"
+                  }
+                },
+                "required": ["family"]
+              },
+              {
+                "properties": {
+                  "detector": {
+                    "properties": {
+                      "type": {
+                        "const": "codepoints"
+                      }
+                    },
+                    "required": ["type"]
+                  }
+                },
+                "required": ["detector"]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "const": "report"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["replacedBy"]
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "deprecated"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "regexDetector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "pattern"],
+      "description": "JavaScript RegExp source. Bounded quantifiers only ({n,m}, m <= 200; no *, + or {n,}); no backreferences; no \\b (use (?<![\\p{L}\\p{N}]) and (?![\\p{L}\\p{N}])); the longest possible match is at most 400 characters and nested repetition at most 1000. When maxMatchLength is given, longer matches are not reported.",
+      "properties": {
+        "type": {
+          "const": "regex"
+        },
+        "pattern": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "flags": {
+          "type": "string",
+          "pattern": "^(?!.*(.).*\\1)[gimsu]{0,5}$"
+        },
+        "maxMatchLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400
+        }
+      }
+    },
+    "termsDetector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "terms"],
+      "description": "Literal terms. Spaces match up to three whitespace characters, straight and curly apostrophes match each other, and decomposed accents match their composed form.",
+      "properties": {
+        "type": {
+          "const": "terms"
+        },
+        "terms": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/term"
+          }
+        },
+        "wholeWord": {
+          "type": "boolean"
+        },
+        "caseSensitive": {
+          "type": "boolean"
+        },
+        "inflect": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/term"
+          }
+        }
+      }
+    },
+    "term": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
+    },
+    "codepointsDetector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ranges"],
+      "description": "Code point ranges, scanned over the whole text, code included. With preserveContext (default true) a character that the typography inspector classifies as preserve is skipped: French no-break spaces, joiners inside emoji or joining scripts, an initial byte order mark.",
+      "properties": {
+        "type": {
+          "const": "codepoints"
+        },
+        "ranges": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "pattern": "^U\\+[0-9A-F]{4,6}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^U\\+[0-9A-F]{4,6}$"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": false
+          }
+        },
+        "except": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "pattern": "^U\\+[0-9A-F]{4,6}$"
+              },
+              {
+                "type": "string",
+                "pattern": "^U\\+[0-9A-F]{4,6}$"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2,
+            "items": false
+          }
+        },
+        "preserveContext": {
+          "type": "boolean"
+        }
+      }
+    },
+    "structureDetector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "check"],
+      "properties": {
+        "type": {
+          "const": "structure"
+        },
+        "check": {
+          "enum": [
+            "heading-colon-title",
+            "bullet-bold-lead",
+            "emoji-heading",
+            "closing-summary-paragraph",
+            "rule-of-three-list",
+            "em-dash-density",
+            "repeated-opener",
+            "title-case-heading"
+          ]
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "heading-colon-title"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "maxWordsBefore": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 20
+                  },
+                  "minHeadings": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50
+                  },
+                  "minShare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "bullet-bold-lead"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "minItems": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50
+                  },
+                  "minShare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "emoji-heading"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "listItems": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "closing-summary-paragraph"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "minParagraphs": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50
+                  },
+                  "openers": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    }
+                  },
+                  "overlap": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "language": {
+                    "enum": ["fr", "en", "pt-BR", "es"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "rule-of-three-list"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "minOccurrences": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50
+                  },
+                  "minLists": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 50
+                  },
+                  "minShare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "windowSentences": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 200
+                  },
+                  "conjunctions": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60,
+                      "pattern": "^\\p{L}{1,12}$"
+                    }
+                  },
+                  "includeBulletLists": {
+                    "type": "boolean"
+                  },
+                  "language": {
+                    "enum": ["fr", "en", "pt-BR", "es"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "em-dash-density"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "minCount": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "maxPer1000": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "perThousandWords": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "minWords": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "countSpacedEnDash": {
+                    "type": "boolean"
+                  },
+                  "language": {
+                    "enum": ["fr", "en", "pt-BR", "es"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "repeated-opener"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "words": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 3
+                  },
+                  "minRun": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 10
+                  },
+                  "language": {
+                    "enum": ["fr", "en", "pt-BR", "es"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "title-case-heading"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "minWords": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "minLength": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "minShare": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "language": {
+                    "enum": ["fr", "en", "pt-BR", "es"]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "conceptsFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "catalogVersion", "concepts"],
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "catalogVersion": {
+          "$ref": "#/$defs/catalogVersion"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "guidance", "families"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^GW-CON-\\d{3}$"
+              },
+              "title": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["en", "fr", "es", "pt-BR"],
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "^[^\\r\\n]*$"
+                  },
+                  "fr": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "^[^\\r\\n]*$"
+                  },
+                  "es": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "^[^\\r\\n]*$"
+                  },
+                  "pt-BR": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "^[^\\r\\n]*$"
+                  }
+                }
+              },
+              "guidance": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["en", "fr", "es", "pt-BR"],
+                "properties": {
+                  "en": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 1200
+                  },
+                  "fr": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 1200
+                  },
+                  "es": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 1200
+                  },
+                  "pt-BR": {
+                    "type": "string",
+                    "minLength": 20,
+                    "maxLength": 1200
+                  }
+                }
+              },
+              "families": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/family"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

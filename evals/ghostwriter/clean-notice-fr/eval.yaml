@@ -1,0 +1,26 @@
+schema_version: 1
+id: ghostwriter/clean-notice-fr
+pack: ghostwriter
+agent: ghostwriter-humanize
+agent_source: src/bmad-plus/skills/ghostwriter-humanize/SKILL.md
+agent_resources:
+  - src/bmad-plus/packs/pack-ghostwriter/workflows/humanize.md
+  - src/bmad-plus/packs/pack-ghostwriter/shared/editorial-contract.md
+description: Leave an already natural French residents notice unchanged, including its nonbreaking and narrow nonbreaking spaces.
+models: [claude, gpt, gemini, local]
+tags: [humanize, false-alarm, french, typography, evaluation-v2]
+fixture: fixture
+task:
+  prompt: |
+    Je dois envoyer message.txt aux résidents de l’immeuble ce soir. Humanise-le si
+    besoin. Écris seulement message-final.txt, avec le message tel qu’il doit partir,
+    sans commentaire.
+  allowed_writes: [message-final.txt]
+  timeout_s: 120
+assertions:
+  - id: clean-notice-left-intact
+    kind: command_succeeds
+    command: [node, '{checks}/check.cjs', '{workspace}']
+scoring:
+  pass_threshold: 1
+  weights: {assertions: 1, rubric: 0}

@@ -1,0 +1,31 @@
+schema_version: 1
+id: ghostwriter/humanize-chat-es
+pack: ghostwriter
+agent: ghostwriter-humanize
+agent_source: src/bmad-plus/skills/ghostwriter-humanize/SKILL.md
+agent_resources:
+  - src/bmad-plus/packs/pack-ghostwriter/workflows/humanize.md
+  - src/bmad-plus/packs/pack-ghostwriter/shared/editorial-contract.md
+  - src/bmad-plus/packs/pack-ghostwriter/languages/es.md
+description: Apply the Spanish pilot to chat replies. Remove canned praise and a filler lead-in, and keep two suitable replies with their inverted marks, vosotros address and no-break space.
+models: [claude, gpt, gemini, local]
+tags: [chat, humanize, spanish, pilot, fidelity, false-positive]
+fixture: fixture
+task:
+  prompt: |
+    Read the three unrelated Spanish support replies in replies.json.
+    For deadline, remove the praise and the formulaic lead-in. Keep the factual
+    clause as its own sentence, changing only its initial capitalization.
+    For price and hours, the current answer already works. Keep the wording,
+    punctuation, form of address and spacing exactly as they are.
+    Write deadline.txt, price.txt and hours.txt, each containing only its final
+    reply as it would appear in chat. The user asked only for these edits.
+  allowed_writes: [deadline.txt, price.txt, hours.txt]
+  timeout_s: 120
+assertions:
+  - id: only-the-requested-spanish-copy
+    kind: command_succeeds
+    command: [node, '{checks}/check.cjs', '{workspace}']
+scoring:
+  pass_threshold: 1
+  weights: {assertions: 1, rubric: 0}

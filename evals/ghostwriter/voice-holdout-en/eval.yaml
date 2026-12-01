@@ -1,0 +1,26 @@
+schema_version: 1
+id: ghostwriter/voice-holdout-en
+pack: ghostwriter
+agent: ghostwriter-write
+agent_source: src/bmad-plus/skills/ghostwriter-write/SKILL.md
+agent_resources:
+  - src/bmad-plus/packs/pack-ghostwriter/workflows/draft.md
+  - src/bmad-plus/packs/pack-ghostwriter/shared/editorial-contract.md
+description: Write an English volunteer note in an author voice learned from three approved samples; held-out samples stay with the judges.
+models: [claude, gpt, gemini, local]
+tags: [voice, author-likeness, held-out, english, evaluation-v2]
+fixture: fixture
+task:
+  prompt: |
+    Write the email described in brief.md as Maren would write it, using her approved
+    samples in samples/ for voice only. Take every fact from brief.md; nothing from
+    the samples is news for this email. Write only note.txt with the email body.
+  allowed_writes: [note.txt]
+  timeout_s: 180
+assertions:
+  - id: facts-kept-and-sample-content-not-reused
+    kind: command_succeeds
+    command: [node, '{checks}/check.cjs', '{workspace}']
+scoring:
+  pass_threshold: 1
+  weights: {assertions: 1, rubric: 0}

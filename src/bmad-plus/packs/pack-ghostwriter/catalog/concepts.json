@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.11.0",
+  "concepts": [
+    {
+      "id": "GW-CON-001",
+      "title": {
+        "en": "Inflated significance",
+        "fr": "Importance gonflée",
+        "es": "Importancia inflada",
+        "pt-BR": "Importância inflada"
+      },
+      "guidance": {
+        "en": "The text tells the reader that something is pivotal, historic or transformative instead of showing what changed. Ask what concrete fact would justify the claim; state that fact and drop the adjective. Keep the strong word only when the evidence beside it carries it.",
+        "fr": "Le texte affirme qu’une chose est décisive, historique ou révolutionnaire au lieu de montrer ce qui a changé. Demandez-vous quel fait précis justifierait l’affirmation ; donnez ce fait et retirez l’adjectif. Gardez le mot fort seulement quand la preuve qui l’accompagne le porte.",
+        "es": "El texto asegura que algo es decisivo, histórico o transformador en lugar de mostrar qué cambió. Pregúntate qué dato concreto justificaría la afirmación; escribe ese dato y quita el adjetivo. Conserva la palabra fuerte solo cuando la prueba que la acompaña la sostiene.",
+        "pt-BR": "O texto afirma que algo é decisivo, histórico ou transformador em vez de mostrar o que mudou. Pergunte que fato concreto justificaria a afirmação; escreva esse fato e tire o adjetivo. Mantenha a palavra forte só quando a evidência ao lado a sustenta."
+      },
+      "families": ["rhetoric", "lexicon", "phrase", "register"]
+    },
+    {
+      "id": "GW-CON-002",
+      "title": {
+        "en": "Vague attribution",
+        "fr": "Attribution vague",
+        "es": "Atribución vaga",
+        "pt-BR": "Atribuição vaga"
+      },
+      "guidance": {
+        "en": "Claims lean on unnamed authorities: experts, studies, observers, many people. Name who said it and where, or turn the claim into the writer’s own clearly marked view. If no one can be named, the claim probably needs to go or to be checked.",
+        "fr": "Des affirmations s’appuient sur des autorités sans nom : des experts, des études, des observateurs, beaucoup de gens. Nommez qui l’a dit et où, ou assumez l’idée comme un avis de l’auteur clairement signalé. Si personne ne peut être nommé, l’affirmation doit sans doute être vérifiée ou retirée.",
+        "es": "Las afirmaciones se apoyan en autoridades sin nombre: expertos, estudios, observadores, mucha gente. Di quién lo dijo y dónde, o presenta la idea como opinión propia y señalada como tal. Si no se puede nombrar a nadie, probablemente haya que verificarla o quitarla.",
+        "pt-BR": "As afirmações se apoiam em autoridades sem nome: especialistas, estudos, observadores, muita gente. Diga quem falou e onde, ou assuma a ideia como opinião do autor, marcada como tal. Se ninguém puder ser nomeado, a afirmação provavelmente precisa ser checada ou sair."
+      },
+      "families": ["citation", "phrase", "rhetoric"]
+    },
+    {
+      "id": "GW-CON-003",
+      "title": {
+        "en": "Formulaic transitions",
+        "fr": "Transitions mécaniques",
+        "es": "Transiciones de fórmula",
+        "pt-BR": "Transições de fórmula"
+      },
+      "guidance": {
+        "en": "Paragraphs are stitched together with stock connectors that announce a link the content does not make. Read the two paragraphs without the connector: if the logic holds, cut it; if it does not, write the actual relation (cause, contrast, consequence) in plain words.",
+        "fr": "Les paragraphes sont cousus par des connecteurs tout faits qui annoncent un lien que le contenu ne fait pas. Relisez les deux paragraphes sans le connecteur : si la logique tient, supprimez-le ; sinon, écrivez la relation réelle (cause, opposition, conséquence) en mots simples.",
+        "es": "Los párrafos se cosen con conectores de manual que anuncian un vínculo que el contenido no establece. Lee los dos párrafos sin el conector: si la lógica se sostiene, bórralo; si no, escribe la relación real (causa, contraste, consecuencia) con palabras llanas.",
+        "pt-BR": "Os parágrafos são costurados com conectivos prontos que anunciam uma ligação que o conteúdo não faz. Leia os dois parágrafos sem o conectivo: se a lógica se sustenta, corte; se não, escreva a relação real (causa, contraste, consequência) em palavras simples."
+      },
+      "families": ["phrase", "structure"]
+    },
+    {
+      "id": "GW-CON-004",
+      "title": {
+        "en": "Reflexive triplets",
+        "fr": "Triades réflexes",
+        "es": "Tríadas por reflejo",
+        "pt-BR": "Tríades por reflexo"
+      },
+      "guidance": {
+        "en": "Adjectives, nouns or clauses arrive in threes by habit, and the third item is often a near-synonym of the second. Count what the content actually supplies: two strong items beat three padded ones, and four is fine when there are four. Keep a triplet that lists distinct, checkable things.",
+        "fr": "Adjectifs, noms ou propositions arrivent par trois par habitude, et le troisième élément double souvent le deuxième. Comptez ce que le contenu fournit vraiment : deux éléments solides valent mieux que trois gonflés, et quatre conviennent quand il y en a quatre. Gardez la triade qui énumère des choses distinctes et vérifiables.",
+        "es": "Adjetivos, sustantivos u oraciones llegan de tres en tres por costumbre, y el tercero suele repetir al segundo. Cuenta lo que el contenido aporta de verdad: dos elementos sólidos valen más que tres de relleno, y cuatro están bien si hay cuatro. Conserva la tríada que enumera cosas distintas y comprobables.",
+        "pt-BR": "Adjetivos, substantivos ou orações chegam em trios por hábito, e o terceiro item muitas vezes repete o segundo. Conte o que o conteúdo realmente oferece: dois itens fortes valem mais que três inflados, e quatro servem quando há quatro. Mantenha o trio que lista coisas distintas e verificáveis."
+      },
+      "families": ["rhetoric", "structure", "phrase"]
+    },
+    {
+      "id": "GW-CON-005",
+      "title": {
+        "en": "Stacked hedges",
+        "fr": "Précautions empilées",
+        "es": "Cautelas apiladas",
+        "pt-BR": "Ressalvas empilhadas"
+      },
+      "guidance": {
+        "en": "Several softeners pile onto one claim until it says almost nothing. Decide how sure the writer really is, then use one qualifier that matches that confidence. Where the uncertainty matters to the reader, say what it depends on instead of adding another “may”.",
+        "fr": "Plusieurs atténuations s’empilent sur une même affirmation jusqu’à la vider. Décidez du degré de certitude réel de l’auteur, puis gardez une seule nuance qui lui correspond. Quand l’incertitude compte pour le lecteur, dites de quoi elle dépend au lieu d’ajouter un « peut-être » de plus.",
+        "es": "Varias atenuaciones se apilan sobre una afirmación hasta dejarla casi vacía. Decide cuán seguro está realmente el autor y usa un solo matiz acorde. Cuando la incertidumbre importa al lector, di de qué depende en lugar de sumar otro «quizá».",
+        "pt-BR": "Várias atenuações se acumulam sobre uma afirmação até esvaziá-la. Decida o grau real de certeza do autor e use uma única ressalva que corresponda a ele. Quando a incerteza importa para o leitor, diga do que ela depende em vez de acrescentar mais um “talvez”."
+      },
+      "families": ["phrase", "register", "rhetoric", "lexicon"]
+    },
+    {
+      "id": "GW-CON-006",
+      "title": {
+        "en": "Manufactured balance",
+        "fr": "Équilibre de façade",
+        "es": "Equilibrio fabricado",
+        "pt-BR": "Equilíbrio fabricado"
+      },
+      "guidance": {
+        "en": "Every point is paired with an opposite view whether or not the evidence is split. Weigh the sides as the sources do: give the minority view the space it has earned, and say plainly when one side is far better supported. Real disagreement deserves both sides; settled facts do not.",
+        "fr": "Chaque point est flanqué d’un avis contraire, que les éléments soient partagés ou non. Pesez les positions comme le font les sources : donnez à l’avis minoritaire la place qu’il mérite et dites clairement quand une position est bien mieux étayée. Un vrai désaccord appelle les deux versions ; un fait établi, non.",
+        "es": "Cada punto lleva al lado una opinión contraria, esté o no dividida la evidencia. Pesa las posturas como lo hacen las fuentes: da a la minoritaria el espacio que se ha ganado y di con claridad cuándo una está mucho mejor respaldada. Un desacuerdo real merece las dos versiones; un hecho asentado, no.",
+        "pt-BR": "Cada ponto vem acompanhado de uma visão oposta, esteja a evidência dividida ou não. Pese os lados como as fontes pesam: dê à visão minoritária o espaço que ela conquistou e diga com clareza quando um lado é muito mais bem fundamentado. Divergência real merece os dois lados; fato estabelecido, não."
+      },
+      "families": ["rhetoric"]
+    },
+    {
+      "id": "GW-CON-007",
+      "title": {
+        "en": "Promotional tone",
+        "fr": "Ton publicitaire",
+        "es": "Tono promocional",
+        "pt-BR": "Tom promocional"
+      },
+      "guidance": {
+        "en": "Neutral text slides into sales copy: superlatives, exclamation marks, promises of ease and excellence. Replace praise with the specific property that would make a reader care, such as a price, a time saved or a limit removed. In marketing copy the energy may stay, but each claim still needs something true behind it.",
+        "fr": "Un texte neutre glisse vers l’argumentaire de vente : superlatifs, points d’exclamation, promesses de facilité et d’excellence. Remplacez l’éloge par la propriété précise qui intéresse le lecteur : un prix, un temps gagné, une contrainte levée. Dans un texte marketing, l’élan peut rester, mais chaque promesse doit reposer sur un fait.",
+        "es": "Un texto neutro se desliza hacia el folleto de ventas: superlativos, exclamaciones, promesas de facilidad y excelencia. Sustituye el elogio por la propiedad concreta que importa al lector, como un precio, un tiempo ahorrado o una limitación eliminada. En un texto comercial el impulso puede quedarse, pero cada promesa necesita algo cierto detrás.",
+        "pt-BR": "Um texto neutro escorrega para o folheto de vendas: superlativos, exclamações, promessas de facilidade e excelência. Troque o elogio pela propriedade concreta que interessa ao leitor, como um preço, um tempo poupado ou uma limitação removida. Em texto de marketing a energia pode ficar, mas cada promessa precisa de algo verdadeiro por trás."
+      },
+      "families": ["lexicon", "register", "punctuation", "phrase", "rhetoric", "formatting"]
+    },
+    {
+      "id": "GW-CON-008",
+      "title": {
+        "en": "Empty conclusion",
+        "fr": "Conclusion vide",
+        "es": "Conclusión vacía",
+        "pt-BR": "Conclusão vazia"
+      },
+      "guidance": {
+        "en": "The closing paragraph restates what was just said, often behind a summary cue, and adds nothing to act on. End on the last useful thing instead: a decision, an open question, a date, a next step. A recap earns its place only in long documents where readers jump straight to the end.",
+        "fr": "Le dernier paragraphe répète ce qui vient d’être dit, souvent derrière une formule de bilan, sans rien ajouter d’utile. Terminez plutôt sur le dernier élément qui sert : une décision, une question ouverte, une date, une prochaine étape. Un récapitulatif ne se justifie que dans un long document où l’on saute directement à la fin.",
+        "es": "El último párrafo repite lo que se acaba de decir, a menudo tras una fórmula de resumen, sin añadir nada aprovechable. Termina mejor en lo último que sirve: una decisión, una pregunta abierta, una fecha, un paso siguiente. Un resumen final solo se justifica en documentos largos donde se salta directo al final.",
+        "pt-BR": "O último parágrafo repete o que acabou de ser dito, muitas vezes atrás de uma fórmula de resumo, sem acrescentar nada útil. Termine no último elemento que serve: uma decisão, uma pergunta em aberto, uma data, um próximo passo. Um resumo final só se justifica em documentos longos, em que o leitor pula direto para o fim."
+      },
+      "families": ["structure", "phrase"]
+    },
+    {
+      "id": "GW-CON-009",
+      "title": {
+        "en": "Bold everywhere",
+        "fr": "Gras à tout-va",
+        "es": "Negrita por todas partes",
+        "pt-BR": "Negrito por toda parte"
+      },
+      "guidance": {
+        "en": "Bold marks so many phrases that nothing stands out and the page reads like a highlighted textbook. Keep bold for the few words a skimming reader must not miss, such as a deadline, a warning or a defined term. Let sentence structure carry the rest of the emphasis.",
+        "fr": "Le gras marque tant d’expressions que plus rien ne ressort et la page ressemble à un manuel surligné. Réservez-le aux quelques mots qu’un lecteur pressé ne doit pas manquer : une échéance, un avertissement, un terme défini. Laissez la construction de la phrase porter le reste de l’insistance.",
+        "es": "La negrita marca tantas expresiones que nada destaca y la página parece un libro subrayado. Resérvala para las pocas palabras que un lector apurado no debe pasar por alto: un plazo, una advertencia, un término definido. Deja que la construcción de la frase lleve el resto del énfasis.",
+        "pt-BR": "O negrito marca tantas expressões que nada se destaca e a página parece um livro grifado. Guarde-o para as poucas palavras que um leitor apressado não pode perder: um prazo, um aviso, um termo definido. Deixe a construção da frase carregar o resto da ênfase."
+      },
+      "families": ["formatting", "structure"]
+    },
+    {
+      "id": "GW-CON-010",
+      "title": {
+        "en": "Prose turned into lists",
+        "fr": "Prose découpée en listes",
+        "es": "Prosa convertida en listas",
+        "pt-BR": "Prosa transformada em listas"
+      },
+      "guidance": {
+        "en": "Reasoning that depends on “because” and “so” is chopped into bullets, and the links between ideas disappear. Use a list for items that are truly parallel and independent, such as steps, options or requirements. When the points build on each other, write sentences that say how.",
+        "fr": "Un raisonnement qui repose sur « parce que » et « donc » est haché en puces, et les liens entre les idées disparaissent. Gardez la liste pour des éléments vraiment parallèles et indépendants : étapes, options, exigences. Quand les points s’enchaînent, écrivez des phrases qui disent comment.",
+        "es": "Un razonamiento que depende de «porque» y «por eso» se trocea en viñetas y desaparecen los vínculos entre ideas. Usa la lista para elementos de verdad paralelos e independientes: pasos, opciones, requisitos. Cuando los puntos se apoyan unos en otros, escribe frases que digan cómo.",
+        "pt-BR": "Um raciocínio que depende de “porque” e “então” é picado em tópicos, e as ligações entre as ideias somem. Use lista para itens realmente paralelos e independentes: etapas, opções, requisitos. Quando os pontos se apoiam uns nos outros, escreva frases que digam como."
+      },
+      "families": ["structure", "formatting"]
+    },
+    {
+      "id": "GW-CON-011",
+      "title": {
+        "en": "Throat-clearing opening",
+        "fr": "Entrée en matière qui tourne autour",
+        "es": "Arranque que da rodeos",
+        "pt-BR": "Abertura que enrola"
+      },
+      "guidance": {
+        "en": "The first sentences restate the request, praise the topic or describe what the text is about to do before saying anything. Start with the answer, the news or the fact the reader came for; context can follow. A short frame is fine when the reader genuinely needs orientation first.",
+        "fr": "Les premières phrases reformulent la demande, vantent le sujet ou annoncent ce que le texte va faire avant de dire quoi que ce soit. Commencez par la réponse, la nouvelle ou le fait que le lecteur attend ; le contexte peut suivre. Un court cadrage reste utile quand le lecteur a vraiment besoin d’être orienté.",
+        "es": "Las primeras frases repiten la petición, elogian el tema o anuncian lo que el texto va a hacer antes de decir nada. Empieza por la respuesta, la noticia o el dato que el lector busca; el contexto puede venir después. Un encuadre breve sirve cuando el lector realmente necesita orientarse.",
+        "pt-BR": "As primeiras frases repetem o pedido, elogiam o tema ou anunciam o que o texto vai fazer antes de dizer qualquer coisa. Comece pela resposta, pela notícia ou pelo fato que o leitor procura; o contexto pode vir depois. Um enquadramento curto ajuda quando o leitor realmente precisa se situar."
+      },
+      "families": ["structure", "phrase", "rhetoric", "lexicon", "artifact"]
+    },
+    {
+      "id": "GW-CON-012",
+      "title": {
+        "en": "Chat interface residue",
+        "fr": "Résidus d’interface de discussion",
+        "es": "Restos de la interfaz de chat",
+        "pt-BR": "Resíduos da interface de chat"
+      },
+      "guidance": {
+        "en": "Pieces of the conversation that produced the text survive: greetings to the requester, offers of further help, source tokens, control tags. Remove the conversational frame and keep only what the final reader needs. Replace each leftover source marker with a real reference, or drop the claim it was meant to support.",
+        "fr": "Des morceaux de la conversation qui a produit le texte subsistent : salutations au demandeur, offres d’aide supplémentaire, jetons de source, balises de contrôle. Retirez ce cadre conversationnel et gardez seulement ce dont le lecteur final a besoin. Remplacez chaque repère de source restant par une vraie référence, ou supprimez l’affirmation qu’il devait appuyer.",
+        "es": "Sobreviven trozos de la conversación que produjo el texto: saludos a quien lo pidió, ofertas de más ayuda, tokens de fuente, etiquetas de control. Quita ese marco conversacional y deja solo lo que necesita el lector final. Cambia cada marcador de fuente restante por una referencia real, o elimina la afirmación que debía respaldar.",
+        "pt-BR": "Sobram pedaços da conversa que gerou o texto: cumprimentos a quem pediu, ofertas de mais ajuda, tokens de fonte, etiquetas de controle. Tire esse enquadramento de conversa e deixe só o que o leitor final precisa. Troque cada marcador de fonte que sobrou por uma referência real, ou retire a afirmação que ele deveria sustentar."
+      },
+      "families": ["artifact", "phrase", "unicode", "register"]
+    },
+    {
+      "id": "GW-CON-013",
+      "title": {
+        "en": "Assistant speaking about itself",
+        "fr": "Assistant qui parle de lui-même",
+        "es": "Asistente que habla de sí mismo",
+        "pt-BR": "Assistente falando de si mesmo"
+      },
+      "guidance": {
+        "en": "The text contains a tool describing its own nature, limits or refusal, which makes no sense under the author’s name. Delete the self-description and, if it hid a real limit, turn that limit into a plain statement about the information. Disclosure that a tool was used belongs where your policy puts it, not inside a sentence.",
+        "fr": "Le texte contient un outil qui décrit sa propre nature, ses limites ou son refus, ce qui n’a aucun sens sous la signature de l’auteur. Supprimez cette autodescription et, si elle cachait une vraie limite, transformez-la en constat simple sur l’information. La mention de l’usage d’un outil se place là où votre politique le prévoit, pas au milieu d’une phrase.",
+        "es": "El texto contiene una herramienta que describe su propia naturaleza, sus límites o su negativa, algo sin sentido bajo la firma del autor. Borra esa autodescripción y, si ocultaba un límite real, conviértelo en una afirmación sencilla sobre la información. La mención de que se usó una herramienta va donde tu política lo indique, no dentro de una frase.",
+        "pt-BR": "O texto contém uma ferramenta descrevendo a própria natureza, seus limites ou sua recusa, o que não faz sentido sob a assinatura do autor. Apague a autodescrição e, se ela escondia um limite real, transforme-o numa afirmação simples sobre a informação. A menção de que uma ferramenta foi usada vai onde sua política indicar, não no meio de uma frase."
+      },
+      "families": ["artifact", "register", "phrase"]
+    },
+    {
+      "id": "GW-CON-014",
+      "title": {
+        "en": "Unfilled template",
+        "fr": "Modèle non rempli",
+        "es": "Plantilla sin rellenar",
+        "pt-BR": "Modelo não preenchido"
+      },
+      "guidance": {
+        "en": "Fields meant to be replaced are still visible: bracketed labels, template variables, runs of X, editing markers, dummy text or empty links. Fill each one from the brief or ask for the missing value; never guess a name, date or amount. Treat any placeholder as blocking until a person confirms the real value.",
+        "fr": "Des champs à remplacer sont encore visibles : étiquettes entre crochets, variables de modèle, suites de X, marqueurs de travail, faux texte ou liens vides. Remplissez chacun à partir du brief ou demandez la valeur manquante ; n’inventez jamais un nom, une date ou un montant. Considérez tout champ non rempli comme bloquant jusqu’à confirmation par une personne.",
+        "es": "Siguen visibles campos que debían sustituirse: etiquetas entre corchetes, variables de plantilla, series de X, marcas de trabajo, texto de relleno o enlaces vacíos. Rellena cada uno a partir del encargo o pide el dato que falta; nunca inventes un nombre, una fecha o un importe. Considera bloqueante cualquier campo sin rellenar hasta que una persona confirme el valor.",
+        "pt-BR": "Ainda aparecem campos que deveriam ser substituídos: rótulos entre colchetes, variáveis de modelo, sequências de X, marcas de trabalho, texto fictício ou links vazios. Preencha cada um a partir do briefing ou peça o valor que falta; nunca invente nome, data ou valor. Trate qualquer campo não preenchido como bloqueante até uma pessoa confirmar o valor real."
+      },
+      "families": ["placeholder"]
+    },
+    {
+      "id": "GW-CON-015",
+      "title": {
+        "en": "Invisible and control characters",
+        "fr": "Caractères invisibles et de contrôle",
+        "es": "Caracteres invisibles y de control",
+        "pt-BR": "Caracteres invisíveis e de controle"
+      },
+      "guidance": {
+        "en": "The text holds characters a reader cannot see: zero-width marks, direction controls, tag characters, stray selectors or fillers. They can split words, mislead filters or carry hidden instructions, so report each one with its position and let a person decide. Legitimate cases stay: French no-break spaces, emoji joiners, joiners in scripts that need them, a leading byte order mark.",
+        "fr": "Le texte contient des caractères que le lecteur ne voit pas : marques sans chasse, contrôles de direction, caractères d’étiquette, sélecteurs ou remplissages égarés. Ils peuvent couper des mots, tromper des filtres ou transporter des consignes cachées ; signalez chacun avec sa position et laissez une personne trancher. Les cas légitimes restent : espaces insécables françaises, liants d’emoji, liants des écritures qui en ont besoin, marque d’ordre des octets en tête.",
+        "es": "El texto contiene caracteres que el lector no ve: marcas de ancho cero, controles de dirección, caracteres de etiqueta, selectores o rellenos sueltos. Pueden partir palabras, engañar a filtros o llevar instrucciones ocultas, así que señala cada uno con su posición y deja que una persona decida. Los casos legítimos se quedan: espacios de no separación, unidores de emoji, unidores de escrituras que los necesitan, la marca de orden de bytes inicial.",
+        "pt-BR": "O texto contém caracteres que o leitor não vê: marcas de largura zero, controles de direção, caracteres de etiqueta, seletores ou preenchimentos soltos. Eles podem dividir palavras, enganar filtros ou carregar instruções ocultas, então aponte cada um com sua posição e deixe uma pessoa decidir. Os casos legítimos ficam: espaços não separáveis, unificadores de emoji, unificadores de escritas que precisam deles, a marca de ordem de bytes inicial."
+      },
+      "families": ["unicode"]
+    },
+    {
+      "id": "GW-CON-016",
+      "title": {
+        "en": "Encoding and conversion damage",
+        "fr": "Dégâts d’encodage et de conversion",
+        "es": "Daños de codificación y conversión",
+        "pt-BR": "Danos de codificação e conversão"
+      },
+      "guidance": {
+        "en": "Letters were lost or garbled on the way: replacement characters, accented letters turned into two odd symbols, escape codes written out, values printed as program placeholders. Go back to the original source and restore the exact characters; do not retype names or figures from memory. If no original exists, flag the passage for the author.",
+        "fr": "Des lettres ont été perdues ou brouillées en route : caractères de substitution, lettres accentuées changées en deux symboles bizarres, codes d’échappement écrits en clair, valeurs imprimées comme des résidus de programme. Revenez à la source d’origine et rétablissez les caractères exacts ; ne retapez pas de mémoire un nom ou un chiffre. Sans original, signalez le passage à l’auteur.",
+        "es": "Se perdieron o se deformaron letras por el camino: caracteres de sustitución, letras acentuadas convertidas en dos símbolos raros, códigos de escape escritos tal cual, valores impresos como restos de programa. Vuelve a la fuente original y restaura los caracteres exactos; no reescribas de memoria un nombre o una cifra. Si no hay original, señala el pasaje al autor.",
+        "pt-BR": "Letras se perderam ou se embaralharam no caminho: caracteres de substituição, letras acentuadas viradas em dois símbolos estranhos, códigos de escape escritos por extenso, valores impressos como resíduos de programa. Volte à fonte original e restaure os caracteres exatos; não redigite de memória um nome ou um número. Sem original, aponte o trecho para o autor."
+      },
+      "families": ["unicode", "artifact"]
+    },
+    {
+      "id": "GW-CON-017",
+      "title": {
+        "en": "Leaked or broken markup",
+        "fr": "Balisage cassé ou apparent",
+        "es": "Marcado roto o a la vista",
+        "pt-BR": "Marcação quebrada ou aparente"
+      },
+      "guidance": {
+        "en": "Formatting syntax shows up as raw characters: hash signs mid-line, asterisks that never became bold, entities, comments, data structures or a code fence around ordinary prose. Fix the markup for the destination format, or remove it if the destination is plain text. Check hidden comments before deleting them; they sometimes hold an instruction or a note for the author.",
+        "fr": "La syntaxe de mise en forme apparaît en clair : dièses en milieu de ligne, astérisques jamais devenus du gras, entités, commentaires, structures de données ou bloc de code autour de prose ordinaire. Corrigez le balisage pour le format de destination, ou retirez-le si la destination est du texte brut. Lisez les commentaires cachés avant de les supprimer : ils contiennent parfois une consigne ou une note pour l’auteur.",
+        "es": "La sintaxis de formato aparece en crudo: almohadillas a mitad de línea, asteriscos que nunca fueron negrita, entidades, comentarios, estructuras de datos o un bloque de código alrededor de prosa normal. Corrige el marcado para el formato de destino, o quítalo si el destino es texto plano. Lee los comentarios ocultos antes de borrarlos; a veces guardan una instrucción o una nota para el autor.",
+        "pt-BR": "A sintaxe de formatação aparece crua: cerquilhas no meio da linha, asteriscos que nunca viraram negrito, entidades, comentários, estruturas de dados ou bloco de código em volta de prosa comum. Corrija a marcação para o formato de destino, ou remova-a se o destino for texto simples. Leia os comentários ocultos antes de apagá-los; às vezes guardam uma instrução ou uma nota para o autor."
+      },
+      "families": ["formatting", "artifact", "citation"]
+    },
+    {
+      "id": "GW-CON-018",
+      "title": {
+        "en": "Reference form",
+        "fr": "Forme des références",
+        "es": "Forma de las referencias",
+        "pt-BR": "Forma das referências"
+      },
+      "guidance": {
+        "en": "Identifiers and links look wrong on their face: a DOI split by a space, an ISBN with the wrong length, a search results page offered as a source. Repair the form from the actual document and cite the page that holds the information. A well-formed identifier proves nothing about content, so the claim still needs checking against the source.",
+        "fr": "Les identifiants et les liens sont visiblement mal formés : DOI coupé par une espace, ISBN de mauvaise longueur, page de résultats de recherche présentée comme source. Corrigez la forme à partir du document réel et citez la page qui contient l’information. Un identifiant bien formé ne prouve rien sur le contenu : l’affirmation doit encore être vérifiée dans la source.",
+        "es": "Los identificadores y enlaces están mal formados a simple vista: un DOI partido por un espacio, un ISBN con la longitud equivocada, una página de resultados de búsqueda como fuente. Corrige la forma a partir del documento real y cita la página que contiene la información. Un identificador bien formado no prueba nada sobre el contenido; la afirmación aún debe contrastarse con la fuente.",
+        "pt-BR": "Identificadores e links estão visivelmente malformados: um DOI dividido por espaço, um ISBN com comprimento errado, uma página de resultados de busca como fonte. Corrija a forma a partir do documento real e cite a página que contém a informação. Um identificador bem formado não prova nada sobre o conteúdo; a afirmação ainda precisa ser conferida na fonte."
+      },
+      "families": ["citation"]
+    },
+    {
+      "id": "GW-CON-019",
+      "title": {
+        "en": "Tracking and referral tags",
+        "fr": "Étiquettes de suivi et de provenance",
+        "es": "Etiquetas de seguimiento y procedencia",
+        "pt-BR": "Etiquetas de rastreamento e de origem"
+      },
+      "guidance": {
+        "en": "Links carry parameters that record a campaign, a click or the tool that suggested the page. Report them and let the editor decide under the publication’s rules; a referral tag may be the only trace of how a source was found. Never strip a parameter in order to hide provenance or sponsorship.",
+        "fr": "Des liens portent des paramètres qui enregistrent une campagne, un clic ou l’outil qui a suggéré la page. Signalez-les et laissez l’éditeur décider selon les règles de la publication ; une étiquette de provenance peut être la seule trace de la façon dont une source a été trouvée. Ne retirez jamais un paramètre pour masquer une provenance ou un parrainage.",
+        "es": "Los enlaces llevan parámetros que registran una campaña, un clic o la herramienta que sugirió la página. Señálalos y deja que el editor decida según las normas de la publicación; una etiqueta de procedencia puede ser la única huella de cómo se encontró una fuente. Nunca quites un parámetro para ocultar una procedencia o un patrocinio.",
+        "pt-BR": "Os links trazem parâmetros que registram uma campanha, um clique ou a ferramenta que sugeriu a página. Aponte-os e deixe o editor decidir conforme as regras da publicação; uma etiqueta de origem pode ser o único rastro de como a fonte foi encontrada. Nunca remova um parâmetro para esconder origem ou patrocínio."
+      },
+      "families": ["citation", "artifact"]
+    },
+    {
+      "id": "GW-CON-020",
+      "title": {
+        "en": "Denial then correction",
+        "fr": "Négation puis rectification",
+        "es": "Negación y luego corrección",
+        "pt-BR": "Negação seguida de correção"
+      },
+      "guidance": {
+        "en": "A sentence first rejects a claim nobody made, then supplies the “real” point: it is not just X, it is Y. State Y directly unless a reader is actually likely to believe X. Keep the contrast when it answers a real misconception the audience holds.",
+        "fr": "Une phrase rejette d’abord une idée que personne n’a avancée, puis livre la « vraie » idée : ce n’est pas seulement X, c’est Y. Affirmez Y directement, sauf si le lecteur risque vraiment de croire X. Gardez l’opposition quand elle répond à une idée reçue réelle du public.",
+        "es": "Una frase rechaza primero algo que nadie dijo y luego entrega la idea «verdadera»: no es solo X, es Y. Di Y directamente, salvo que el lector de verdad pueda creer X. Conserva el contraste cuando responde a un error real de la audiencia.",
+        "pt-BR": "Uma frase primeiro rejeita algo que ninguém disse e depois entrega a ideia “verdadeira”: não é só X, é Y. Diga Y diretamente, a menos que o leitor de fato possa acreditar em X. Mantenha o contraste quando ele responde a um equívoco real do público."
+      },
+      "families": ["rhetoric", "phrase"]
+    },
+    {
+      "id": "GW-CON-021",
+      "title": {
+        "en": "Staged questions and reveals",
+        "fr": "Questions et révélations mises en scène",
+        "es": "Preguntas y revelaciones escenificadas",
+        "pt-BR": "Perguntas e revelações encenadas"
+      },
+      "guidance": {
+        "en": "The writer asks a question only to answer it in the next sentence, often several times in a row, or announces that the answer or the good news is coming instead of giving it. Turn the answer into the sentence and drop the question or the announcement. One well-placed question can open a section; a chain of them reads like a script.",
+        "fr": "L’auteur pose une question pour y répondre dans la phrase suivante, souvent plusieurs fois de suite, ou annonce que la réponse ou la bonne nouvelle arrive au lieu de la donner. Faites de la réponse la phrase et supprimez la question ou l’annonce. Une question bien placée peut ouvrir une section ; une série de questions sonne comme un script.",
+        "es": "El autor plantea una pregunta solo para responderla en la frase siguiente, a menudo varias veces seguidas, o anuncia que llega la respuesta o la buena noticia en lugar de darla. Convierte la respuesta en la frase y quita la pregunta o el anuncio. Una pregunta bien colocada puede abrir una sección; una cadena de ellas suena a guion.",
+        "pt-BR": "O autor faz uma pergunta só para respondê-la na frase seguinte, muitas vezes várias vezes seguidas, ou anuncia que a resposta ou a boa notícia está chegando em vez de dá-la. Transforme a resposta na frase e tire a pergunta ou o anúncio. Uma pergunta bem colocada pode abrir uma seção; uma sequência delas soa como roteiro."
+      },
+      "families": ["rhetoric", "phrase"]
+    },
+    {
+      "id": "GW-CON-022",
+      "title": {
+        "en": "Synonym cycling",
+        "fr": "Ronde des synonymes",
+        "es": "Rotación de sinónimos",
+        "pt-BR": "Rodízio de sinônimos"
+      },
+      "guidance": {
+        "en": "The same thing is renamed in every sentence to avoid repetition, and readers start to wonder whether these are different things. In technical, legal or instructional text, pick one term and keep it. Variation is welcome in narrative prose, as long as the referent stays unmistakable.",
+        "fr": "La même chose change de nom à chaque phrase pour éviter une répétition, et le lecteur finit par se demander s’il s’agit de choses différentes. Dans un texte technique, juridique ou pédagogique, choisissez un terme et tenez-le. La variation a sa place dans le récit, tant que l’objet désigné reste évident.",
+        "es": "Lo mismo cambia de nombre en cada frase para no repetir, y el lector acaba dudando si se trata de cosas distintas. En textos técnicos, jurídicos o didácticos, elige un término y mantenlo. La variación cabe en la narración, siempre que el referente siga siendo inequívoco.",
+        "pt-BR": "A mesma coisa muda de nome a cada frase para evitar repetição, e o leitor começa a duvidar se são coisas diferentes. Em texto técnico, jurídico ou didático, escolha um termo e mantenha. A variação cabe na narrativa, desde que o referente continue inconfundível."
+      },
+      "families": ["lexicon", "repetition"]
+    },
+    {
+      "id": "GW-CON-023",
+      "title": {
+        "en": "Uniform rhythm",
+        "fr": "Rythme uniforme",
+        "es": "Ritmo uniforme",
+        "pt-BR": "Ritmo uniforme"
+      },
+      "guidance": {
+        "en": "Sentences share the same length and shape, paragraph after paragraph, and the text drones. Let the content set the rhythm: a short sentence for the key fact, a longer one for a condition or an explanation. Measure before rewriting, and leave an author’s deliberate cadence alone.",
+        "fr": "Les phrases ont la même longueur et la même forme, paragraphe après paragraphe, et le texte ronronne. Laissez le contenu dicter le rythme : une phrase courte pour le fait clé, une plus longue pour une condition ou une explication. Mesurez avant de réécrire et respectez la cadence voulue par l’auteur.",
+        "es": "Las frases tienen la misma longitud y la misma forma, párrafo tras párrafo, y el texto se vuelve monótono. Deja que el contenido marque el ritmo: una frase corta para el dato clave, una más larga para una condición o una explicación. Mide antes de reescribir y respeta la cadencia elegida por el autor.",
+        "pt-BR": "As frases têm o mesmo tamanho e a mesma forma, parágrafo após parágrafo, e o texto fica monótono. Deixe o conteúdo ditar o ritmo: uma frase curta para o fato principal, uma mais longa para uma condição ou explicação. Meça antes de reescrever e respeite a cadência escolhida pelo autor."
+      },
+      "families": ["repetition", "structure"]
+    },
+    {
+      "id": "GW-CON-024",
+      "title": {
+        "en": "Repeated sentence openings",
+        "fr": "Attaques de phrase répétées",
+        "es": "Arranques de frase repetidos",
+        "pt-BR": "Inícios de frase repetidos"
+      },
+      "guidance": {
+        "en": "Consecutive sentences start with the same word or phrase, which flattens the paragraph. Merge sentences that share a subject, or lead with the element that is new in each. Keep a repeated opening when it is a deliberate device, such as parallel instructions or a refrain.",
+        "fr": "Des phrases consécutives commencent par le même mot ou la même expression, ce qui aplatit le paragraphe. Fusionnez celles qui partagent un sujet, ou placez en tête ce qui est nouveau dans chacune. Gardez l’attaque répétée quand c’est un procédé voulu, comme des consignes parallèles ou un refrain.",
+        "es": "Frases seguidas empiezan con la misma palabra o expresión, lo que aplana el párrafo. Une las que comparten sujeto o pon delante lo que es nuevo en cada una. Conserva el arranque repetido cuando es un recurso deliberado, como instrucciones paralelas o un estribillo.",
+        "pt-BR": "Frases seguidas começam com a mesma palavra ou expressão, o que achata o parágrafo. Junte as que têm o mesmo sujeito ou coloque na frente o que é novo em cada uma. Mantenha o início repetido quando for recurso deliberado, como instruções paralelas ou um refrão."
+      },
+      "families": ["repetition", "structure"]
+    },
+    {
+      "id": "GW-CON-025",
+      "title": {
+        "en": "Abstract noun pile-ups",
+        "fr": "Empilement de noms abstraits",
+        "es": "Acumulación de sustantivos abstractos",
+        "pt-BR": "Acúmulo de substantivos abstratos"
+      },
+      "guidance": {
+        "en": "Actions hide inside chains of abstract nouns, so nobody seems to do anything. Find the verb buried in the noun and the person who acts, then write them as subject and verb. Some fields have fixed nominal terms; keep those and simplify around them.",
+        "fr": "Les actions se cachent dans des chaînes de noms abstraits, si bien que personne ne semble agir. Retrouvez le verbe enfoui dans le nom et la personne qui agit, puis écrivez-les comme sujet et verbe. Certains domaines ont des termes nominaux figés : gardez-les et simplifiez autour.",
+        "es": "Las acciones se esconden en cadenas de sustantivos abstractos y nadie parece hacer nada. Encuentra el verbo enterrado en el sustantivo y a quien actúa, y escríbelos como sujeto y verbo. Algunos campos tienen términos nominales fijos; consérvalos y simplifica alrededor.",
+        "pt-BR": "As ações se escondem em cadeias de substantivos abstratos, e ninguém parece fazer nada. Encontre o verbo enterrado no substantivo e quem age, e escreva-os como sujeito e verbo. Algumas áreas têm termos nominais fixos; mantenha-os e simplifique em volta."
+      },
+      "families": ["lexicon", "register"]
+    },
+    {
+      "id": "GW-CON-026",
+      "title": {
+        "en": "Decorative symbols",
+        "fr": "Symboles décoratifs",
+        "es": "Símbolos decorativos",
+        "pt-BR": "Símbolos decorativos"
+      },
+      "guidance": {
+        "en": "Emoji, keycaps, arrows and styled Unicode letters decorate headings and lists where the register does not call for them. They also trip screen readers and search. Use them only where the audience and channel expect them, and never as the sole carrier of meaning.",
+        "fr": "Emoji, touches numérotées, flèches et lettres Unicode stylisées ornent titres et listes là où le registre ne s’y prête pas. Ils gênent aussi les lecteurs d’écran et la recherche. Employez-les seulement là où le public et le canal les attendent, et jamais comme seul porteur du sens.",
+        "es": "Emoji, teclas numeradas, flechas y letras Unicode estilizadas adornan títulos y listas donde el registro no lo pide. También confunden a lectores de pantalla y buscadores. Úsalos solo donde el público y el canal los esperan, y nunca como único portador del sentido.",
+        "pt-BR": "Emoji, teclas numeradas, setas e letras Unicode estilizadas enfeitam títulos e listas onde o registro não pede. Também atrapalham leitores de tela e buscas. Use-os só onde o público e o canal esperam, e nunca como único portador do sentido."
+      },
+      "families": ["formatting", "typography", "unicode"]
+    },
+    {
+      "id": "GW-CON-027",
+      "title": {
+        "en": "Dash overuse",
+        "fr": "Abus du tiret",
+        "es": "Abuso de la raya",
+        "pt-BR": "Abuso do travessão"
+      },
+      "guidance": {
+        "en": "Long dashes appear in sentence after sentence to bolt on asides and afterthoughts. Pick the lighter mark the sentence needs: a comma for a short aside, parentheses for a true digression, a full stop when the afterthought deserves its own sentence. Dialogue dashes in French, Spanish and Portuguese fiction are a different convention and stay.",
+        "fr": "Les tirets longs reviennent phrase après phrase pour greffer apartés et ajouts. Choisissez le signe plus léger dont la phrase a besoin : une virgule pour un court aparté, des parenthèses pour une vraie digression, un point quand l’ajout mérite sa propre phrase. Les tirets de dialogue du récit relèvent d’une autre convention et restent.",
+        "es": "Las rayas aparecen frase tras frase para añadir incisos y ocurrencias. Elige el signo más ligero que necesite la frase: una coma para un inciso breve, paréntesis para una digresión real, un punto cuando el añadido merece su propia frase. La raya de diálogo en la narrativa es otra convención y se queda.",
+        "pt-BR": "Travessões aparecem frase após frase para acoplar apartes e acréscimos. Escolha o sinal mais leve que a frase precisa: vírgula para um aparte curto, parênteses para uma digressão de verdade, ponto quando o acréscimo merece frase própria. O travessão de diálogo na ficção é outra convenção e fica."
+      },
+      "families": ["punctuation", "typography", "structure"]
+    },
+    {
+      "id": "GW-CON-028",
+      "title": {
+        "en": "Over-sectioning",
+        "fr": "Découpage excessif",
+        "es": "Exceso de secciones",
+        "pt-BR": "Excesso de seções"
+      },
+      "guidance": {
+        "en": "Short texts are split under many headings, sometimes one per paragraph, all built on the same pattern. Merge sections that do not need to be found on their own, and write headings that name the content rather than decorate it. Long reference documents may keep a dense structure if readers navigate by it.",
+        "fr": "Des textes courts sont découpés sous de nombreux titres, parfois un par paragraphe, tous construits sur le même moule. Fusionnez les sections qu’on n’a pas besoin de retrouver isolément, et écrivez des titres qui nomment le contenu au lieu de l’orner. Un long document de référence peut garder une structure dense si le lecteur s’y repère.",
+        "es": "Textos breves se dividen en muchos títulos, a veces uno por párrafo, todos con el mismo molde. Une las secciones que no hace falta encontrar por separado y escribe títulos que nombren el contenido en lugar de adornarlo. Un documento de consulta largo puede mantener una estructura densa si el lector se orienta con ella.",
+        "pt-BR": "Textos curtos são divididos em muitos títulos, às vezes um por parágrafo, todos no mesmo molde. Junte as seções que não precisam ser encontradas isoladamente e escreva títulos que nomeiem o conteúdo em vez de enfeitá-lo. Um documento de referência longo pode manter estrutura densa se o leitor se orienta por ela."
+      },
+      "families": ["structure", "formatting"]
+    },
+    {
+      "id": "GW-CON-029",
+      "title": {
+        "en": "Interchangeable detail and worn imagery",
+        "fr": "Détails interchangeables et images usées",
+        "es": "Detalles intercambiables e imágenes gastadas",
+        "pt-BR": "Detalhes intercambiáveis e imagens gastas"
+      },
+      "guidance": {
+        "en": "Examples, descriptions and images are so generic that they would fit any company, city or product: a worn metaphor such as a landscape or a journey, or a vague label such as a holistic approach. Replace them with the specific case from the brief: the actual figure, the named place, the real customer situation. If the brief has no specifics, ask for them rather than inventing plausible ones.",
+        "fr": "Les exemples, descriptions et images sont si génériques qu’ils conviendraient à n’importe quelle entreprise, ville ou produit : une métaphore usée comme le paysage ou le voyage, une étiquette floue comme l’approche holistique. Remplacez-les par le cas précis du brief : le chiffre réel, le lieu nommé, la vraie situation client. Si le brief n’en fournit pas, demandez-les au lieu d’en inventer de vraisemblables.",
+        "es": "Los ejemplos, descripciones e imágenes son tan genéricos que valdrían para cualquier empresa, ciudad o producto: una metáfora gastada como el paisaje o el viaje, una etiqueta vaga como el enfoque holístico. Sustitúyelos por el caso concreto del encargo: la cifra real, el lugar con nombre, la situación verdadera del cliente. Si el encargo no los trae, pídelos en lugar de inventar otros verosímiles.",
+        "pt-BR": "Exemplos, descrições e imagens são tão genéricos que serviriam para qualquer empresa, cidade ou produto: uma metáfora gasta como a paisagem ou a jornada, um rótulo vago como a abordagem holística. Troque-os pelo caso específico do briefing: o número real, o lugar com nome, a situação verdadeira do cliente. Se o briefing não traz detalhes, peça-os em vez de inventar outros plausíveis."
+      },
+      "families": ["rhetoric", "phrase", "lexicon", "register"]
+    },
+    {
+      "id": "GW-CON-030",
+      "title": {
+        "en": "Flattering the reader",
+        "fr": "Flatterie du lecteur",
+        "es": "Halagar al lector",
+        "pt-BR": "Bajular o leitor"
+      },
+      "guidance": {
+        "en": "The text compliments the question, agrees warmly before answering or reassures the reader without cause. Cut the compliment and start with substance. Warmth is welcome in customer replies when it is specific to the person’s situation, not a formula.",
+        "fr": "Le texte complimente la question, approuve chaleureusement avant de répondre ou rassure le lecteur sans raison. Supprimez le compliment et commencez par le fond. La chaleur a sa place dans une réponse client quand elle tient à la situation de la personne, pas à une formule.",
+        "es": "El texto elogia la pregunta, asiente con entusiasmo antes de responder o tranquiliza al lector sin motivo. Quita el elogio y empieza por el fondo. La calidez cabe en respuestas a clientes cuando se refiere a la situación concreta de la persona, no a una fórmula.",
+        "pt-BR": "O texto elogia a pergunta, concorda calorosamente antes de responder ou tranquiliza o leitor sem motivo. Corte o elogio e comece pelo conteúdo. O calor humano cabe em respostas a clientes quando se refere à situação da pessoa, não a uma fórmula."
+      },
+      "families": ["phrase", "register", "artifact"]
+    },
+    {
+      "id": "GW-CON-031",
+      "title": {
+        "en": "Significance tails",
+        "fr": "Queues de phrase qui commentent",
+        "es": "Coletillas que comentan",
+        "pt-BR": "Rabichos que comentam"
+      },
+      "guidance": {
+        "en": "A factual sentence ends with a trailing clause that comments on its own importance, such as underlining, reflecting or paving the way for something. Delete the tail and check whether the fact stands alone; it usually does. If the consequence matters, give it a sentence with its own evidence.",
+        "fr": "Une phrase factuelle se termine par une proposition qui commente sa propre importance : elle souligne, reflète ou ouvre la voie à quelque chose. Supprimez cette queue et voyez si le fait tient seul ; c’est presque toujours le cas. Si la conséquence compte, donnez-lui une phrase avec sa propre preuve.",
+        "es": "Una frase de hechos termina con una coletilla que comenta su propia importancia: subraya, refleja o allana el camino a algo. Borra la coletilla y comprueba si el hecho se sostiene solo; casi siempre lo hace. Si la consecuencia importa, dale una frase con su propia prueba.",
+        "pt-BR": "Uma frase factual termina com uma oração que comenta a própria importância: ressalta, reflete ou abre caminho para algo. Apague o rabicho e veja se o fato se sustenta sozinho; quase sempre se sustenta. Se a consequência importa, dê a ela uma frase com evidência própria."
+      },
+      "families": ["rhetoric", "phrase", "lexicon"]
+    },
+    {
+      "id": "GW-CON-032",
+      "title": {
+        "en": "Mechanical symmetry",
+        "fr": "Symétrie mécanique",
+        "es": "Simetría mecánica",
+        "pt-BR": "Simetria mecânica"
+      },
+      "guidance": {
+        "en": "Sections have the same number of paragraphs, paragraphs the same number of sentences, and pros always match cons. Let each part be as long as its content requires. Symmetry is right for comparison tables and parallel procedures, not as a default shape.",
+        "fr": "Les sections comptent le même nombre de paragraphes, les paragraphes le même nombre de phrases, et les avantages répondent toujours aux inconvénients. Donnez à chaque partie la longueur que son contenu exige. La symétrie convient aux tableaux comparatifs et aux procédures parallèles, pas comme forme par défaut.",
+        "es": "Las secciones tienen el mismo número de párrafos, los párrafos el mismo número de frases, y las ventajas siempre igualan a los inconvenientes. Deja que cada parte mida lo que su contenido exige. La simetría va bien en tablas comparativas y procedimientos paralelos, no como forma por defecto.",
+        "pt-BR": "As seções têm o mesmo número de parágrafos, os parágrafos o mesmo número de frases, e as vantagens sempre empatam com as desvantagens. Deixe cada parte ter o tamanho que o conteúdo exige. Simetria serve para tabelas comparativas e procedimentos paralelos, não como forma padrão."
+      },
+      "families": ["structure"]
+    },
+    {
+      "id": "GW-CON-033",
+      "title": {
+        "en": "Boilerplate outlook",
+        "fr": "Perspectives de convenance",
+        "es": "Perspectivas de relleno",
+        "pt-BR": "Perspectivas de praxe"
+      },
+      "guidance": {
+        "en": "The text closes on a generic look ahead: challenges remain, the future is bright, much is still to be done. Either name a concrete upcoming event, risk or decision, or end where the content ends. An outlook section belongs in reports whose readers must plan on it.",
+        "fr": "Le texte se termine sur une projection générique : des défis demeurent, l’avenir est prometteur, beaucoup reste à faire. Nommez un événement, un risque ou une décision à venir précis, ou arrêtez-vous là où le contenu s’arrête. Une partie prospective a sa place dans les rapports dont les lecteurs doivent planifier.",
+        "es": "El texto cierra con una mirada genérica al futuro: quedan retos, el porvenir es prometedor, queda mucho por hacer. Nombra un acontecimiento, un riesgo o una decisión próximos y concretos, o termina donde termina el contenido. Un apartado de perspectivas tiene sentido en informes con los que el lector debe planificar.",
+        "pt-BR": "O texto fecha com um olhar genérico para o futuro: desafios permanecem, o futuro é promissor, há muito a fazer. Nomeie um evento, risco ou decisão concretos que estão por vir, ou termine onde o conteúdo termina. Uma seção de perspectivas cabe em relatórios que o leitor usa para planejar."
+      },
+      "families": ["structure", "rhetoric", "phrase"]
+    },
+    {
+      "id": "GW-CON-034",
+      "title": {
+        "en": "Currency caveats from a tool",
+        "fr": "Réserves de fraîcheur d’un outil",
+        "es": "Advertencias de actualidad de una herramienta",
+        "pt-BR": "Ressalvas de atualidade de uma ferramenta"
+      },
+      "guidance": {
+        "en": "Sentences warn that information may be outdated as of some training or update point, a caveat that belongs to a tool, not to the author. Check the fact against a dated source and state the date the fact refers to. If it cannot be checked, mark it for verification instead of keeping a vague disclaimer.",
+        "fr": "Des phrases préviennent que l’information peut dater d’une mise à jour ou d’un entraînement, une réserve qui appartient à un outil et non à l’auteur. Vérifiez le fait dans une source datée et indiquez la date à laquelle il se rapporte. S’il ne peut pas être vérifié, marquez-le à vérifier au lieu de garder une réserve floue.",
+        "es": "Hay frases que advierten de que la información puede estar desfasada respecto a una actualización o entrenamiento, una salvedad propia de una herramienta y no del autor. Contrasta el dato con una fuente fechada e indica a qué fecha se refiere. Si no puede comprobarse, márcalo para verificar en lugar de dejar una advertencia vaga.",
+        "pt-BR": "Há frases avisando que a informação pode estar desatualizada em relação a uma atualização ou treinamento, uma ressalva de ferramenta, não do autor. Confira o fato numa fonte datada e informe a data a que ele se refere. Se não der para conferir, marque para verificação em vez de manter um aviso vago."
+      },
+      "families": ["artifact", "register"]
+    },
+    {
+      "id": "GW-CON-035",
+      "title": {
+        "en": "Register drift",
+        "fr": "Glissements de registre",
+        "es": "Deriva de registro",
+        "pt-BR": "Deriva de registro"
+      },
+      "guidance": {
+        "en": "The text switches between formal and familiar address, or between neutral and chatty tone, without a reason. Fix the register from the brief and the audience, then align every form of address and every greeting. A deliberate shift, such as a quoted customer, should be marked as such.",
+        "fr": "Le texte passe du vouvoiement au tutoiement, ou d’un ton neutre à un ton bavard, sans raison. Fixez le registre d’après le brief et le public, puis alignez chaque forme d’adresse et chaque formule. Un changement voulu, comme un client cité, doit être signalé comme tel.",
+        "es": "El texto alterna entre usted y tú, o entre un tono neutro y otro charlatán, sin motivo. Fija el registro según el encargo y el público, y alinea cada forma de tratamiento y cada saludo. Un cambio deliberado, como la cita de un cliente, debe marcarse como tal.",
+        "pt-BR": "O texto alterna entre o senhor e você, ou entre um tom neutro e outro descontraído, sem motivo. Defina o registro pelo briefing e pelo público e alinhe cada forma de tratamento e cada saudação. Uma mudança deliberada, como a fala citada de um cliente, deve ser marcada como tal."
+      },
+      "families": ["register"]
+    },
+    {
+      "id": "GW-CON-036",
+      "title": {
+        "en": "Typographic conventions",
+        "fr": "Conventions typographiques",
+        "es": "Convenciones tipográficas",
+        "pt-BR": "Convenções tipográficas"
+      },
+      "guidance": {
+        "en": "Punctuation, quotation marks, apostrophes, dashes, spacing, capitals, abbreviations, ordinals, and the way numbers, dates, times and amounts are written do not follow the conventions of the target language, or follow several in the same document, a sign of text assembled from several sources. Choose the convention of the target language and house style, then apply it throughout, headings included. Leave quoted material, interface labels and code exactly as they are.",
+        "fr": "Ponctuation, guillemets, apostrophes, tirets, espaces, majuscules, abréviations, ordinaux et écriture des nombres, dates, heures et montants ne suivent pas les conventions de la langue cible, ou en suivent plusieurs dans le même document, signe d’un texte assemblé à partir de plusieurs sources. Choisissez la convention de la langue cible et de la maison, puis appliquez-la partout, titres compris. Laissez intacts les citations, les libellés d’interface et le code.",
+        "es": "Puntuación, comillas, apóstrofos, rayas, espacios, mayúsculas, abreviaturas, ordinales y la escritura de números, fechas, horas e importes no siguen las convenciones de la lengua de destino, o siguen varias en un mismo documento, señal de un texto armado con varias fuentes. Elige la convención de la lengua de destino y del estilo de la casa y aplícala en todo el texto, títulos incluidos. Deja intactas las citas, las etiquetas de interfaz y el código.",
+        "pt-BR": "Pontuação, aspas, apóstrofos, travessões, espaçamentos, maiúsculas, abreviaturas, ordinais e a escrita de números, datas, horas e valores não seguem as convenções da língua de destino, ou seguem várias no mesmo documento, sinal de texto montado a partir de várias fontes. Escolha a convenção da língua de destino e do estilo da casa e aplique em todo o texto, inclusive nos títulos. Deixe citações, rótulos de interface e código exatamente como estão."
+      },
+      "families": ["typography", "punctuation", "structure", "formatting"]
+    },
+    {
+      "id": "GW-CON-037",
+      "title": {
+        "en": "Copy-and-edit slips",
+        "fr": "Scories de copier-coller et de correction",
+        "es": "Restos de copiar, pegar y corregir",
+        "pt-BR": "Resíduos de copiar, colar e editar"
+      },
+      "guidance": {
+        "en": "Small mechanical faults left by editing: a doubled word, doubled punctuation, a space before a comma, several spaces between words. Fix them silently; they carry no meaning. When one appears inside a quotation, keep it and mark it if the house style requires.",
+        "fr": "Petites fautes mécaniques laissées par la correction : mot doublé, ponctuation doublée, espace avant une virgule, plusieurs espaces entre deux mots. Corrigez-les sans commentaire ; elles ne portent aucun sens. Dans une citation, gardez-les et signalez-les si la maison l’exige.",
+        "es": "Pequeños fallos mecánicos que deja la edición: una palabra repetida, una puntuación doble, un espacio antes de una coma, varios espacios entre palabras. Corrígelos sin más; no aportan sentido. Dentro de una cita, consérvalos y márcalos si el estilo de la casa lo pide.",
+        "pt-BR": "Pequenas falhas mecânicas deixadas pela edição: palavra repetida, pontuação dobrada, espaço antes de vírgula, vários espaços entre palavras. Corrija sem comentário; elas não carregam sentido. Dentro de uma citação, mantenha e marque se o estilo da casa exigir."
+      },
+      "families": ["repetition", "punctuation", "typography"]
+    },
+    {
+      "id": "GW-CON-038",
+      "title": {
+        "en": "Loan translations and anglicisms",
+        "fr": "Calques et anglicismes",
+        "es": "Calcos y anglicismos",
+        "pt-BR": "Decalques e anglicismos"
+      },
+      "guidance": {
+        "en": "A word or turn of phrase is carried over from another language, usually English, word for word, or a false friend is used in its foreign sense. Readers of the target language notice it, and some will read the wrong meaning. Use the idiom the language already has for that idea. Where a borrowing is established in the reader’s field or region, follow house style rather than forcing a replacement.",
+        "fr": "Un mot ou une tournure est transposé mot à mot depuis une autre langue, le plus souvent l’anglais, ou un faux ami est employé dans son sens étranger. Le lecteur de la langue cible le remarque, et certains comprendront un autre sens. Employez la tournure que la langue possède déjà pour cette idée. Quand un emprunt est installé dans le domaine ou la région du lecteur, suivez la charte de la maison plutôt que d’imposer un remplacement.",
+        "es": "Una palabra o un giro se trasladan palabra por palabra desde otra lengua, casi siempre el inglés, o se usa un falso amigo con su sentido extranjero. El lector de la lengua de destino lo nota, y algunos entenderán otra cosa. Usa la expresión que la lengua ya tiene para esa idea. Cuando un préstamo está asentado en el campo o la región del lector, sigue el estilo de la casa en lugar de forzar un cambio.",
+        "pt-BR": "Uma palavra ou construção é transposta ao pé da letra de outra língua, quase sempre o inglês, ou um falso cognato é usado no sentido estrangeiro. O leitor da língua de destino percebe, e alguns vão entender outra coisa. Use a expressão que a língua já tem para essa ideia. Quando um empréstimo já está consolidado na área ou na região do leitor, siga o estilo da casa em vez de impor uma troca."
+      },
+      "families": ["register", "lexicon"]
+    },
+    {
+      "id": "GW-CON-039",
+      "title": {
+        "en": "Grammar and agreement errors",
+        "fr": "Fautes de grammaire et d’accord",
+        "es": "Errores de gramática y concordancia",
+        "pt-BR": "Erros de gramática e concordância"
+      },
+      "guidance": {
+        "en": "A construction breaks the grammar of the target language: a verb that does not agree, a wrong preposition after a verb, a mood or pronoun the standard does not accept. Correct the form and keep the meaning. Many of these forms are normal in speech or in some regions; keep them in reported dialogue and where the house style accepts them, and correct them in edited prose.",
+        "fr": "Une construction enfreint la grammaire de la langue cible : un verbe mal accordé, une préposition fautive après un verbe, un mode ou un pronom que la norme n’admet pas. Corrigez la forme en gardant le sens. Beaucoup de ces formes sont courantes à l’oral ou dans certaines régions ; gardez-les dans un dialogue rapporté et là où la charte les admet, corrigez-les dans un texte édité.",
+        "es": "Una construcción rompe la gramática de la lengua de destino: un verbo que no concuerda, una preposición equivocada tras un verbo, un modo o un pronombre que la norma no admite. Corrige la forma y conserva el sentido. Muchas de estas formas son habituales en el habla o en algunas regiones; mantenlas en diálogos citados y donde el estilo de la casa las acepte, y corrígelas en la prosa editada.",
+        "pt-BR": "Uma construção fere a gramática da língua de destino: um verbo sem concordância, uma preposição errada depois de um verbo, um modo ou pronome que a norma não aceita. Corrija a forma e mantenha o sentido. Muitas dessas formas são comuns na fala ou em certas regiões; mantenha-as em diálogos citados e onde o estilo da casa as aceita, e corrija-as no texto editado."
+      },
+      "families": ["lexicon", "phrase", "register"]
+    },
+    {
+      "id": "GW-CON-040",
+      "title": {
+        "en": "Spelling and accents",
+        "fr": "Orthographe et accents",
+        "es": "Ortografía y tildes",
+        "pt-BR": "Ortografia e acentos"
+      },
+      "guidance": {
+        "en": "A word is misspelled, an accent is missing or misplaced, a compound lacks its hyphen, or a spelling predates the current rules. A spell checker often misses these because the wrong form is itself a real word or a common habit. Write the form the current norm of the target language gives; where a house style keeps an older spelling on purpose, follow it consistently.",
+        "fr": "Un mot est mal orthographié, un accent manque ou est mal placé, un composé perd son trait d’union, ou une graphie date d’avant les règles en vigueur. Le correcteur automatique les laisse souvent passer, car la forme fautive est elle-même un mot réel ou une habitude répandue. Écrivez la forme que donne la norme actuelle de la langue cible ; si la charte conserve volontairement une graphie ancienne, appliquez-la partout.",
+        "es": "Una palabra está mal escrita, falta o sobra una tilde, un compuesto pierde su guion o una grafía es anterior a las normas vigentes. El corrector automático suele dejarlas pasar porque la forma errónea también es una palabra real o un hábito extendido. Escribe la forma que da la norma actual de la lengua de destino; si el estilo de la casa mantiene a propósito una grafía anterior, aplícala de forma coherente.",
+        "pt-BR": "Uma palavra está grafada errado, falta ou sobra um acento, um composto perde o hífen ou a grafia é anterior às regras em vigor. O corretor automático muitas vezes não as pega, porque a forma errada também é uma palavra real ou um hábito comum. Escreva a forma que a norma atual da língua de destino indica; se o estilo da casa mantém de propósito uma grafia antiga, aplique-a de modo coerente."
+      },
+      "families": ["lexicon", "typography", "phrase", "register"]
+    },
+    {
+      "id": "GW-CON-041",
+      "title": {
+        "en": "Pleonasm and redundancy",
+        "fr": "Pléonasmes et redondances",
+        "es": "Pleonasmos y redundancias",
+        "pt-BR": "Pleonasmos e redundâncias"
+      },
+      "guidance": {
+        "en": "Two words say the same thing, so one of them adds nothing, as in returning back or planning ahead in advance. Keep the word that carries the meaning and cut the echo. A repetition chosen for emphasis or rhythm can stay when it is clearly deliberate.",
+        "fr": "Deux mots disent la même chose, et l’un d’eux n’ajoute rien, comme dans prévoir à l’avance ou collaborer ensemble. Gardez le mot qui porte le sens et supprimez l’écho. Une répétition choisie pour l’insistance ou le rythme peut rester quand elle est manifestement voulue.",
+        "es": "Dos palabras dicen lo mismo y una de ellas no aporta nada, como en prever con antelación o subir arriba. Conserva la palabra que lleva el sentido y quita el eco. Una repetición elegida por énfasis o por ritmo puede quedarse cuando es claramente deliberada.",
+        "pt-BR": "Duas palavras dizem a mesma coisa e uma delas não acrescenta nada, como em planejar antecipadamente ou subir para cima. Mantenha a palavra que carrega o sentido e corte o eco. Uma repetição escolhida por ênfase ou ritmo pode ficar quando é claramente intencional."
+      },
+      "families": ["lexicon", "repetition", "register"]
+    },
+    {
+      "id": "GW-CON-042",
+      "title": {
+        "en": "Unsupported certainty and intensifiers",
+        "fr": "Certitude non étayée et intensifs",
+        "es": "Certeza sin respaldo e intensificadores",
+        "pt-BR": "Certeza sem respaldo e intensificadores"
+      },
+      "guidance": {
+        "en": "The text announces that a point is obvious, undeniable or beyond doubt, or props it up with adverbs that add force but no information. Such words ask the reader for trust the sentence has not earned. Give the fact, figure or source that makes the claim certain, then let it stand without the booster; if no such support exists, soften the claim to what is known.",
+        "fr": "Le texte proclame qu’un point est évident, indéniable ou hors de doute, ou l’appuie d’adverbes qui ajoutent de la force sans information. Ces mots réclament une confiance que la phrase n’a pas gagnée. Donnez le fait, le chiffre ou la source qui rend l’affirmation sûre, puis laissez-la sans renfort ; si rien ne l’étaye, ramenez-la à ce que l’on sait.",
+        "es": "El texto proclama que algo es evidente, innegable o está fuera de duda, o lo apuntala con adverbios que suman fuerza pero no información. Esas palabras piden al lector una confianza que la frase no se ha ganado. Aporta el dato, la cifra o la fuente que vuelve segura la afirmación y deja que se sostenga sin refuerzo; si no hay respaldo, reduce la afirmación a lo que se sabe.",
+        "pt-BR": "O texto proclama que algo é óbvio, inegável ou fora de dúvida, ou o reforça com advérbios que somam força mas não informação. Essas palavras pedem ao leitor uma confiança que a frase não conquistou. Traga o fato, o número ou a fonte que torna a afirmação segura e deixe-a sem reforço; se não houver respaldo, reduza a afirmação ao que se sabe."
+      },
+      "families": ["phrase", "lexicon", "rhetoric"]
+    },
+    {
+      "id": "GW-CON-043",
+      "title": {
+        "en": "Showy words where plain ones work",
+        "fr": "Mot pompeux au lieu du mot simple",
+        "es": "Palabra rebuscada en lugar de la sencilla",
+        "pt-BR": "Palavra pomposa no lugar da simples"
+      },
+      "guidance": {
+        "en": "A longer, rarer or more technical word stands where an everyday one says exactly the same thing. The text sounds dressed up and reads more slowly, without saying more. Use the plain word unless the specialist term carries a precise meaning the reader of that field expects.",
+        "fr": "Un mot plus long, plus rare ou plus technique occupe la place d’un mot courant qui dit exactement la même chose. Le texte paraît endimanché et se lit plus lentement sans rien dire de plus. Employez le mot simple, sauf si le terme spécialisé porte un sens précis qu’attend le lecteur du domaine.",
+        "es": "Una palabra más larga, más rara o más técnica ocupa el lugar de otra corriente que dice exactamente lo mismo. El texto suena engolado y se lee más despacio sin decir más. Usa la palabra sencilla, salvo que el término especializado tenga un sentido preciso que el lector de ese campo espera.",
+        "pt-BR": "Uma palavra mais longa, mais rara ou mais técnica ocupa o lugar de outra comum que diz exatamente a mesma coisa. O texto soa empolado e se lê mais devagar sem dizer mais. Use a palavra simples, a menos que o termo especializado tenha um sentido preciso que o leitor da área espera."
+      },
+      "families": ["lexicon", "register"]
+    },
+    {
+      "id": "GW-CON-044",
+      "title": {
+        "en": "Boilerplate disclaimers",
+        "fr": "Mentions d’avertissement standard",
+        "es": "Avisos de plantilla",
+        "pt-BR": "Avisos padronizados"
+      },
+      "guidance": {
+        "en": "A stock disclaimer appears in the text, sometimes more than once or in a spot where it interrupts the content. Many disclaimers are required by law, regulation or company policy, so never remove one on style grounds alone. Check with the owner that it is deliberate and has the approved wording, then state it once, where the reader will look for it.",
+        "fr": "Une mention d’avertissement toute faite apparaît dans le texte, parfois plusieurs fois ou à un endroit où elle coupe le propos. Beaucoup de ces mentions sont exigées par la loi, la réglementation ou la politique de l’entreprise : ne supprimez jamais l’une d’elles pour une simple raison de style. Vérifiez auprès du responsable qu’elle est voulue et rédigée dans les termes validés, puis placez-la une seule fois, là où le lecteur la cherchera.",
+        "es": "Un aviso de plantilla aparece en el texto, a veces más de una vez o en un punto donde interrumpe el contenido. Muchos avisos los exigen la ley, la normativa o la política de la empresa, así que nunca quites uno solo por estilo. Confirma con el responsable que es deliberado y tiene la redacción aprobada, y colócalo una sola vez, donde el lector lo buscará.",
+        "pt-BR": "Um aviso padronizado aparece no texto, às vezes mais de uma vez ou num ponto em que interrompe o conteúdo. Muitos avisos são exigidos por lei, regulamentação ou política da empresa, por isso nunca remova um só por estilo. Confirme com o responsável que ele é intencional e tem a redação aprovada, e coloque-o uma única vez, onde o leitor vai procurá-lo."
+      },
+      "families": ["phrase", "register"]
+    }
+  ]
+}

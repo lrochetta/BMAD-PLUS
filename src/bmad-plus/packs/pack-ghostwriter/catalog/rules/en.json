@@ -1,0 +1,4685 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.11.0",
+  "language": "en",
+  "rules": [
+    {
+      "id": "GW-EN-001",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-013",
+      "severity": "major",
+      "action": "report",
+      "title": "AI self-description in the text",
+      "message": {
+        "en": "A model describing itself has been left in the text; decide whether it belongs there, and if AI involvement must be disclosed, keep a deliberate disclosure rather than a leftover reply."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:as\\s{1,3}an\\s{1,3}(?:AI|artificial\\s{1,3}intelligence)(?:\\s{1,3}(?:language\\s{1,3}model|model|assistant|chatbot|system))?|as\\s{1,3}a\\s{1,3}(?:large\\s{1,3})?language\\s{1,3}model|I['’]m\\s{1,3}(?:just\\s{1,3}|only\\s{1,3})?(?:an\\s{1,3}AI|a\\s{1,3}language\\s{1,3}model|an\\s{1,3}AI\\s{1,3}(?:model|assistant))|I\\s{1,3}am\\s{1,3}(?:just\\s{1,3}|only\\s{1,3})?(?:an\\s{1,3}AI|a\\s{1,3}language\\s{1,3}model|an\\s{1,3}AI\\s{1,3}(?:model|assistant)))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "As an AI language model, I cannot taste the soup, but the recipe looks balanced.",
+          "The answer depends on your budget. As a large language model, I would suggest comparing three quotes.",
+          "I am an AI assistant and cannot sign this letter on your behalf."
+        ],
+        "negative": [
+          "The company hired an AI researcher as a consultant for the pilot.",
+          "She worked as a language teacher in Porto for six years.",
+          "As an engineer, I check the load tables before anything else."
+        ]
+      },
+      "notes": "Disclosure markers are never to be removed by advice; action stays report.",
+      "aliases": ["CON-13", "CON-14"]
+    },
+    {
+      "id": "GW-EN-002",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-034",
+      "severity": "major",
+      "action": "report",
+      "title": "Training cutoff or browsing disclaimer",
+      "message": {
+        "en": "A note about training data, a knowledge cutoff or missing web access reads as a chatbot reply; check whether the reader needs it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:as\\s{1,3}of\\s{1,3}my\\s{1,3}(?:last|latest|most\\s{1,3}recent)\\s{1,3}(?:knowledge\\s{1,3}|training\\s{1,3})?(?:update|cutoff|cut-off)|my\\s{1,3}(?:knowledge|training)\\s{1,3}(?:cutoff|cut-off|data)|(?:I\\s{1,3}(?:don['’]t|do\\s{1,3}not|cannot|can['’]t)\\s{1,3}(?:have\\s{1,3})?(?:access(?:\\s{1,3}to)?|browse)\\s{1,3}(?:the\\s{1,3}internet|real-time\\s{1,3}(?:data|information)|current\\s{1,3}events|external\\s{1,3}websites))|I['’]m\\s{1,3}unable\\s{1,3}to\\s{1,3}browse|I\\s{1,3}am\\s{1,3}unable\\s{1,3}to\\s{1,3}browse)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "As of my last knowledge update, the bridge was still closed to lorries.",
+          "I do not have access to real-time data, so check the timetable before you travel.",
+          "My training data may not include the latest fee schedule."
+        ],
+        "negative": [
+          "As of the last update to the bylaws, members vote by post.",
+          "The cabin has no access to the internet, which suits most guests.",
+          "Our training cut the onboarding time from five days to three."
+        ]
+      },
+      "aliases": ["CON-15", "CON-16", "CON-17"]
+    },
+    {
+      "id": "GW-EN-003",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-013",
+      "severity": "major",
+      "action": "report",
+      "title": "Statement about lacking feelings or opinions",
+      "message": {
+        "en": "A disclaimer that the writer has no opinions or experiences is a chatbot habit; state the position the text needs, or say who holds it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:I\\s{1,3}(?:don['’]t|do\\s{1,3}not)\\s{1,3}have\\s{1,3}(?:personal\\s{1,3})?(?:opinions|feelings|emotions|beliefs|preferences|experiences)(?:\\s{1,3}or\\s{1,3}(?:opinions|feelings|emotions|beliefs|preferences|experiences))?|I\\s{1,3}(?:don['’]t|do\\s{1,3}not)\\s{1,3}have\\s{1,3}personal)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "I don't have personal opinions, but many readers prefer the second cover.",
+          "I do not have feelings or preferences about which candidate wins."
+        ],
+        "negative": [
+          "I don't have the receipts any more, so the refund may take longer.",
+          "I do not have strong views on the new logo, and that is fine."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-004",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Helpfulness closer",
+      "message": {
+        "en": "A closing wish that the text helps belongs in a chat reply, not in the finished piece; end on the last useful point."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:I\\s{1,3}hope\\s{1,3}(?:this|that|the\\s{1,3}above|my\\s{1,3}answer|these\\s{1,3}(?:tips|steps|suggestions))\\s{1,3}(?:helps|helped|is\\s{1,3}helpful|was\\s{1,3}helpful|clarifies\\s{1,3}(?:things|matters)?|answers\\s{1,3}your\\s{1,3}question)|hope\\s{1,3}(?:this|that)\\s{1,3}helps)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Set the oven to 180 degrees and leave the door shut. I hope this helps!",
+          "Send the form before Friday. Hope this helps, and good luck with the move.",
+          "I hope these tips help you plan the trip. I hope this clarifies things."
+        ],
+        "negative": [
+          "We hope the new timetable will help commuters on the northern line.",
+          "I hope that the committee reads the full report before it votes."
+        ]
+      },
+      "aliases": ["CON-08"]
+    },
+    {
+      "id": "GW-EN-005",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Offer of further help",
+      "message": {
+        "en": "An offer to answer more questions or to do more is a chat convention; cut it from text meant for publication."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:let\\s{1,3}me\\s{1,3}know|feel\\s{1,3}free\\s{1,3}to\\s{1,3}(?:ask|reach\\s{1,3}out|let\\s{1,3}me\\s{1,3}know))\\s{1,3}if\\s{1,3}you\\s{1,3}(?:have\\s{1,3}any\\s{1,3}(?:other\\s{1,3}|more\\s{1,3}|further\\s{1,3}|additional\\s{1,3})?questions|need\\s{1,3}(?:any(?:thing)?\\s{1,3}(?:else|more)|(?:any\\s{1,3})?(?:further|more|additional)\\s{1,3}(?:help|assistance|clarification|information))|would\\s{1,3}like\\s{1,3}(?:me\\s{1,3}to|more|any)|['’]d\\s{1,3}like\\s{1,3}(?:me\\s{1,3}to|more|any))|is\\s{1,3}there\\s{1,3}anything\\s{1,3}else\\s{1,3}(?:I\\s{1,3}can|you['’]d\\s{1,3}like|you\\s{1,3}would\\s{1,3}like)|don['’]t\\s{1,3}hesitate\\s{1,3}to\\s{1,3}(?:ask|reach\\s{1,3}out))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Those are the main options for the garden. Let me know if you have any other questions!",
+          "Is there anything else I can do to improve the draft?",
+          "Feel free to reach out if you need any further assistance with the booking."
+        ],
+        "negative": [
+          "Let me know when the parcel arrives so I can close the ticket.",
+          "Tell the desk if you need a quieter room on the second night.",
+          "She asked whether anything else had been taken from the shed."
+        ]
+      },
+      "aliases": ["CON-09"]
+    },
+    {
+      "id": "GW-EN-006",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Offer to rework the output",
+      "message": {
+        "en": "A question about whether to expand, rewrite or adjust the text is addressed to a requester, not to readers; remove it from the deliverable."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:would\\s{1,3}you\\s{1,3}like|do\\s{1,3}you\\s{1,3}want|shall\\s{1,3}I|should\\s{1,3}I)\\s{1,3}(?:me\\s{1,3}to\\s{1,3})?(?:expand(?:\\s{1,3}on)?|elaborate(?:\\s{1,3}on)?|rewrite|revise|adjust|tailor|shorten|summari[sz]e|generate|draft|create)\\s{1,3}(?:this|it|the|any|a|more|some|these|that)|(?:would\\s{1,3}you\\s{1,3}like|do\\s{1,3}you\\s{1,3}want)\\s{1,3}me\\s{1,3}to\\s{1,3}(?:expand|elaborate|rewrite|revise|adjust|tailor|shorten|summari[sz]e|generate|draft|create|make\\s{1,3}it|add\\s{1,3}more))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "That covers the basics of composting. Would you like me to expand on any of these points?",
+          "Do you want me to rewrite this in a more formal tone?",
+          "Should I tailor the letter for a younger audience?"
+        ],
+        "negative": [
+          "Would you like milk in your coffee?",
+          "Do you want to expand the shop into the empty unit next door?",
+          "He asked whether she wanted him to drive."
+        ]
+      },
+      "aliases": ["CON-10", "CON-11"]
+    },
+    {
+      "id": "GW-EN-007",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Handoff line for a revised draft",
+      "message": {
+        "en": "A sentence that presents a new version of the text is a message to the requester; keep only the text itself."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:here(?:['’]s|\\s{1,3}is)\\s{1,3}(?:a|an|the|your)\\s{1,3}(?:revised|rewritten|polished|improved|refined|updated|reworked|edited|more\\s{1,3}(?:concise|engaging|formal|natural|polished)|humani[sz]ed)\\s{1,3}(?:version|draft|text|copy|paragraph|email|letter)|I(?:['’]ve|\\s{1,3}have)\\s{1,3}(?:rewritten|revised|polished|refined|reworked|tweaked|adjusted)\\s{1,3}(?:the|your|this)\\s{1,3}(?:text|draft|paragraph|email|letter|copy|content|post|essay))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Here's a revised version of your paragraph with a warmer tone:",
+          "I have polished the draft to make it more concise and engaging.",
+          "Here is a more natural version of the email you sent."
+        ],
+        "negative": [
+          "Here is the minutes file from Tuesday, unchanged since the meeting.",
+          "I have revised my estimate after seeing the second quote.",
+          "The revised version of the regulation came into force in March."
+        ]
+      },
+      "aliases": ["CON-05", "CON-06"]
+    },
+    {
+      "id": "GW-EN-008",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Invitation to tweak the output",
+      "message": {
+        "en": "Telling the reader they may adjust the wording or tone is an assistant aside; it does not belong in the finished text."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:feel\\s{1,3}free\\s{1,3}to\\s{1,3}(?:adjust|tweak|modify|customi[sz]e|edit|change|adapt)\\s{1,3}(?:it|this|the\\s{1,3}(?:tone|wording|text|draft|template|language|details)|any\\s{1,3}(?:part|details)|as\\s{1,3}needed))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Feel free to adjust the tone to match your company culture.",
+          "Here is the outline; feel free to tweak it as you see fit."
+        ],
+        "negative": [
+          "Guests may adjust the heating with the dial by the door.",
+          "Readers who want to tweak the recipe can halve the sugar."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-009",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Eager reply opener",
+      "message": {
+        "en": "An exclamation such as Certainly! or Absolutely! at the start of the text is a reply reflex; open with the content."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:certainly|absolutely|of\\s{1,3}course|sure\\s{1,3}thing|sure)!\\s{1,3}(?:here|below|I|let['’]s|this))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Certainly! Here's a summary of the quarterly results.",
+          "Absolutely! Below is a plan for your first week.",
+          "Sure! I can help with that list."
+        ],
+        "negative": [
+          "She was certainly right about the weather.",
+          "Of course, the museum is closed on Mondays.",
+          "He absolutely refused to sign the lease."
+        ]
+      },
+      "aliases": ["CON-01", "CON-03"]
+    },
+    {
+      "id": "GW-EN-010",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-030",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Praise for the question",
+      "message": {
+        "en": "Complimenting the question before answering it is filler; go straight to the answer."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:(?:what\\s{1,3}an?|that['’]s\\s{1,3}an?|that\\s{1,3}is\\s{1,3}an?|such\\s{1,3}an?)\\s{1,3})?(?:great|excellent|fantastic|wonderful|brilliant|insightful|thoughtful)\\s{1,3}question)(?=[!.,])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Great question! The answer depends on the soil.",
+          "That's an excellent question, and the short answer is no.",
+          "What a thoughtful question. Let us look at the numbers."
+        ],
+        "negative": [
+          "The great question of the age was how to feed the cities.",
+          "Her excellent questions kept the panel honest.",
+          "Ask a good question and you often get a good answer."
+        ]
+      },
+      "aliases": ["CON-02"]
+    },
+    {
+      "id": "GW-EN-011",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-030",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Sycophantic agreement",
+      "message": {
+        "en": "Telling the reader they are absolutely right is a conversational reflex that adds nothing to edited prose."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:you(?:['’]re|\\s{1,3}are)\\s{1,3}(?:absolutely|totally|completely|entirely)\\s{1,3}(?:right|correct)|you(?:['’]ve|\\s{1,3}have)\\s{1,3}raised\\s{1,3}an?\\s{1,3}(?:excellent|great|important|valid)\\s{1,3}point)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "You're absolutely right, and I should have checked the date.",
+          "You have raised an excellent point about the delivery times."
+        ],
+        "negative": [
+          "You're right about the date; the sale ends on Sunday.",
+          "If you are right, the landlord owes us two months of rent."
+        ]
+      },
+      "aliases": ["CON-04"]
+    },
+    {
+      "id": "GW-EN-012",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Apology for confusion",
+      "message": {
+        "en": "An apology for earlier confusion refers to a chat exchange the reader never saw; remove it or state the correction directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:I|we)\\s{1,3}apologi[sz]e\\s{1,3}for\\s{1,3}(?:any|the)\\s{1,3}(?:confusion|misunderstanding|oversight|error)(?:\\s{1,3}(?:caused|in\\s{1,3}my|this))?|my\\s{1,3}apologies\\s{1,3}for\\s{1,3}(?:the|any)\\s{1,3}(?:confusion|oversight))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "I apologize for the confusion; the correct figure is 4.2 million.",
+          "My apologies for any oversight in the previous list."
+        ],
+        "negative": [
+          "We apologise for the late running of this service.",
+          "He apologized to the neighbours for the noise."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-013",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-013",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Advice to consult a professional",
+      "message": {
+        "en": "A generic advice to consult a professional is a safety reflex; keep it only if the text names who to ask and why."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:it(?:['’]s|\\s{1,3}is)\\s{1,3})?(?:always\\s{1,3})?(?:best|a\\s{1,3}good\\s{1,3}idea|advisable|recommended|wise)\\s{1,3}to\\s{1,3}consult\\s{1,3}(?:with\\s{1,3})?(?:a|an|your)\\s{1,3}(?:qualified\\s{1,3}|licensed\\s{1,3}|certified\\s{1,3}|local\\s{1,3})?(?:professional|expert|specialist|healthcare\\s{1,3}provider|doctor|physician|lawyer|attorney|financial\\s{1,3}advisor|financial\\s{1,3}adviser))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Every case is different, so it is always best to consult a qualified professional.",
+          "It's a good idea to consult with a licensed financial advisor before investing."
+        ],
+        "negative": [
+          "Patients on warfarin should ask the anticoagulation clinic before starting the new tablets.",
+          "The tenant consulted a housing lawyer from the city advice centre."
+        ]
+      },
+      "aliases": ["CON-18"]
+    },
+    {
+      "id": "GW-EN-014",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Polite email opener cliche",
+      "message": {
+        "en": "The wish that a message finds the reader well is a stock opener; start with the reason for writing."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:I\\s{1,3}hope\\s{1,3}(?:this|my|the)\\s{1,3}(?:email|message|note|letter)\\s{1,3}finds\\s{1,3}you\\s{1,3}(?:well|in\\s{1,3}good\\s{1,3}health|in\\s{1,3}good\\s{1,3}spirits)|hope\\s{1,3}you(?:['’]re|\\s{1,3}are)\\s{1,3}(?:doing\\s{1,3})?well)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Dear Ms Patel, I hope this email finds you well.",
+          "Hi Tom, hope you are doing well. I am writing about the invoice."
+        ],
+        "negative": [
+          "Dear Ms Patel, I am writing about invoice 2231, which is still unpaid.",
+          "We hope the parcel reaches you before the holiday."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-015",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Fast-paced world opener",
+      "message": {
+        "en": "Opening with the state of today's world delays the point; start with the specific situation the text is about."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:in\\s{1,3}(?:today['’]s|the\\s{1,3}modern|our\\s{1,3}modern|this\\s{1,3}modern|today['’]s\\s{1,3}modern)\\s{1,3}(?:fast-paced\\s{1,3}|digital\\s{1,3}|ever-changing\\s{1,3}|ever-evolving\\s{1,3}|rapidly\\s{1,3}(?:changing|evolving)\\s{1,3}|hyper-connected\\s{1,3}|interconnected\\s{1,3}|busy\\s{1,3}|competitive\\s{1,3}|tech-driven\\s{1,3})?(?:world|age|era|landscape|society|climate|economy|marketplace|business\\s{1,3}environment)|in\\s{1,3}(?:a|an|the)\\s{1,3}(?:fast-paced|ever-changing|ever-evolving|rapidly\\s{1,3}(?:changing|evolving)|increasingly\\s{1,3}(?:digital|interconnected|connected|complex|competitive|globali[sz]ed))\\s{1,3}(?:world|age|era|landscape|society|environment))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "In today's fast-paced world, finding time to cook can feel impossible.",
+          "In the modern digital landscape, every shop needs a website.",
+          "In an increasingly interconnected world, supply chains break in surprising places."
+        ],
+        "negative": [
+          "In the modern wing of the museum, the lighting is much warmer.",
+          "Today the world record stands at two hours and one minute.",
+          "In a busy kitchen, labels on every tub save time."
+        ]
+      },
+      "aliases": ["LEX-en-066"]
+    },
+    {
+      "id": "GW-EN-016",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Ever-evolving world of",
+      "message": {
+        "en": "Describing a field as ever-changing says nothing about it; name the change that matters to the reader."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:in|into|within|across|throughout)\\s{1,3}the\\s{1,3}(?:ever-(?:evolving|changing|shifting|expanding|growing)|constantly\\s{1,3}(?:evolving|changing)|rapidly\\s{1,3}(?:evolving|changing)|dynamic|fast-moving|exciting|fascinating)\\s{1,3}(?:world|realm|landscape|field|universe|sphere|arena)\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "In the ever-evolving world of social media, trends fade in days.",
+          "Across the rapidly changing landscape of retail, loyalty is fragile."
+        ],
+        "negative": [
+          "In the world of 1890, a letter took a week to reach Lisbon.",
+          "The field of hydrology changed after the 1953 flood."
+        ]
+      },
+      "aliases": ["LEX-en-067"]
+    },
+    {
+      "id": "GW-EN-017",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Era opener",
+      "message": {
+        "en": "Opening on an era or age is a broad frame; replace it with the fact that makes the topic urgent now."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:in\\s{1,3}(?:an|this|the)\\s{1,3}(?:era|age)\\s{1,3}(?:where|of\\s{1,3}(?:rapid|unprecedented|constant|increasing|growing|digital))|in\\s{1,3}this\\s{1,3}day\\s{1,3}and\\s{1,3}age)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "In an era where information travels instantly, rumours spread faster than corrections.",
+          "In this day and age, nobody should wait three weeks for a reply."
+        ],
+        "negative": [
+          "In the age of steam, the town grew around its railway works.",
+          "In an era when most farms had horses, the tractor was a luxury."
+        ]
+      },
+      "notes": "The second negative is deliberately historical: \"era when\" with a dated context is not flagged."
+    },
+    {
+      "id": "GW-EN-018",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Have you ever wondered",
+      "message": {
+        "en": "A rhetorical question about what the reader has wondered is a stock hook; open with the answer or the surprising fact."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:have\\s{1,3}you\\s{1,3}ever|did\\s{1,3}you\\s{1,3}ever|ever)\\s{1,3}(?:wondered|asked\\s{1,3}yourself|stopped\\s{1,3}to\\s{1,3}(?:think|consider|wonder)))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Have you ever wondered why cats sleep so much?",
+          "Ever wondered what happens to old phone batteries?"
+        ],
+        "negative": [
+          "She had wondered for years why the clock ran slow.",
+          "He never asked himself whether the plan was legal."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-019",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Imagine a world opener",
+      "message": {
+        "en": "Asking the reader to imagine a world is a staged opening; describe the real case instead."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:imagine\\s{1,3}(?:a|an)\\s{1,3}(?:world|future|place|life|day|city|workplace)\\s{1,3}(?:where|in\\s{1,3}which|without)|picture\\s{1,3}this:)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Imagine a world where every commute takes ten minutes.",
+          "Picture this: a quiet office, a full inbox and no meetings."
+        ],
+        "negative": [
+          "Imagine the cost if the roof had failed in January.",
+          "It is hard to picture the square before the fountain was built."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-020",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "It is no secret that",
+      "message": {
+        "en": "Phrases such as it is no secret or it goes without saying announce a point instead of making it; state the point."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:it(?:['’]s|\\s{1,3}is)\\s{1,3}no\\s{1,3}secret\\s{1,3}that|it\\s{1,3}goes\\s{1,3}without\\s{1,3}saying(?:\\s{1,3}that)?|needless\\s{1,3}to\\s{1,3}say|let['’]s\\s{1,3}face\\s{1,3}it|let\\s{1,3}us\\s{1,3}face\\s{1,3}it|it(?:['’]s|\\s{1,3}is)\\s{1,3}(?:common\\s{1,3}knowledge|a\\s{1,3}well-known\\s{1,3}fact|an\\s{1,3}undeniable\\s{1,3}fact|undeniable)\\s{1,3}that)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "It's no secret that the city needs more housing.",
+          "It goes without saying that safety comes first.",
+          "Needless to say, the launch was delayed."
+        ],
+        "negative": [
+          "The recipe was a family secret until 1974.",
+          "The minutes say that the vote was unanimous.",
+          "Saying no to the contract cost them the season."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-021",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Whether you are a beginner or an expert",
+      "message": {
+        "en": "The everyone-is-welcome opener names no reader; say who the text is for."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:whether\\s{1,3}you(?:['’]re|\\s{1,3}are)\\s{1,3}(?:an?\\s{1,3}|just\\s{1,3})?(?:seasoned|experienced|busy|first-time|budding|aspiring|complete|total|curious|beginner|novice|newcomer|veteran|professional|casual|avid)[^.!?\\n]{1,60}?\\s{1,3}or)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Whether you're a seasoned chef or a complete beginner, this recipe is easy to follow.",
+          "Whether you are a busy parent or a curious student, the app adapts to your schedule."
+        ],
+        "negative": [
+          "Whether the train runs depends on the strike vote.",
+          "Whether you're paid weekly or monthly is set out in clause 4."
+        ]
+      },
+      "aliases": ["LOC-en-12"]
+    },
+    {
+      "id": "GW-EN-022",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Look no further",
+      "message": {
+        "en": "Look no further is advertising copy; describe what the reader will find."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:look\\s{1,3}no\\s{1,3}further|you(?:['’]ve|\\s{1,3}have)\\s{1,3}come\\s{1,3}to\\s{1,3}the\\s{1,3}right\\s{1,3}place)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Searching for a quiet beach in July? Look no further.",
+          "If you need a reliable plumber, you've come to the right place."
+        ],
+        "negative": [
+          "Look further down the page for the opening hours.",
+          "You have come to the end of the marked trail."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-023",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Article announces what it will explore",
+      "message": {
+        "en": "A sentence that announces what the article will explore delays the content; begin with the first real point."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:in|throughout)\\s{1,3}this\\s{1,3}(?:article|post|blog\\s{1,3}post|blog|guide|piece|essay|section|chapter),?\\s{1,3}(?:we|I)(?:['’]ll|\\s{1,3}will|\\s{1,3}are\\s{1,3}going\\s{1,3}to|\\s{1,3}am\\s{1,3}going\\s{1,3}to|\\s{1,3}shall)?\\s{1,3}(?:explore|delve|dive|unpack|discuss|look\\s{1,3}at|take\\s{1,3}a\\s{1,3}(?:closer\\s{1,3}|deep\\s{1,3})?look|walk\\s{1,3}you\\s{1,3}through|break\\s{1,3}down|cover)|this\\s{1,3}(?:article|post|blog\\s{1,3}post|guide|piece)\\s{1,3}(?:will\\s{1,3})?(?:explores?|delves?|dives?|unpacks?|walks?\\s{1,3}you\\s{1,3}through))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "In this article, we'll explore five ways to cut your energy bill.",
+          "This guide will walk you through the setup in ten minutes.",
+          "Throughout this post, I will unpack the myths about sourdough."
+        ],
+        "negative": [
+          "This article first appeared in the spring issue of the bulletin.",
+          "The guide lists the opening hours of each site.",
+          "In this chapter the narrator returns to Lagos."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-024",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Let us dive in",
+      "message": {
+        "en": "Invitations to dive in or explore together are filler between the heading and the content; remove them."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:let['’]s|let\\s{1,3}us|we['’]ll|we\\s{1,3}will|now,?\\s{1,3}let['’]s)\\s{1,3}(?:dive|delve|jump|deep-dive)(?:\\s{1,3}right)?\\s{1,3}(?:in|into|deeper)|(?:let['’]s|let\\s{1,3}us)\\s{1,3}(?:explore|unpack|break\\s{1,3}(?:it|this|that)\\s{1,3}down|take\\s{1,3}a\\s{1,3}closer\\s{1,3}look)|without\\s{1,3}further\\s{1,3}ado)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Let's dive in and see how the tool works.",
+          "Without further ado, here are the winners.",
+          "Let us take a closer look at the numbers."
+        ],
+        "negative": [
+          "Let's meet at the station at nine.",
+          "The divers jumped into the harbour at dawn.",
+          "Let us know by Friday which room you prefer."
+        ]
+      },
+      "aliases": ["LEX-en-068", "CON-24"]
+    },
+    {
+      "id": "GW-EN-025",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Read on to find out",
+      "message": {
+        "en": "A teaser telling the reader to keep reading promises content instead of giving it; lead with the content."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:read\\s{1,3}on|keep\\s{1,3}reading|continue\\s{1,3}reading|stay\\s{1,3}tuned)\\s{1,3}to\\s{1,3}(?:find\\s{1,3}out|discover|learn|see|uncover)|(?:here['’]s|here\\s{1,3}is)\\s{1,3}everything\\s{1,3}you\\s{1,3}need\\s{1,3}to\\s{1,3}know|everything\\s{1,3}you\\s{1,3}need\\s{1,3}to\\s{1,3}know\\s{1,3}about)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Read on to discover the three habits of good sleepers.",
+          "Here is everything you need to know about the new parking rules."
+        ],
+        "negative": [
+          "She read on until the candle burned out.",
+          "The leaflet lists what you need to bring to the clinic."
+        ]
+      },
+      "aliases": ["LEX-en-069", "CON-12"]
+    },
+    {
+      "id": "GW-EN-026",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Ultimate guide title",
+      "message": {
+        "en": "Labels such as the ultimate or comprehensive guide oversell the text; a plain title that names the task works better."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:the|a|an|your|our)\\s{1,3}(?:ultimate|comprehensive|definitive|complete|essential|go-to)\\s{1,3}guide\\s{1,3}(?:to|for|on))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The Ultimate Guide to Indoor Plants",
+          "Our comprehensive guide to filing your first tax return"
+        ],
+        "negative": [
+          "The guide to the castle costs four pounds at the gate.",
+          "A field guide for the birds of the Algarve is in the car."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-027",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Summary signpost",
+      "message": {
+        "en": "A signpost such as in conclusion often introduces a recap the reader does not need; check that the closing adds something new."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:in\\s{1,3}conclusion|in\\s{1,3}summary|to\\s{1,3}sum\\s{1,3}up|to\\s{1,3}summari[sz]e|to\\s{1,3}conclude|in\\s{1,3}a\\s{1,3}nutshell|all\\s{1,3}in\\s{1,3}all|in\\s{1,3}closing|to\\s{1,3}wrap\\s{1,3}up|wrapping\\s{1,3}up))(?=[,:.])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "In conclusion, regular exercise benefits both body and mind.",
+          "The data are mixed. To sum up, more research is needed.",
+          "All in all, the event was a success."
+        ],
+        "negative": [
+          "The report reached a firm conclusion about the cause of the fire.",
+          "The nutshell of the argument fits on one page.",
+          "She summed up the case in two sentences."
+        ]
+      },
+      "notes": "Context-sensitive: flagged as info only, since a summary is expected in some genres.",
+      "aliases": ["LEX-en-085", "LOC-en-10"]
+    },
+    {
+      "id": "GW-EN-028",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Key takeaway label",
+      "message": {
+        "en": "A key takeaways label repeats what the text already said; keep it only if readers will skim this part alone."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}#])(?:(?:the|my|our|one|a)\\s{1,3}key\\s{1,3}takeaways?\\s{1,3}(?:here\\s{1,3}|from\\s{1,3}this\\s{1,3})?(?:is|are)|key\\s{1,3}takeaways?:|(?:^|\\n)#{1,6}\\s{1,3}key\\s{1,3}takeaways?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The key takeaway here is that consistency matters more than intensity.",
+          "Key takeaways: sleep well, eat well, move often."
+        ],
+        "negative": [
+          "The takeaway menu is on the fridge door.",
+          "Our key finding is that bus use doubled after the fare cut."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-029",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Final thoughts heading",
+      "message": {
+        "en": "A Final Thoughts heading often announces a recap; check whether the section adds anything."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?:^|\\n)(?:#{1,6}[ \\t]{0,3})?(?:final|closing|concluding) thoughts[ \\t]{0,3}(?::|\\n|$)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "## Final Thoughts\nThe city still needs more buses.",
+          "Closing thoughts:\nKeep the receipts."
+        ],
+        "negative": [
+          "Her final thoughts on the matter were never written down.",
+          "The concluding chapter covers the 1990s."
+        ]
+      },
+      "notes": "No word-edge prefix: the pattern is anchored to a line start."
+    },
+    {
+      "id": "GW-EN-030",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "By following these tips",
+      "message": {
+        "en": "The closing promise that following the tips will bring results restates the article; end with the most useful specific point."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:by\\s{1,3}(?:following|implementing|applying|using|embracing|adopting|leveraging|keeping\\s{1,3}in\\s{1,3}mind)\\s{1,3}these\\s{1,3}(?:\\p{L}{1,30}\\s{1,3})?(?:tips|steps|strategies|best\\s{1,3}practices|guidelines|techniques|principles|insights|recommendations))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "By following these simple tips, you can enjoy a cleaner home.",
+          "By implementing these strategies, your team will thrive."
+        ],
+        "negative": [
+          "By following the river north you reach the old mill.",
+          "By using these figures, the auditors found the gap in March."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-031",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-033",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Upbeat future closer",
+      "message": {
+        "en": "A closing line about a bright future or endless possibilities is decoration; end on something the reader can use or check."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:the\\s{1,3}(?:possibilities|options|opportunities)\\s{1,3}are\\s{1,3}(?:truly\\s{1,3})?(?:endless|limitless|infinite|boundless)|the\\s{1,3}future\\s{1,3}(?:looks|is\\s{1,3}looking|is|has\\s{1,3}never\\s{1,3}looked)\\s{1,3}(?:bright|promising|exciting)|only\\s{1,3}time\\s{1,3}will\\s{1,3}tell|the\\s{1,3}sky(?:['’]s|\\s{1,3}is)\\s{1,3}the\\s{1,3}limit|the\\s{1,3}best\\s{1,3}is\\s{1,3}yet\\s{1,3}to\\s{1,3}come)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "With a little creativity, the possibilities are endless.",
+          "Only time will tell whether the scheme succeeds.",
+          "For young players at the club, the future looks bright."
+        ],
+        "negative": [
+          "The options are listed in the appendix.",
+          "Time will show in the tide tables for each port.",
+          "The sky was clear above the harbour all week."
+        ]
+      },
+      "aliases": ["LEX-en-074", "SEM-09"]
+    },
+    {
+      "id": "GW-EN-032",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Take it to the next level",
+      "message": {
+        "en": "Promising to take something to the next level is vague; say what improves and by how much."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:take|takes|taking|took|bring|brings|bringing|elevate|elevates|elevating)\\s{1,3}(?:your|their|our|his|her|its|it|things|the\\s{1,3}experience|this)\\s{1,3}(?:\\p{L}{1,30}\\s{1,3}){0,2}to\\s{1,3}(?:the|a\\s{1,3}whole)\\s{1,3}(?:next|new)\\s{1,3}level)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "These three habits will take your writing to the next level.",
+          "A good sauce brings your cooking to a whole new level."
+        ],
+        "negative": [
+          "The lift took us to the next level of the car park.",
+          "The team moved up to the next level of the league."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-033",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Call to act now",
+      "message": {
+        "en": "Pressure lines such as what are you waiting for or do not miss out belong in advertising; remove them from informative text."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:so,?\\s{1,3})?what\\s{1,3}are\\s{1,3}you\\s{1,3}waiting\\s{1,3}for\\?|(?:don['’]t|do\\s{1,3}not)\\s{1,3}miss\\s{1,3}(?:out|this\\s{1,3}(?:opportunity|chance)|your\\s{1,3}chance)|act\\s{1,3}now|(?:start|begin)\\s{1,3}your\\s{1,3}journey\\s{1,3}today)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Tickets are cheap and the views are great. So what are you waiting for?",
+          "Don't miss out on this limited offer."
+        ],
+        "negative": [
+          "The council will act on the report in May.",
+          "Do not miss the last bus, which leaves at 23:10."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-034",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Important to note that",
+      "message": {
+        "en": "Saying that something is important to note delays it; state the point and let its placement show its weight."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:it(?:['’]s|\\s{1,3}is)\\s{1,3}(?:also\\s{1,3}|especially\\s{1,3}|particularly\\s{1,3}|equally\\s{1,3})?(?:important|crucial|essential|vital|key|imperative|worth|worthwhile)\\s{1,3}(?:to\\s{1,3}(?:note|remember|recogni[sz]e|understand|highlight|emphasi[sz]e|mention|consider|point\\s{1,3}out|keep\\s{1,3}in\\s{1,3}mind)|noting|mentioning|pointing\\s{1,3}out|remembering|emphasi[sz]ing)(?:\\s{1,3}that)?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "It is important to note that results may vary.",
+          "It's worth noting that the shop closes early on Sundays.",
+          "It is crucial to understand that the deadline is fixed."
+        ],
+        "negative": [
+          "The note is important: keep it with your passport.",
+          "The trip is worth the money if the weather holds.",
+          "Note that the shop closes early on Sundays."
+        ]
+      },
+      "aliases": ["LEX-en-070", "LEX-en-084", "LOC-en-15"]
+    },
+    {
+      "id": "GW-EN-035",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Stacked formal connectives",
+      "message": {
+        "en": "Two heavy connectives such as moreover and furthermore close together make the text feel assembled; join the ideas with their actual relation."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:moreover|furthermore|additionally|in\\s{1,3}addition|what['’]s\\s{1,3}more),[^\\n]{1,180}?(?:moreover|furthermore|additionally|in\\s{1,3}addition|what['’]s\\s{1,3}more),)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The plan is cheap. Moreover, it is fast. Furthermore, it is popular with staff.",
+          "Additionally, the roof leaks. Moreover, the boiler is twenty years old."
+        ],
+        "negative": [
+          "The plan is cheap. Moreover, it is fast, and staff already like it.",
+          "The roof leaks and the boiler is old; both need fixing before winter."
+        ]
+      },
+      "aliases": ["LEX-en-055", "LEX-en-056", "LEX-en-058"]
+    },
+    {
+      "id": "GW-EN-036",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Ceremonial list markers",
+      "message": {
+        "en": "Phrases like first and foremost or last but not least are ceremonial; use plain ordering or none."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:first\\s{1,3}and\\s{1,3}foremost|last\\s{1,3}but\\s{1,3}not\\s{1,3}least|each\\s{1,3}and\\s{1,3}every(?:\\s{1,3}one)?|at\\s{1,3}the\\s{1,3}end\\s{1,3}of\\s{1,3}the\\s{1,3}day|when\\s{1,3}all\\s{1,3}is\\s{1,3}said\\s{1,3}and\\s{1,3}done)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "First and foremost, check the brakes.",
+          "Last but not least, thank the volunteers.",
+          "At the end of the day, the customer decides."
+        ],
+        "negative": [
+          "First, check the brakes; then test the lights.",
+          "At the end of the shift, the nurse writes up the notes."
+        ]
+      },
+      "aliases": ["LEX-en-071"]
+    },
+    {
+      "id": "GW-EN-037",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "This is where X comes in",
+      "message": {
+        "en": "The line this is where X comes in is a stock bridge to a product or idea; introduce it by what it does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:this|that)\\s{1,3}is\\s{1,3}where\\s{1,3}[^.!?\\n]{1,60}?\\s{1,3}comes?\\s{1,3}(?:in|into\\s{1,3}play)|(?:this|that)(?:['’]s)\\s{1,3}where\\s{1,3}[^.!?\\n]{1,60}?\\s{1,3}comes?\\s{1,3}(?:in|into\\s{1,3}play)|enter\\s{1,3}[^.!?\\n]{1,40}?:\\s{1,3}(?:a|an|the)\\s{1,3})(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This is where a good project manager comes in.",
+          "That's where our new app comes into play."
+        ],
+        "negative": [
+          "This is where the river meets the sea.",
+          "That is where the old bakery used to be."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-038",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "With that being said",
+      "message": {
+        "en": "With that being said is a long way to say but; use the shorter link or none."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:with\\s{1,3}(?:that|this|all\\s{1,3}that|all\\s{1,3}this)\\s{1,3}(?:being\\s{1,3})?said|that\\s{1,3}being\\s{1,3}said|having\\s{1,3}said\\s{1,3}that|with\\s{1,3}that\\s{1,3}in\\s{1,3}mind)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "With that being said, the plan still has gaps.",
+          "That being said, the café is worth a visit.",
+          "Having said that, the price is high."
+        ],
+        "negative": ["That said nothing about the cost.", "He said that the room was booked."]
+      }
+    },
+    {
+      "id": "GW-EN-039",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Plays a crucial role",
+      "message": {
+        "en": "Saying something plays a key role asserts importance without showing it; say what it does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:plays?|played|playing)\\s{1,3}(?:an?\\s{1,3}|such\\s{1,3}an?\\s{1,3})?(?:pivotal|crucial|vital|key|critical|significant|instrumental|central|essential|integral|fundamental|important|major)\\s{1,3}(?:role|part))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Sleep plays a crucial role in memory.",
+          "Volunteers played a pivotal role in the recovery effort.",
+          "Data plays an essential part in every decision."
+        ],
+        "negative": [
+          "She played the lead role in the school play.",
+          "He plays bass in a band on Fridays.",
+          "The role of the clerk is set out in section 2."
+        ]
+      },
+      "aliases": ["LEX-en-076", "LOC-en-05"]
+    },
+    {
+      "id": "GW-EN-040",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Key lies in",
+      "message": {
+        "en": "The key lies in is an oracular frame; state the cause or method directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:the\\s{1,3})?(?:key|secret|answer|solution|beauty|magic|real\\s{1,3}value|true\\s{1,3}value|strength)\\s{1,3}(?:to\\s{1,3}[^.!?\\n]{1,40}?\\s{1,3}|of\\s{1,3}[^.!?\\n]{1,40}?\\s{1,3})?lies\\s{1,3}in)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The key to a good loaf lies in patience.",
+          "The beauty of the design lies in its simplicity."
+        ],
+        "negative": ["The key lies on the hall table.", "The answer is in the second drawer."]
+      }
+    },
+    {
+      "id": "GW-EN-041",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-043",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Delve",
+      "message": {
+        "en": "Delve is an inflated verb in most prose; look, study or examine usually says it more plainly."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["delve"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": ["delves", "delved", "delving"]
+      },
+      "examples": {
+        "positive": [
+          "We delve into the history of the guild.",
+          "The study delves deeply into the causes.",
+          "Before delving into details, read the summary."
+        ],
+        "negative": [
+          "We look at the history of the guild.",
+          "The study examines the causes in detail."
+        ]
+      },
+      "aliases": ["LEX-en-001"]
+    },
+    {
+      "id": "GW-EN-042",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Figurative tapestry",
+      "message": {
+        "en": "A tapestry of something is a worn metaphor; name the actual parts."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|the)\\s{1,3}(?:rich\\s{1,3}|vibrant\\s{1,3}|intricate\\s{1,3}|colou?rful\\s{1,3}|diverse\\s{1,3}|complex\\s{1,3}|beautiful\\s{1,3}|vast\\s{1,3}|living\\s{1,3})?tapestr(?:y|ies)\\s{1,3}of|(?:rich|vibrant|intricate|colou?rful|diverse|cultural)\\s{1,3}tapestr(?:y|ies))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The city is a rich tapestry of cultures.",
+          "Her novel weaves a vibrant tapestry of voices."
+        ],
+        "negative": [
+          "The tapestry in the great hall was restored in 2004.",
+          "Moths had damaged the lower edge of the tapestry."
+        ]
+      },
+      "aliases": ["LEX-en-024", "LEX-en-079"]
+    },
+    {
+      "id": "GW-EN-043",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Testament to",
+      "message": {
+        "en": "Calling something a testament to a quality is praise without evidence; show the evidence."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:is|was|are|were|stands\\s{1,3}as|stand\\s{1,3}as|stood\\s{1,3}as|serves\\s{1,3}as|served\\s{1,3}as|remains|remain|a)\\s{1,3}(?:a\\s{1,3})?(?:true\\s{1,3}|real\\s{1,3}|powerful\\s{1,3}|lasting\\s{1,3}|living\\s{1,3}|fitting\\s{1,3}|clear\\s{1,3}|enduring\\s{1,3})?testament\\s{1,3}to)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The bridge is a testament to Victorian engineering.",
+          "Her recovery stands as a powerful testament to her resolve."
+        ],
+        "negative": [
+          "He signed his last will and testament in 1998.",
+          "The reading came from the New Testament."
+        ]
+      },
+      "aliases": ["LEX-en-048", "LEX-en-073", "LOC-en-08"]
+    },
+    {
+      "id": "GW-EN-044",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Navigate the complexities",
+      "message": {
+        "en": "Navigating complexities or a landscape is a vague metaphor; say what the reader has to do."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:navigat(?:e|es|ed|ing)\\s{1,3}(?:the\\s{1,3}|these\\s{1,3}|those\\s{1,3}|its\\s{1,3}|their\\s{1,3}|this\\s{1,3})?(?:complex(?:ities|ity)|intricacies|challenges|nuances|landscape|maze|labyrinth|murky\\s{1,3}waters|choppy\\s{1,3}waters|uncharted\\s{1,3}waters|ups\\s{1,3}and\\s{1,3}downs|world\\s{1,3}of|realm\\s{1,3}of))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This guide helps you navigate the complexities of probate.",
+          "Small firms are navigating the challenges of new tariffs."
+        ],
+        "negative": [
+          "Navigate to the settings page and choose Privacy.",
+          "The pilot navigated the river by night."
+        ]
+      },
+      "aliases": ["LEX-en-075"]
+    },
+    {
+      "id": "GW-EN-045",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Figurative landscape",
+      "message": {
+        "en": "Calling a field a landscape is a stock metaphor; name the market, rules or actors directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:the|today['’]s|our|this|a)\\s{1,3}(?:(?:ever-(?:changing|evolving|shifting)|evolving|shifting|changing|competitive|current|dynamic|complex|modern|global)\\s{1,3})?(?:ever-(?:changing|evolving|shifting)|evolving|shifting|changing|competitive|digital|modern|current|dynamic|complex|regulatory|tech|technology|business|media|political|global)\\s{1,3}landscape(?!\\s{1,3}(?:painting|photograph|photography|architect|architecture|mode|orientation|gardener)))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Brands must adapt to the evolving digital landscape.",
+          "In the current regulatory landscape, small banks struggle."
+        ],
+        "negative": [
+          "The painter worked on a winter landscape near the coast.",
+          "Switch the printer to landscape orientation."
+        ]
+      },
+      "aliases": ["LEX-en-021"]
+    },
+    {
+      "id": "GW-EN-046",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Unlock the potential",
+      "message": {
+        "en": "Unlocking or unleashing potential is promotional shorthand; say what becomes possible."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:unlock|unlocks|unlocked|unlocking|unleash|unleashes|unleashed|unleashing|harness|harnesses|harnessed|harnessing|tap\\s{1,3}into|taps\\s{1,3}into|tapping\\s{1,3}into|realize|realise)\\s{1,3}(?:the\\s{1,3}|your\\s{1,3}|their\\s{1,3}|its\\s{1,3}|our\\s{1,3})?(?:full\\s{1,3}|true\\s{1,3}|hidden\\s{1,3}|untapped\\s{1,3}|immense\\s{1,3}|enormous\\s{1,3})?(?:potential|power)(?:\\s{1,3}of)?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Unlock the full potential of your garden.",
+          "The course helps you harness the power of habit."
+        ],
+        "negative": [
+          "The caretaker unlocked the hall at seven.",
+          "Engineers harnessed the horses to the plough for the parade."
+        ]
+      },
+      "aliases": ["LEX-en-062", "LEX-en-063", "LEX-en-038", "LEX-en-072"]
+    },
+    {
+      "id": "GW-EN-047",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Game changer",
+      "message": {
+        "en": "Game changer is hype; say what changed and for whom."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["game-changer", "game changer", "game-changing"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": ["game-changers", "game changers"]
+      },
+      "examples": {
+        "positive": [
+          "The new battery is a real game-changer for cyclists.",
+          "This is a game-changing approach to recycling."
+        ],
+        "negative": ["The game changed after the red card.", "The referee changed the game plan."]
+      },
+      "aliases": ["LEX-en-031"]
+    },
+    {
+      "id": "GW-EN-048",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Cutting edge and best in class",
+      "message": {
+        "en": "Labels such as cutting-edge or best-in-class claim leadership without proof; give the measurement or comparison."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "cutting-edge",
+          "best-in-class",
+          "industry-leading",
+          "world-class",
+          "top-notch",
+          "next-generation",
+          "second to none"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": [
+          "We offer cutting-edge solutions for every budget.",
+          "Our world-class team delivers top-notch service."
+        ],
+        "negative": [
+          "The knife has a sharp edge and a wooden handle.",
+          "The team finished second in the regional league."
+        ]
+      },
+      "aliases": ["LEX-en-029"]
+    },
+    {
+      "id": "GW-EN-049",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Seamless integration",
+      "message": {
+        "en": "Seamless is a vague promise; say which steps disappear or how long the change takes."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:seamless(?:ly)?\\s{1,3}(?:integrat\\p{L}{0,6}|experience|transition|blend\\p{L}{0,3}|connect\\p{L}{0,6}|workflow|collaboration|user\\s{1,3}experience|onboarding)|(?:integrat|blend|fit|connect)\\p{L}{0,5}\\s{1,3}seamlessly)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The tool offers seamless integration with your calendar.",
+          "The new module integrates seamlessly into existing systems."
+        ],
+        "negative": [
+          "The tailor sewed a seamless sleeve for the costume.",
+          "The pipes are seamless steel, rated to 40 bar."
+        ]
+      },
+      "aliases": ["LEX-en-032"]
+    },
+    {
+      "id": "GW-EN-050",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Elevate your experience",
+      "message": {
+        "en": "Elevate used for experiences or brands is promotional; say what improves."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:elevat(?:e|es|ed|ing)\\s{1,3}(?:your|the|their|our|any|every)\\s{1,3}(?:\\p{L}{1,30}\\s{1,3})?(?:experience|game|brand|style|skills|business|content|writing|cooking|look|space|home|workflow|wardrobe|routine|presence))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Elevate your cooking with these three spices.",
+          "A good rug can elevate your living space."
+        ],
+        "negative": [
+          "Elevate your leg above the level of your heart.",
+          "The crane elevated the beam to the third floor."
+        ]
+      },
+      "aliases": ["LEX-en-064"]
+    },
+    {
+      "id": "GW-EN-051",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-043",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Leverage as a verb",
+      "message": {
+        "en": "Leverage used to mean use is jargon; use, apply or build on are plainer."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:leverag(?:e|es|ed|ing)\\s{1,3}(?:the\\s{1,3}|our\\s{1,3}|your\\s{1,3}|their\\s{1,3}|its\\s{1,3}|this\\s{1,3}|these\\s{1,3}|existing\\s{1,3}|a\\s{1,3})?(?:power|potential|strengths?|synerg\\p{L}{0,4}|insights?|expertise|data|technology|tools|platform|network|resources|skills|knowledge|ai|capabilities))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Teams can leverage the power of automation.",
+          "We leverage our expertise to deliver results."
+        ],
+        "negative": [
+          "The fund used leverage to amplify its returns.",
+          "High leverage left the firm exposed when rates rose."
+        ]
+      },
+      "aliases": ["LEX-en-037"]
+    },
+    {
+      "id": "GW-EN-052",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Embark on a journey",
+      "message": {
+        "en": "Embarking on a journey is a grand metaphor for starting something; say what begins."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:embark(?:s|ed|ing)?\\s{1,3}(?:up)?on\\s{1,3}(?:a|an|this|your|our|their|the)\\s{1,3}(?:\\p{L}{1,30}\\s{1,3}){0,2}(?:journey|quest|adventure|odyssey|voyage\\s{1,3}of\\s{1,3}discovery|path)|(?:journey|voyage)\\s{1,3}of\\s{1,3}self-discovery)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Join us as we embark on a culinary journey through Sicily.",
+          "She embarked upon a remarkable journey of growth."
+        ],
+        "negative": [
+          "The passengers embarked on the ferry at Dover.",
+          "The journey from Leeds to York takes half an hour."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-053",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Deep dive",
+      "message": {
+        "en": "A deep dive is jargon for a detailed look; say what you examine."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|our|this|the)\\s{1,3}deep[- ]dive\\s{1,3}(?:into|on|in)|deep[- ]div(?:e|es|ing)\\s{1,3}into)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This week we take a deep dive into pension reform.",
+          "Our deep-dive into the data revealed three trends."
+        ],
+        "negative": [
+          "The diver made a deep dive to forty metres.",
+          "The submarine began its deep dive at noon."
+        ]
+      },
+      "aliases": ["LEX-en-003"]
+    },
+    {
+      "id": "GW-EN-054",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "A myriad or plethora of",
+      "message": {
+        "en": "A myriad of or a plethora of is ornate; give the number or say many."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|the)\\s{1,3}(?:whole\\s{1,3}|vast\\s{1,3})?(?:myriad|plethora|multitude|cornucopia|smorgasbord)\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The park offers a myriad of activities.",
+          "There is a plethora of options for vegetarians."
+        ],
+        "negative": [
+          "Myriad stars were visible from the ridge.",
+          "The menu has nine vegetarian dishes."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-055",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Holistic approach",
+      "message": {
+        "en": "A holistic approach is a vague label; say which parts are considered together."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:holistic\\s{1,3}(?:approach|view|understanding|perspective|solution|framework|strategy|experience)|(?:more|truly|a)\\s{1,3}holistic(?![\\p{L}\\p{N}]\\s{1,3}(?:medicine|therapy)))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "We take a holistic approach to student wellbeing.",
+          "The plan offers a holistic view of the customer."
+        ],
+        "negative": [
+          "The clinic offers physiotherapy and dietary advice in one visit.",
+          "The review looked at housing, transport and schools together."
+        ]
+      },
+      "aliases": ["LEX-en-059"]
+    },
+    {
+      "id": "GW-EN-056",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Ever-evolving",
+      "message": {
+        "en": "Ever-evolving tells the reader nothing about the change; say what is changing."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["ever-evolving", "ever-shifting", "constantly evolving"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": [
+          "Security is an ever-evolving challenge.",
+          "The constantly evolving rules confuse small traders."
+        ],
+        "negative": [
+          "The rules changed twice in 2023, in March and in October.",
+          "The species evolved over millions of years."
+        ]
+      },
+      "aliases": ["LEX-en-015"]
+    },
+    {
+      "id": "GW-EN-057",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Pivotal moment",
+      "message": {
+        "en": "Calling a moment pivotal or defining asserts significance; show what changed afterwards."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|the|this|that)\\s{1,3}(?:truly\\s{1,3})?(?:pivotal|defining|watershed|seminal|landmark|transformative|monumental)\\s{1,3}(?:moment|turning\\s{1,3}point|juncture|chapter|milestone|event|shift))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The election was a pivotal moment for the region.",
+          "It marked a defining moment in her career."
+        ],
+        "negative": [
+          "The court ruling in March changed how leases are drafted.",
+          "At that moment the lights went out."
+        ]
+      },
+      "aliases": ["LEX-en-005"]
+    },
+    {
+      "id": "GW-EN-058",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Marks a significant milestone",
+      "message": {
+        "en": "Saying something marks a milestone is an announcement formula; give the fact that makes it notable."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:mark|marks|marked|marking|represent|represents|represented|representing|signal|signals|signalled|signaled|signaling|signalling)\\s{1,3}(?:a|an)\\s{1,3}(?:significant|major|key|crucial|important|historic|new|pivotal|notable|remarkable|bold|exciting)\\s{1,3}(?:milestone|turning\\s{1,3}point|shift|step\\s{1,3}forward|leap\\s{1,3}forward|chapter|era|departure|achievement))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The launch marks a significant milestone for the company.",
+          "This represents a major step forward for patients."
+        ],
+        "negative": [
+          "The stone marks the boundary between the two parishes.",
+          "A white line marks the edge of the cycle lane."
+        ]
+      },
+      "aliases": ["LEX-en-051"]
+    },
+    {
+      "id": "GW-EN-059",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Indelible mark and lasting legacy",
+      "message": {
+        "en": "Phrases about an indelible mark or a lasting legacy inflate significance; say what remains and who uses it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:left|leave|leaves|leaving|made|make|makes)\\s{1,3}(?:an?\\s{1,3})?(?:indelible|lasting|enduring|profound|permanent|significant|unforgettable)\\s{1,3}(?:mark|impact|imprint|impression|legacy)|(?:an?\\s{1,3}|her\\s{1,3}|his\\s{1,3}|their\\s{1,3}|its\\s{1,3})?(?:enduring|lasting|rich|lasting\\s{1,3}cultural)\\s{1,3}legacy)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The festival has left an indelible mark on the town.",
+          "Her work leaves a lasting legacy for future engineers."
+        ],
+        "negative": [
+          "The wet glass left a mark on the table.",
+          "The trust manages the money she left to the school."
+        ]
+      },
+      "aliases": ["LEX-en-080", "LEX-en-082"]
+    },
+    {
+      "id": "GW-EN-060",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Cannot be overstated",
+      "message": {
+        "en": "Saying importance cannot be overstated is itself an overstatement; show the stakes instead."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:cannot|can['’]t|can\\s{1,3}not|could\\s{1,3}not|couldn['’]t)\\s{1,3}be\\s{1,3}(?:overstated|understated|overemphasi[sz]ed|stressed\\s{1,3}enough|emphasi[sz]ed\\s{1,3}enough))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The importance of clean water cannot be overstated.",
+          "Its role in the war can't be stressed enough."
+        ],
+        "negative": [
+          "The figure was overstated in the first report and corrected later.",
+          "The damage cannot be repaired before winter."
+        ]
+      },
+      "aliases": ["SEM-04"]
+    },
+    {
+      "id": "GW-EN-061",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Paramount importance",
+      "message": {
+        "en": "Of paramount or utmost importance is a formal intensifier; say what happens if it is ignored."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:of\\s{1,3})?(?:paramount|utmost|the\\s{1,3}utmost|vital|critical|crucial|great)\\s{1,3}importance|is\\s{1,3}paramount)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Safety is of paramount importance on site.",
+          "Accuracy is paramount in this role."
+        ],
+        "negative": [
+          "The importance of the find became clear only in 1952.",
+          "Wear a helmet: falls from this height break bones."
+        ]
+      },
+      "aliases": ["LEX-en-007"]
+    },
+    {
+      "id": "GW-EN-062",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "More important than ever",
+      "message": {
+        "en": "More important than ever claims a trend without data; give the change that makes it urgent."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:more|as)\\s{1,3}(?:important|relevant|crucial|vital|essential|critical|urgent|necessary)\\s{1,3}than\\s{1,3}ever(?:\\s{1,3}before)?|now\\s{1,3}more\\s{1,3}than\\s{1,3}ever)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Cybersecurity is more important than ever.",
+          "Now more than ever, communities need local news."
+        ],
+        "negative": [
+          "Prices rose more than ever recorded in a single month.",
+          "The bridge is more important than the tunnel for freight."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-063",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Reshape the landscape",
+      "message": {
+        "en": "Claims that something revolutionizes or reshapes an industry need evidence; say what changed and where."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:revolutioni[sz]|reshap|redefin|transform|disrupt)(?:e|es|ed|ing)\\s{1,3}(?:the\\s{1,3})?(?:way\\s{1,3}(?:we|you|people|businesses|companies)|landscape|future|industry|world|game)|(?:revolutioni[sz]|redefin)(?:e|es|ed|ing))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This app will revolutionize the way we shop.",
+          "New materials are redefining the future of construction."
+        ],
+        "negative": [
+          "The council transformed the old depot into a sports hall.",
+          "Engineers reshaped the riverbank after the flood."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-064",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Usher in a new era",
+      "message": {
+        "en": "Ushering in a new era is a grand formula; describe the change itself."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:ush(?:er|ers|ered|ering)\\s{1,3}in\\s{1,3}(?:a\\s{1,3}|an\\s{1,3}|the\\s{1,3})?(?:new\\s{1,3}|bold\\s{1,3}|exciting\\s{1,3}|golden\\s{1,3})?(?:era|age|chapter|wave|dawn)|(?:a\\s{1,3}|the\\s{1,3})?(?:new|next)\\s{1,3}(?:era|chapter)\\s{1,3}of\\s{1,3}(?:innovation|growth|possibilit\\p{L}{1,3}|excellence|progress)|the\\s{1,3}dawn\\s{1,3}of\\s{1,3}a\\s{1,3}new)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The law ushers in a new era of transparency.",
+          "This partnership opens a new chapter of innovation."
+        ],
+        "negative": [
+          "The steward ushered the guests to their seats.",
+          "The new chapter covers the years 1914 to 1918."
+        ]
+      },
+      "aliases": ["LOC-en-14"]
+    },
+    {
+      "id": "GW-EN-065",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Stands the test of time",
+      "message": {
+        "en": "Stands the test of time is a cliche; give the age or the record."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:stand|stands|stood|standing|withstand|withstood|withstands)\\s{1,3}the\\s{1,3}test\\s{1,3}of\\s{1,3}time|timeless\\s{1,3}(?:classic|appeal|elegance|beauty))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This recipe has stood the test of time.",
+          "The dress has a timeless elegance."
+        ],
+        "negative": [
+          "The test lasted three hours.",
+          "The house has stood on this street since 1820."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-066",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "At the forefront of innovation",
+      "message": {
+        "en": "At the forefront of innovation is an unsupported claim of leadership; give the result that proves it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:at|on|to)\\s{1,3}the\\s{1,3}(?:forefront|cutting\\s{1,3}edge|vanguard|leading\\s{1,3}edge)\\s{1,3}of\\s{1,3}(?:innovation|technology|change|progress|research|the\\s{1,3}industry|the\\s{1,3}field|sustainability)|(?:stay|stays|staying|remain|remains)\\s{1,3}ahead\\s{1,3}of\\s{1,3}the\\s{1,3}curve)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The firm is at the forefront of innovation in batteries.",
+          "Our team helps you stay ahead of the curve."
+        ],
+        "negative": [
+          "The forefront of the glacier retreated 40 metres last year.",
+          "The road bends ahead of the curve in the river."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-067",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-031",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Serves as a reminder or beacon",
+      "message": {
+        "en": "Framing a fact as a reminder, symbol or beacon adds commentary; let the fact stand."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:serves?|served|serving|stands?|stood|standing)\\s{1,3}as\\s{1,3}an?\\s{1,3}(?:powerful\\s{1,3}|stark\\s{1,3}|poignant\\s{1,3}|sobering\\s{1,3}|constant\\s{1,3}|timely\\s{1,3}|potent\\s{1,3}|shining\\s{1,3}|enduring\\s{1,3}|vital\\s{1,3})?(?:reminder|symbol|beacon|example|testament|embodiment)|(?:a\\s{1,3}|the\\s{1,3})?beacon\\s{1,3}of\\s{1,3}(?:hope|light|innovation|excellence|progress|freedom))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The ruined chapel serves as a poignant reminder of the war.",
+          "The library stands as a beacon of hope for the town."
+        ],
+        "negative": [
+          "The old chapel serves as the village hall on Tuesdays.",
+          "The lighthouse beacon flashes every ten seconds."
+        ]
+      },
+      "aliases": ["LEX-en-049", "LEX-en-077", "LEX-en-078"]
+    },
+    {
+      "id": "GW-EN-068",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-031",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Underscores the importance",
+      "message": {
+        "en": "Saying a fact underscores the importance of something is commentary; let the fact make the case."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:underscore[sd]?|underscoring|highlight(?:s|ed|ing)?|emphasi[sz](?:e|es|ed|ing)|reinforc(?:e|es|ed|ing)|stress(?:es|ed|ing)?)\\s{1,3}(?:the\\s{1,3})?(?:importance|significance|critical\\s{1,3}(?:role|need|importance)|urgent\\s{1,3}need|vital\\s{1,3}role|value|need)\\s{1,3}(?:of|for))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The outage underscores the importance of backups.",
+          "This highlights the critical need for training."
+        ],
+        "negative": [
+          "Underscore the heading and highlight the totals in yellow.",
+          "She asked everyone to arrive early because parking is scarce."
+        ]
+      },
+      "aliases": ["LEX-en-025", "LEX-en-026", "LEX-en-028"]
+    },
+    {
+      "id": "GW-EN-069",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-031",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Tacked-on participle of significance",
+      "message": {
+        "en": "A trailing clause such as showcasing its commitment adds interpretation without evidence; drop it or support it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": ",\\s{1,3}(?:showcasing|underscoring|cementing|solidifying|symboli[sz]ing|exemplifying|epitomi[sz]ing|reaffirming)\\s{1,3}(?:its|their|his|her|the|a|an|this|our|your)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The town hosted the final, showcasing its commitment to sport.",
+          "She won three medals, cementing her status as a legend."
+        ],
+        "negative": [
+          "The town hosted the final in front of eleven thousand fans.",
+          "Showcasing local bakers was the main aim of the fair."
+        ]
+      },
+      "aliases": ["SYN-10", "SEM-02"]
+    },
+    {
+      "id": "GW-EN-070",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Potential to revolutionize",
+      "message": {
+        "en": "Saying something has the potential to transform a field is speculation dressed as fact; say what has been shown so far."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:has|have|holds?|hold|carries|carry)\\s{1,3}(?:the\\s{1,3}|enormous\\s{1,3}|huge\\s{1,3}|great\\s{1,3}|immense\\s{1,3}|tremendous\\s{1,3}|significant\\s{1,3})?(?:potential|power|promise)\\s{1,3}to\\s{1,3}(?:revolutioni[sz]e|transform|reshape|redefine|disrupt|change\\s{1,3}the\\s{1,3}(?:way|world|game|face\\s{1,3}of))|(?:limitless|boundless|untapped|endless|immense|enormous)\\s{1,3}potential)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Gene editing has the potential to revolutionize farming.",
+          "The region has untapped potential for tourism."
+        ],
+        "negative": [
+          "The trial has the power to compel witnesses.",
+          "The drug reduced pain in 62 percent of patients."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-071",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Nestled in the heart of",
+      "message": {
+        "en": "Nestled in the heart of is brochure wording; give the location and what is nearby."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:nestled\\s{1,3}(?:in\\s{1,3}the\\s{1,3}heart\\s{1,3}of|in\\s{1,3}the\\s{1,3}(?:rolling\\s{1,3}|lush\\s{1,3}|green\\s{1,3}|picturesque\\s{1,3})?(?:hills|countryside|valley|mountains)|among(?:st)?\\s{1,3}the|amid(?:st)?\\s{1,3}the|between\\s{1,3}the|at\\s{1,3}the\\s{1,3}foot\\s{1,3}of)|in\\s{1,3}the\\s{1,3}(?:very\\s{1,3})?heart\\s{1,3}of\\s{1,3}the\\s{1,3}(?:city|old\\s{1,3}town|countryside|capital|historic))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nestled in the heart of the old town, the hotel offers quiet rooms.",
+          "The cottage is nestled among the rolling vineyards."
+        ],
+        "negative": [
+          "The kitten nestled into her lap and slept.",
+          "The hotel is on Rua Augusta, two minutes from the river."
+        ]
+      },
+      "aliases": ["SEM-08"]
+    },
+    {
+      "id": "GW-EN-072",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Boasts a stunning array",
+      "message": {
+        "en": "Boasts used for places or products is brochure wording; list what is there."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:boast(?:s|ed|ing)?\\s{1,3}(?:an?\\s{1,3}|over\\s{1,3}|more\\s{1,3}than\\s{1,3}|some\\s{1,3}|its\\s{1,3})?(?:impressive|stunning|breathtaking|wide|vast|rich|vibrant|diverse|remarkable|incredible|array|range|plethora|selection|collection|wealth|host|variety|number|plenty))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The city boasts an impressive array of museums.",
+          "The phone boasts a stunning display."
+        ],
+        "negative": [
+          "He boasted about his golf score all evening.",
+          "The city has eleven museums, three of them free."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-073",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Breathtaking views",
+      "message": {
+        "en": "Stock adjectives for views describe nothing; say what can be seen."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:breathtaking|stunning|spectacular|jaw-dropping|awe-inspiring|panoramic|picture-perfect|postcard-perfect|magnificent|majestic)\\s{1,3}(?:views?|vistas?|scenery|landscapes?|sunsets?|backdrops?|surroundings))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Guests enjoy breathtaking views of the bay.",
+          "The trail offers stunning scenery at every turn."
+        ],
+        "negative": [
+          "From the terrace you can see the bay and the two islands.",
+          "The view from the kitchen window is of a car park."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-074",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Vibrant community or hub",
+      "message": {
+        "en": "Vibrant is a stock booster for places and groups; describe what happens there."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:vibrant\\s{1,3}(?:\\p{L}{1,30}\\s{1,3})?(?:community|communities|culture|city|hub|neighbou?rhood|scene|atmosphere|destination|nightlife|town|ecosystem|metropolis|tapestry)|(?:bustling|thriving)\\s{1,3}(?:city|metropolis|streets|markets?|hub|community|town|centre|center|port))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The town has a vibrant arts scene.",
+          "Explore the bustling markets of the old quarter."
+        ],
+        "negative": [
+          "The walls were painted a vibrant orange.",
+          "The market opens at six and sells fish until noon."
+        ]
+      },
+      "aliases": ["LEX-en-052", "LEX-en-054"]
+    },
+    {
+      "id": "GW-EN-075",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Hidden gem and must-see",
+      "message": {
+        "en": "Labels such as hidden gem or must-see are tourist board copy; say why a visit is worth it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:hidden\\s{1,3}gems?|must-(?:see|visit|try|have|read|watch)|(?:a|the)\\s{1,3}treasure\\s{1,3}trove\\s{1,3}of|a\\s{1,3}feast\\s{1,3}for\\s{1,3}the\\s{1,3}(?:eyes|senses)|a\\s{1,3}haven\\s{1,3}for|a\\s{1,3}paradise\\s{1,3}for)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This café is a true hidden gem.",
+          "The museum is a must-see for families.",
+          "The archive is a treasure trove of old maps."
+        ],
+        "negative": [
+          "The jeweller set the gem in silver.",
+          "You must see a doctor if the fever lasts."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-076",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Unforgettable experience",
+      "message": {
+        "en": "Promising an unforgettable or immersive experience is advertising; describe what the visitor does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:an?\\s{1,3}|the\\s{1,3})?(?:truly\\s{1,3})?(?:unforgettable|immersive|once-in-a-lifetime|one-of-a-kind|magical|unparalleled|unrivall?ed|unmatched|exceptional)\\s{1,3}(?:experience|journey|adventure|stay|getaway|escape))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Guests can expect an unforgettable experience.",
+          "The tour offers a truly immersive journey into the past."
+        ],
+        "negative": [
+          "The experience of the first winter shaped her later books.",
+          "The stay was short because of the strike."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-077",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Discover the magic of",
+      "message": {
+        "en": "Imperatives such as discover the magic of are advertising; name the thing and why it matters."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:discover|experience|explore|uncover|embrace|immerse\\s{1,3}yourself\\s{1,3}in|indulge\\s{1,3}in|savou?r)\\s{1,3}the\\s{1,3}(?:magic|beauty|wonders?|charm|joy|secrets?|art|allure|richness|essence|spirit|splendou?r)\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Discover the magic of the Scottish Highlands.",
+          "Immerse yourself in the charm of the old harbour."
+        ],
+        "negative": [
+          "Researchers discovered the cause of the outbreak in April.",
+          "The museum explains the history of the harbour."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-078",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Superlative intensifier pair",
+      "message": {
+        "en": "Pairs such as truly remarkable or absolutely stunning add volume, not meaning; keep the detail that earns the praise."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:truly|absolutely|simply|utterly|incredibly|genuinely)\\s{1,3}(?:unforgettable|remarkable|exceptional|stunning|breathtaking|magical|incredible|extraordinary|amazing|spectacular|phenomenal|unique|transformative|inspiring|awe-inspiring))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The service was truly exceptional.",
+          "The finale is absolutely breathtaking."
+        ],
+        "negative": [
+          "The service was quick and the staff knew the menu well.",
+          "The water was incredibly cold for June."
+        ]
+      },
+      "aliases": ["SEM-07"]
+    },
+    {
+      "id": "GW-EN-079",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Very unique",
+      "message": {
+        "en": "Unique does not take degrees; drop the intensifier or say what is unusual."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:very|really|so|quite|extremely|incredibly|most|more|rather|truly)\\s{1,3}unique)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["The shop sells very unique gifts.", "It is a truly unique place."],
+        "negative": [
+          "Each key is unique and cannot be copied.",
+          "The design is unusual: the roof slopes inward."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-080",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "At your fingertips",
+      "message": {
+        "en": "Phrases like at your fingertips or one-stop shop are sales copy; say what the reader can do and how."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:at\\s{1,3}(?:your|their|our)\\s{1,3}fingertips|(?:a|the|your)\\s{1,3}one-stop\\s{1,3}(?:shop|solution|destination|resource)|(?:at|with)\\s{1,3}the\\s{1,3}(?:click|tap|touch)\\s{1,3}of\\s{1,3}a\\s{1,3}button)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "All your files are now at your fingertips.",
+          "We are your one-stop shop for garden supplies."
+        ],
+        "negative": [
+          "Her fingertips were numb after the swim.",
+          "Press the red button to stop the machine."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-081",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Perfect blend and symphony of",
+      "message": {
+        "en": "Food and design copy built on a perfect blend or a symphony of flavours is decoration; name the ingredients or features."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:the|a)\\s{1,3}(?:perfect|ideal|harmonious|unique)\\s{1,3}(?:blend|balance|combination|fusion|marriage)\\s{1,3}of|(?:a|the)\\s{1,3}(?:symphony|kaleidoscope|explosion|riot|medley)\\s{1,3}of\\s{1,3}(?:flavou?rs|colou?rs|sounds|scents|textures|aromas|tastes))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The dish is a perfect blend of sweet and sour.",
+          "The garden is a kaleidoscope of colours in May."
+        ],
+        "negative": [
+          "The orchestra played a symphony by Sibelius.",
+          "Mix the flour and the butter until smooth."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-082",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Say goodbye to and gone are the days",
+      "message": {
+        "en": "Formulas such as say goodbye to or gone are the days are advertising; describe the change plainly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:say\\s{1,3}goodbye\\s{1,3}to\\s{1,3}[^.!?\\n]{1,60}?\\s{1,3}(?:and\\s{1,3}|,\\s{1,3})?(?:say\\s{1,3})?hello\\s{1,3}to|(?:long\\s{1,3})?gone\\s{1,3}are\\s{1,3}the\\s{1,3}days\\s{1,3}(?:of|when|where))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Say goodbye to tangled cables and hello to freedom.",
+          "Gone are the days when you had to queue for tickets."
+        ],
+        "negative": ["We said goodbye to Anna at the station.", "The days are long in June."]
+      }
+    },
+    {
+      "id": "GW-EN-083",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Thoughtfully curated",
+      "message": {
+        "en": "Crafted or curated with care is a claim without content; say what was chosen and why."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:meticulously|thoughtfully|expertly|lovingly|carefully|beautifully|masterfully|passionately)\\s{1,3}(?:crafted|curated|handpicked|hand-picked|designed\\s{1,3}to)|(?:a\\s{1,3}|our\\s{1,3})?curated\\s{1,3}(?:selection|collection|experience|list)\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Each room is thoughtfully curated for comfort.",
+          "Our meticulously crafted menu changes with the seasons."
+        ],
+        "negative": [
+          "The menu changes every season and lists each farm.",
+          "She carefully checked the figures twice."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-084",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Empower users to",
+      "message": {
+        "en": "Empower is vague; say what people can now do."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:empower(?:s|ed|ing)?\\s{1,3}(?:you|users|businesses|teams|individuals|people|communities|creators|customers|students|employees|women|organi[sz]ations|brands|developers|everyone)\\s{1,3}(?:to|with))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Our platform empowers teams to work smarter.",
+          "The course empowers students with real skills."
+        ],
+        "negative": [
+          "The statute empowers the minister to issue guidance.",
+          "The board was empowered by the 2011 Act."
+        ]
+      },
+      "aliases": ["LEX-en-039"]
+    },
+    {
+      "id": "GW-EN-085",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Foster a culture of",
+      "message": {
+        "en": "Fostering a culture or a sense of something is vague; say which practice changes."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:foster(?:s|ed|ing)?\\s{1,3}(?:a\\s{1,3}|an\\s{1,3})?(?:sense\\s{1,3}of|culture\\s{1,3}of|spirit\\s{1,3}of|environment\\s{1,3}(?:of|where|that)|climate\\s{1,3}of|deeper|stronger|greater|meaningful))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The programme fosters a sense of belonging.",
+          "We aim to foster a culture of innovation."
+        ],
+        "negative": [
+          "They fostered two children before adopting.",
+          "The charity places dogs with foster families."
+        ]
+      },
+      "aliases": ["LEX-en-036"]
+    },
+    {
+      "id": "GW-EN-086",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Unwavering commitment",
+      "message": {
+        "en": "Unwavering commitment and similar phrases claim virtue without evidence; give the action that shows it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:unwavering|unyielding|steadfast|relentless|tireless|unshakeable|unshakable)\\s{1,3}(?:commitment|dedication|support|pursuit|focus|passion|resolve|belief)|(?:the\\s{1,3}|a\\s{1,3}|our\\s{1,3})?relentless\\s{1,3}pursuit\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "We thank you for your unwavering support.",
+          "Our relentless pursuit of quality sets us apart."
+        ],
+        "negative": [
+          "The nurses worked through the night during the storm.",
+          "He supported the plan from the first meeting."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-087",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Groundbreaking innovation",
+      "message": {
+        "en": "Groundbreaking used as praise is unsupported; say what is new and what it improves."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:groundbreaking|ground-breaking|revolutionary|trailblazing|pioneering|innovative|disruptive)\\s{1,3}(?:research|innovation|technology|work|discovery|approach|solution|product|platform|ideas?|initiative|tool|app|service))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The firm unveiled a groundbreaking platform.",
+          "Their revolutionary approach changes everything."
+        ],
+        "negative": [
+          "The groundbreaking ceremony for the school took place in May.",
+          "The work began in 2019 and finished in 2022."
+        ]
+      },
+      "aliases": ["LEX-en-018", "LEX-en-030"]
+    },
+    {
+      "id": "GW-EN-088",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Effortless and hassle-free",
+      "message": {
+        "en": "Promises of effortless or hassle-free use are claims to check; say how many steps it takes."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["hassle-free", "stress-free", "worry-free", "effortlessly"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": [
+          "Enjoy hassle-free booking on any device.",
+          "Manage your projects effortlessly."
+        ],
+        "negative": [
+          "Booking takes three steps and works on any phone.",
+          "The form asks for your name and postcode only."
+        ]
+      },
+      "notes": "Common in honest product copy; kept candidate until measured."
+    },
+    {
+      "id": "GW-EN-089",
+      "status": "active",
+      "family": "citation",
+      "concept": "GW-CON-002",
+      "severity": "minor",
+      "action": "verify",
+      "title": "Studies show",
+      "message": {
+        "en": "An unnamed study or expert is cited; name the source and its date, or soften the claim."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<!(?:my|our|his|her|their|its|this|that|the|whose)\\s{1,3})(?<![\\p{L}\\p{N}])(?:(?:recent\\s{1,3}|many\\s{1,3}|numerous\\s{1,3}|several\\s{1,3}|countless\\s{1,3}|some\\s{1,3}|multiple\\s{1,3})?(?:studies|research|experts|scientists|researchers|specialists|analysts|scholars|doctors|psychologists|economists)\\s{1,3}(?:have\\s{1,3}|has\\s{1,3})?(?:consistently\\s{1,3}|repeatedly\\s{1,3}|increasingly\\s{1,3}|often\\s{1,3})?(?:shown|show|shows|suggest|suggests|suggested|say|says|agree|believe|indicate|indicates|indicated|found|confirm|confirms|confirmed|demonstrate|demonstrates|demonstrated|warn|warns|recommend|recommends|have\\s{1,3}found|have\\s{1,3}long)(?!\\s{1,3}(?:in|at|from|by|of)\\s{1,3}))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Studies show that walking improves mood.",
+          "Experts agree that the policy failed.",
+          "Research suggests a link between sleep and memory."
+        ],
+        "negative": [
+          "A 2021 trial by the city health board found a 12 percent drop.",
+          "Researchers at the University of Leeds found two new species.",
+          "The studies are listed in the appendix."
+        ]
+      },
+      "aliases": ["SEM-20"]
+    },
+    {
+      "id": "GW-EN-090",
+      "status": "active",
+      "family": "citation",
+      "concept": "GW-CON-002",
+      "severity": "minor",
+      "action": "verify",
+      "title": "According to experts",
+      "message": {
+        "en": "According to experts or to research names no one; give the actual source or remove the attribution."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:according\\s{1,3}to\\s{1,3}(?:many\\s{1,3}|some\\s{1,3}|most\\s{1,3}|leading\\s{1,3}|top\\s{1,3}|industry\\s{1,3}|recent\\s{1,3}|several\\s{1,3}|numerous\\s{1,3})?(?:experts|studies|research|researchers|scientists|specialists|sources|analysts|reports|surveys|statistics|data|observers|critics)(?!\\s{1,3}(?:at|from|in|of|by)\\s{1,3})(?![^.;\\n]{0,50}\\s(?:by|from)\\s))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "According to experts, the market will recover next year.",
+          "According to recent studies, coffee may protect the liver."
+        ],
+        "negative": [
+          "According to the 2021 census, the town has 8,400 residents.",
+          "According to researchers at the Met Office, March was the wettest on record."
+        ]
+      },
+      "aliases": ["LOC-en-06", "SEM-19"]
+    },
+    {
+      "id": "GW-EN-091",
+      "status": "active",
+      "family": "citation",
+      "concept": "GW-CON-002",
+      "severity": "minor",
+      "action": "verify",
+      "title": "It is widely believed",
+      "message": {
+        "en": "An impersonal claim that something is widely believed hides who believes it; name them or state the evidence."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:it\\s{1,3}(?:is|has\\s{1,3}been|was|has\\s{1,3}long\\s{1,3}been)\\s{1,3}(?:widely\\s{1,3}|generally\\s{1,3}|commonly\\s{1,3}|often\\s{1,3}|frequently\\s{1,3}|increasingly\\s{1,3}|universally\\s{1,3}|broadly\\s{1,3})?(?:believed|thought|acknowledged|recogni[sz]ed|accepted|agreed|known|argued|suggested|claimed|reported)\\s{1,3}that)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "It is widely believed that the castle was never finished.",
+          "It has been suggested that the fire started in the kitchen."
+        ],
+        "negative": [
+          "The inspector believed that the fire started in the kitchen.",
+          "It is known locally as the Red House."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-092",
+      "status": "active",
+      "family": "citation",
+      "concept": "GW-CON-002",
+      "severity": "minor",
+      "action": "verify",
+      "title": "Many people believe",
+      "message": {
+        "en": "A claim about what many or some people believe needs a source or a number."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:many|some|most|countless)\\s{1,3}(?:(?:people|experts|critics|observers|commentators|scholars|users|customers|parents|historians|readers)\\s{1,3})?(?:believe|argue|say|claim|feel|think|suggest|agree|contend|maintain)\\s{1,3}that|(?:critics|observers|commentators|some)\\s{1,3}(?:have\\s{1,3})?(?:argued|noted|pointed\\s{1,3}out|suggested)\\s{1,3}that)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Many people believe that the old town is unsafe.",
+          "Critics have argued that the rules go too far.",
+          "Some say that the recipe came from Naples."
+        ],
+        "negative": [
+          "In a 2022 survey, 41 percent of residents said they felt unsafe at night.",
+          "Some guests arrived early and helped set up the hall."
+        ]
+      },
+      "aliases": ["SEM-12"]
+    },
+    {
+      "id": "GW-EN-093",
+      "status": "active",
+      "family": "citation",
+      "concept": "GW-CON-002",
+      "severity": "minor",
+      "action": "verify",
+      "title": "A growing body of evidence",
+      "message": {
+        "en": "A growing body of evidence is a claim about literature; cite at least one piece of it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a\\s{1,3}|the\\s{1,3})?(?:growing|large|substantial|vast|increasing|considerable|significant|mounting)\\s{1,3}body\\s{1,3}of\\s{1,3}(?:evidence|research|literature|data|work)|(?:mounting|growing|increasing)\\s{1,3}evidence\\s{1,3}(?:suggests|shows|indicates))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "A growing body of evidence links noise to heart disease.",
+          "Mounting evidence suggests the drug is safe."
+        ],
+        "negative": [
+          "The court heard a large amount of evidence about the contract.",
+          "Two trials, in 2019 and 2021, found the drug safe."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-094",
+      "status": "active",
+      "family": "citation",
+      "concept": "GW-CON-002",
+      "severity": "minor",
+      "action": "verify",
+      "title": "Sources say",
+      "message": {
+        "en": "Unnamed sources or reports need to be identified or the claim marked as unconfirmed."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:industry\\s{1,3}|unnamed\\s{1,3}|anonymous\\s{1,3}|some\\s{1,3}|several\\s{1,3})?(?:sources|insiders|reports)\\s{1,3}(?:say|says|said|suggest|suggests|indicate|indicates|claim|claims)(?!\\s{1,3}(?:on|in|from|by)\\s{1,3}))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Industry sources say the merger is close.",
+          "Reports suggest the minister will resign."
+        ],
+        "negative": [
+          "The annual report says revenue fell by 3 percent.",
+          "The water sources are tested every month."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-095",
+      "status": "active",
+      "family": "citation",
+      "concept": "GW-CON-002",
+      "severity": "info",
+      "action": "verify",
+      "title": "Statistics without a source",
+      "message": {
+        "en": "A statistic introduced as a well-known fact needs its source and year."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:statistics|surveys|polls|figures|numbers)\\s{1,3}(?:show|suggest|indicate|reveal|prove)\\s{1,3}that|(?:it(?:['’]s|\\s{1,3}is)\\s{1,3})?(?:estimated|reported|said)\\s{1,3}that\\s{1,3}(?:over\\s{1,3}|more\\s{1,3}than\\s{1,3}|nearly\\s{1,3}|almost\\s{1,3}|around\\s{1,3})?\\p{N}{1,3}\\s{0,3}(?:%|percent))",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Statistics show that most diets fail.",
+          "It is estimated that 80% of start-ups fail."
+        ],
+        "negative": [
+          "The 2023 household survey shows that rents rose 6 percent.",
+          "The office estimated the cost at 4 million pounds."
+        ]
+      },
+      "aliases": ["SEM-17"]
+    },
+    {
+      "id": "GW-EN-096",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-005",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Double hedge",
+      "message": {
+        "en": "Two hedges on one claim, such as may potentially, weaken it twice; keep the one that matches the evidence."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:may|might|could|can|would)\\s{1,3}(?:potentially|possibly|perhaps|conceivably|arguably|presumably|feasibly)|(?:perhaps|possibly|potentially|arguably)\\s{1,3}(?:may|might|could))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The change may potentially affect older users.",
+          "This could possibly lead to delays.",
+          "This could perhaps be the reason."
+        ],
+        "negative": [
+          "The change may affect older users.",
+          "Possibly, but the manager doubts it.",
+          "She had no way to have known."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-097",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-005",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Hedge plus softener",
+      "message": {
+        "en": "Stacked qualifiers such as arguably somewhat blur the claim; pick one or state the claim."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:arguably|perhaps|possibly|potentially|seemingly|apparently)\\s{1,3}(?:somewhat|slightly|relatively|fairly|rather|a\\s{1,3}bit|a\\s{1,3}little|to\\s{1,3}some\\s{1,3}extent|in\\s{1,3}some\\s{1,3}ways)|(?:somewhat|relatively|fairly)\\s{1,3}(?:arguably|possibly))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The results are arguably somewhat mixed.",
+          "It is perhaps slightly too early to judge."
+        ],
+        "negative": [
+          "The results are mixed: two sites improved and one did not.",
+          "It is too early to judge the scheme."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-098",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-005",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Possible that it may",
+      "message": {
+        "en": "It is possible that something may happen hedges twice; keep one qualifier."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:it(?:['’]s|\\s{1,3}is)\\s{1,3}(?:possible|conceivable|plausible|likely|probable)\\s{1,3}that\\s{1,3}[^.!?\\n]{1,80}?\\s{1,3}(?:may|might|could))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "It is possible that the train may be late.",
+          "It is likely that some readers might disagree."
+        ],
+        "negative": [
+          "It is possible that the train will be late.",
+          "The train may be late because of the snow."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-099",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-002",
+      "severity": "info",
+      "action": "suggest",
+      "title": "One could argue",
+      "message": {
+        "en": "A hypothetical arguer distances the writer from the claim; say who argues it, or argue it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:one|you|some)\\s{1,3}(?:could|might|may)\\s{1,3}(?:argue|say|contend|suggest)\\s{1,3}that|it\\s{1,3}(?:could|might|may|can)\\s{1,3}be\\s{1,3}argued\\s{1,3}that)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "One could argue that the delay was justified.",
+          "It could be argued that the plan is too costly."
+        ],
+        "negative": [
+          "The union argued that the delay was justified.",
+          "You could take the earlier train instead."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-100",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-005",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Generic caveat",
+      "message": {
+        "en": "A caveat that results vary or every situation is different adds no information; say when the advice does not apply."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:results|experiences|outcomes|mileage)\\s{1,3}(?:may|can|will)\\s{1,3}vary|every\\s{1,3}(?:situation|case|person|business|individual)\\s{1,3}is\\s{1,3}(?:different|unique)|there\\s{1,3}is\\s{1,3}no\\s{1,3}one-size-fits-all(?:\\s{1,3}(?:solution|approach|answer))?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Of course, results may vary.",
+          "Every situation is different, so think it through.",
+          "There is no one-size-fits-all solution."
+        ],
+        "negative": [
+          "Prices vary by season, from 60 to 95 pounds a night.",
+          "Each case is reviewed by two officers."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-101",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "It is not X, it is Y",
+      "message": {
+        "en": "The it-is-not-X-it-is-Y frame invents a misconception to correct; state what the thing is."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:it|this|that|these|they)(?:['’]s\\s{1,3}not|['’]re\\s{1,3}not|\\s{1,3}is\\s{1,3}not|\\s{1,3}are\\s{1,3}not|\\s{1,3}isn['’]t|\\s{1,3}aren['’]t)\\s{1,3}(?:(?:just|only|merely|simply|really)\\s{1,3})?(?:about\\s{1,3})?[^.!?\\n,;:—–]{1,50}(?:[,;:—–]|\\.|\\s-)\\s{0,3}(?:it|this|that|these|they)(?:['’]s|['’]re|\\s{1,3}is|\\s{1,3}are)\\s{1,3}(?:about|a|an|the|what|how|why|who|your|our|their|my|something|more|all\\s{1,3}about))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This isn't just a phone — it's a lifestyle.",
+          "It's not about the money; it's about respect.",
+          "It is not merely a tool. It is a new way to work."
+        ],
+        "negative": [
+          "It's not just me who thinks so.",
+          "It is not open on Mondays, but the café next door is.",
+          "It's not about money. Gas prices rose and we cut the trips."
+        ]
+      },
+      "notes": "The third negative has an unrelated second sentence; requires a parallel it/this restart.",
+      "aliases": ["LOC-en-01", "SYN-01"]
+    },
+    {
+      "id": "GW-EN-102",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Not only but also",
+      "message": {
+        "en": "Not only... but also is fine once; repeated, it inflates simple additions."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:not\\s{1,3}only\\s{1,3}[^.!?\\n]{1,80}?\\s{1,3}but\\s{1,3}(?:also|even|rather))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The park is not only beautiful but also safe.",
+          "It not only saves time but also money."
+        ],
+        "negative": [
+          "The park is beautiful and safe.",
+          "She bought only bread, but forgot the milk."
+        ]
+      },
+      "notes": "Ordinary grammar; becomes a signal only by density. Candidate until a density check exists.",
+      "aliases": ["LOC-en-02", "LEX-en-083"]
+    },
+    {
+      "id": "GW-EN-103",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Not X. Not Y. Just Z.",
+      "message": {
+        "en": "A staccato run of negations followed by a reveal is a copywriting device; say the point once."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:no|not)\\s{1,3}[^.!?,\\n]{1,40}[.,]\\s{1,3}(?:no|not)\\s{1,3}[^.!?,\\n]{1,40}[.,]\\s{1,3}(?:just|only|simply|pure|nothing\\s{1,3}but))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Not a gimmick. Not a trend. Just good coffee.",
+          "No fuss, no hidden fees, just honest prices."
+        ],
+        "negative": [
+          "No dogs are allowed on the beach in July.",
+          "Not all trains stop at Didcot, so check the board."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-104",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Staged question and reveal",
+      "message": {
+        "en": "A one-word question followed by its answer, such as The result?, stages suspense; state the result."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:the|its|their|our|the\\s{1,3}real|the\\s{1,3}only|the\\s{1,3}main)\\s{1,3}(?:result|answer|catch|secret|reason|verdict|kicker|twist|outcome|takeaway|bottom\\s{1,3}line|problem|solution|difference|lesson|trick|payoff)\\?)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "We cut the meetings in half. The result? Happier staff.",
+          "There is one problem. The catch? It only works in summer."
+        ],
+        "negative": ["What was the result? Nobody could say.", "He asked for the answer twice."]
+      },
+      "aliases": ["LOC-en-09", "SYN-09"]
+    },
+    {
+      "id": "GW-EN-105",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Rhetorical why-it-matters question",
+      "message": {
+        "en": "Questions such as why does this matter introduce the writer's answer; give the answer directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:so,?\\s{1,3})?(?:why|what)\\s{1,3}does\\s{1,3}(?:this|that|it)\\s{1,3}(?:all\\s{1,3})?matter\\?|(?:so,?\\s{1,3})?what\\s{1,3}does\\s{1,3}(?:this|that|it|all\\s{1,3}this)\\s{1,3}(?:all\\s{1,3})?mean\\s{1,3}for\\s{1,3}(?:you|us|your|businesses|the\\s{1,3}future|the\\s{1,3}industry|everyday)[^?\\n]{0,30}\\?|why\\s{1,3}should\\s{1,3}you\\s{1,3}care\\?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Why does this matter? Because rents keep rising.",
+          "So what does this mean for you and your family?"
+        ],
+        "negative": [
+          "The court must decide what matters most in the case.",
+          "She asked what the letter meant."
+        ]
+      },
+      "aliases": ["SYN-08"]
+    },
+    {
+      "id": "GW-EN-106",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Here is the thing",
+      "message": {
+        "en": "Lead-ins such as here is the thing or let that sink in perform emphasis; let the statement carry it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:but\\s{1,3})?here(?:['’]s|\\s{1,3}is)\\s{1,3}(?:the\\s{1,3}thing|the\\s{1,3}kicker|the\\s{1,3}catch|the\\s{1,3}twist|the\\s{1,3}deal|the\\s{1,3}truth|the\\s{1,3}problem|the\\s{1,3}secret|why\\s{1,3}(?:this|that|it)\\s{1,3}matters|what\\s{1,3}(?:you\\s{1,3}need\\s{1,3}to\\s{1,3}know|happened\\s{1,3}next|nobody\\s{1,3}tells\\s{1,3}you))[:.,]?|let\\s{1,3}that\\s{1,3}sink\\s{1,3}in|make\\s{1,3}no\\s{1,3}mistake)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Here's the thing: nobody reads the manual.",
+          "Half the budget went on consultants. Let that sink in.",
+          "Make no mistake, the vote will be close."
+        ],
+        "negative": [
+          "Here is the report you asked for on Monday.",
+          "The sink in the kitchen leaks."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-107",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Corporate idiom",
+      "message": {
+        "en": "Office idioms such as move the needle or circle back are vague; say what will happen and when."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:move\\s{1,3}the\\s{1,3}needle|low-hanging\\s{1,3}fruit|circle\\s{1,3}back|touch\\s{1,3}base|think\\s{1,3}outside\\s{1,3}the\\s{1,3}box|hit\\s{1,3}the\\s{1,3}ground\\s{1,3}running|boil\\s{1,3}the\\s{1,3}ocean|a\\s{1,3}win-win(?:\\s{1,3}situation)?|value-add|drink(?:ing)?\\s{1,3}from\\s{1,3}a\\s{1,3}fire\\s{0,3}hose|best\\s{1,3}of\\s{1,3}breed|level\\s{1,3}the\\s{1,3}playing\\s{1,3}field)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Let's circle back on this next week.",
+          "These changes will barely move the needle.",
+          "We should start with the low-hanging fruit."
+        ],
+        "negative": [
+          "The needle on the gauge stayed at zero.",
+          "The pickers started with the fruit on the lowest branches."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-108",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-043",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Utilize for use",
+      "message": {
+        "en": "Utilize usually means use; prefer the short word unless the technical sense is meant."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["utilize", "utilise"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": ["utilizes", "utilized", "utilizing", "utilises", "utilised", "utilising"]
+      },
+      "examples": {
+        "positive": ["Staff should utilize the new portal.", "The team utilized several tools."],
+        "negative": [
+          "Staff should use the new portal.",
+          "CPU load stayed below 60 percent all week."
+        ]
+      },
+      "notes": "The noun utilization is excluded on purpose: it is standard in engineering."
+    },
+    {
+      "id": "GW-EN-109",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Synergy",
+      "message": {
+        "en": "Synergy is business jargon outside pharmacology; describe how the parts help each other."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["synergy", "synergies", "synergize", "synergise"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": ["synergized", "synergizing", "synergised", "synergising"]
+      },
+      "examples": {
+        "positive": [
+          "The merger creates synergies across both brands.",
+          "Teams must synergize their efforts."
+        ],
+        "negative": [
+          "The two drugs act together to lower blood pressure.",
+          "The merger cut costs by sharing one warehouse."
+        ]
+      },
+      "notes": "Legitimate in pharmacology and ecology; candidate until genre scoping exists."
+    },
+    {
+      "id": "GW-EN-110",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Paradigm shift",
+      "message": {
+        "en": "Paradigm shift is a worn label for change; describe the before and after."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["paradigm shift"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": ["paradigm shifts"]
+      },
+      "examples": {
+        "positive": [
+          "The app represents a paradigm shift in banking.",
+          "We are witnessing paradigm shifts across the sector."
+        ],
+        "negative": [
+          "Banking changed when cash machines arrived in the 1960s.",
+          "The paradigm of the experiment was a simple choice task."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-111",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Worn idiom",
+      "message": {
+        "en": "A worn idiom stands in for a specific statement; replace it with what you mean."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a\\s{1,3})?double-edged\\s{1,3}sword|uncharted\\s{1,3}(?:territory|waters)|food\\s{1,3}for\\s{1,3}thought|(?:a|an\\s{1,3}emotional)\\s{1,3}roller\\s{0,3}coaster(?:\\s{1,3}of\\s{1,3}emotions)?|the\\s{1,3}tip\\s{1,3}of\\s{1,3}the\\s{1,3}iceberg|a\\s{1,3}perfect\\s{1,3}storm|(?:woven|weave|weaves|weaving)\\s{1,3}into\\s{1,3}the\\s{1,3}(?:very\\s{1,3})?fabric\\s{1,3}of|the\\s{1,3}(?:very\\s{1,3})?fabric\\s{1,3}of\\s{1,3}(?:society|our\\s{1,3}(?:society|lives|communities|nation)))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Social media is a double-edged sword.",
+          "The book offers plenty of food for thought.",
+          "The data are only the tip of the iceberg."
+        ],
+        "negative": [
+          "The sword had two sharp edges and a brass hilt.",
+          "The fabric of the tent tore in the wind."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-112",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Intensified importance",
+      "message": {
+        "en": "An intensifier on important or essential adds volume without content; say why it matters."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:incredibly|truly|absolutely|extremely|really|so|super|vitally|critically|utterly)\\s{1,3}(?:crucial|essential|vital|important|critical|imperative|key|indispensable))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Hydration is incredibly important.",
+          "It is absolutely essential to book ahead."
+        ],
+        "negative": ["Hydration matters most on hot days.", "Booking ahead is essential in August."]
+      },
+      "aliases": ["SYN-16"]
+    },
+    {
+      "id": "GW-EN-113",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Delicate dance or interplay",
+      "message": {
+        "en": "A dance or interplay between factors is a metaphor in place of a mechanism; say how one affects the other."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a\\s{1,3}|the\\s{1,3})?(?:delicate|intricate|complex|fascinating|dynamic|subtle|careful)\\s{1,3}(?:dance|interplay|balancing\\s{1,3}act)\\s{1,3}(?:of|between))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Cooking rice is a delicate dance of heat and time.",
+          "The novel explores the complex interplay between memory and guilt."
+        ],
+        "negative": [
+          "The dance between the two leads opened the show.",
+          "Heat and time both affect how rice cooks."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-114",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Invaluable resource",
+      "message": {
+        "en": "Calling something an invaluable resource is praise without detail; say what the reader gets from it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:an?\\s{1,3})?(?:invaluable|indispensable|essential|valuable|vital)\\s{1,3}(?:resource|asset|tool|companion|ally|guide)\\s{1,3}for\\s{1,3}(?:anyone|everyone|those|all))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This book is an invaluable resource for anyone learning Spanish.",
+          "The app is an essential tool for everyone who travels."
+        ],
+        "negative": [
+          "The archive holds 4,000 maps of the county.",
+          "The book covers grammar, idioms and pronunciation."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-115",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Rich history",
+      "message": {
+        "en": "Rich history or rich heritage is a stock phrase; give one fact from that history."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a\\s{1,3}|its\\s{1,3}|their\\s{1,3}|the\\s{1,3}|his\\s{1,3}|her\\s{1,3})?(?:rich|storied|long\\s{1,3}and\\s{1,3}(?:rich|storied|proud)|proud)\\s{1,3}(?:history|heritage|cultural\\s{1,3}heritage|tradition|past)|steeped\\s{1,3}in\\s{1,3}(?:history|tradition|culture))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["The town has a rich history.", "The inn is steeped in history."],
+        "negative": [
+          "The town was founded in 1203 as a river port.",
+          "Her family history goes back to Galway."
+        ]
+      },
+      "notes": "Very common in competent travel and local-history writing; candidate."
+    },
+    {
+      "id": "GW-EN-116",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Deeper understanding",
+      "message": {
+        "en": "A deeper or nuanced understanding promises insight without naming it; state the insight."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a\\s{1,3}|gain\\s{1,3}|gaining\\s{1,3}|develop\\s{1,3}|developing\\s{1,3}|foster\\s{1,3}|provide\\s{1,3}|offers?\\s{1,3})(?:deeper|nuanced|comprehensive|holistic|richer|profound|better)\\s{1,3}understanding\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Readers will gain a deeper understanding of the issue.",
+          "The course offers a nuanced understanding of trade."
+        ],
+        "negative": [
+          "The course explains how tariffs change prices.",
+          "He had a limited understanding of the contract."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-117",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Wide array of",
+      "message": {
+        "en": "A wide array or range of is vague; give the number or a few examples."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|an)\\s{1,3}(?:wide|vast|broad|diverse|extensive|impressive|dizzying|endless)\\s{1,3}(?:array|range|variety|selection|spectrum)\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The shop stocks a wide array of teas.",
+          "We offer a diverse range of services."
+        ],
+        "negative": [
+          "The shop stocks forty teas from six countries.",
+          "The range of the radio is about two miles."
+        ]
+      },
+      "notes": "Ordinary in catalogues and reviews; candidate."
+    },
+    {
+      "id": "GW-EN-118",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Shed light on",
+      "message": {
+        "en": "Shedding light on something is a stock metaphor; say what is explained."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:shed|sheds|shedding|cast|casts|casting|throw|throws|throwing)\\s{1,3}(?:new\\s{1,3}|fresh\\s{1,3}|some\\s{1,3}|more\\s{1,3})?light\\s{1,3}(?:on|upon))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The report sheds light on hiring practices.",
+          "New letters cast fresh light on the affair."
+        ],
+        "negative": [
+          "The report explains how hiring decisions are made.",
+          "The lamp threw a yellow glow across the yard."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-119",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-031",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Pave the way",
+      "message": {
+        "en": "Paving the way is a vague metaphor for causing; say what it makes possible."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:pav(?:e|es|ed|ing)\\s{1,3}the\\s{1,3}way\\s{1,3}(?:for|to|towards?))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The ruling paves the way for new homes.",
+          "Her research paved the way to cheaper tests."
+        ],
+        "negative": [
+          "The council paved the lane in 1998.",
+          "The ruling allows 300 homes on the site."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-120",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-043",
+      "severity": "info",
+      "action": "suggest",
+      "title": "In the realm of",
+      "message": {
+        "en": "In the realm of is ornate; in or within the field of is plainer."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:in|into|within|across)\\s{1,3}the\\s{1,3}(?:vast\\s{1,3}|exciting\\s{1,3}|fascinating\\s{1,3}|wider\\s{1,3}|broader\\s{1,3})?realm\\s{1,3}of(?!\\s{1,3}(?:possibility|the\\s{1,3}(?:king|queen|gods|dead))))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "In the realm of finance, trust is everything.",
+          "She works within the exciting realm of robotics."
+        ],
+        "negative": [
+          "The realm of Mercia covered much of central England.",
+          "It is within the realm of possibility."
+        ]
+      },
+      "notes": "Historical and fantasy texts use realm literally; candidate.",
+      "aliases": ["LEX-en-022"]
+    },
+    {
+      "id": "GW-EN-121",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Inflated single adjectives",
+      "message": {
+        "en": "This adjective is often used for effect rather than meaning; keep it only if it adds a precise sense."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "multifaceted",
+          "meticulous",
+          "commendable",
+          "noteworthy",
+          "unparalleled",
+          "transformative",
+          "pivotal",
+          "intricate",
+          "nuanced"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": ["meticulously"]
+      },
+      "examples": {
+        "positive": [
+          "Her role was multifaceted and pivotal.",
+          "This is a commendable and noteworthy effort."
+        ],
+        "negative": [
+          "Her role covered budgets, hiring and training.",
+          "The effort cut waiting times by a third."
+        ]
+      },
+      "notes": "Single words are ordinary vocabulary; only a density signal would make them useful.",
+      "aliases": ["LEX-en-010", "LEX-en-011", "LEX-en-012", "LEX-en-016"]
+    },
+    {
+      "id": "GW-EN-122",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-043",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Inflated single verbs",
+      "message": {
+        "en": "This verb is often used for weight rather than meaning; a plainer verb may be more exact."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "showcase",
+          "bolster",
+          "garner",
+          "underscore",
+          "streamline",
+          "spearhead",
+          "foster",
+          "amplify"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "showcases",
+          "showcased",
+          "showcasing",
+          "bolsters",
+          "bolstered",
+          "bolstering",
+          "garners",
+          "garnered",
+          "garnering",
+          "underscores",
+          "underscored",
+          "underscoring",
+          "streamlines",
+          "streamlined",
+          "streamlining",
+          "spearheads",
+          "spearheaded",
+          "spearheading"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "The fair will showcase local makers.",
+          "The win bolstered morale and garnered praise."
+        ],
+        "negative": [
+          "The fair will show work by local makers.",
+          "The win lifted morale and drew praise."
+        ]
+      },
+      "notes": "Single words are ordinary vocabulary; candidate until a density threshold exists.",
+      "aliases": ["LEX-en-027", "LEX-en-035"]
+    },
+    {
+      "id": "GW-EN-123",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Single formal connective",
+      "message": {
+        "en": "A heavy connective at the start of a sentence can often be dropped; check that the relation is real."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:moreover|furthermore|additionally|notably|importantly|crucially|interestingly|consequently|ultimately|essentially|in\\s{1,3}essence|overall)),",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Moreover, the price is fair.", "The site is small. Additionally, it floods."],
+        "negative": [
+          "The price is fair, and the site is close to the station.",
+          "More over the hill, the path gets steep."
+        ]
+      },
+      "notes": "One connective is normal; the stacked rule GW-EN-035 covers density.",
+      "aliases": ["LEX-en-057"]
+    },
+    {
+      "id": "GW-EN-124",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "When it comes to",
+      "message": {
+        "en": "When it comes to is a slow way into the topic; name the topic directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:when\\s{1,3}it\\s{1,3}comes\\s{1,3}to)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "When it comes to gardening, patience pays.",
+          "Prices are high. When it comes to rent, it is worse."
+        ],
+        "negative": ["Gardening rewards patience.", "He arrives when it suits him."]
+      }
+    },
+    {
+      "id": "GW-EN-125",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Remember closer",
+      "message": {
+        "en": "A closing reminder addressed to the reader often repeats the text; end on new information."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:remember|always\\s{1,3}remember|just\\s{1,3}remember|keep\\s{1,3}in\\s{1,3}mind),?\\s{1,3}(?:that\\s{1,3})?(?:the\\s{1,3}key|every|it['’]s|it\\s{1,3}is|consistency|practice|patience|small\\s{1,3}steps|the\\s{1,3}most\\s{1,3}important))",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Remember, consistency is key.", "Always remember that small steps add up."],
+        "negative": ["Remember to lock the back door.", "She could not remember the code."]
+      }
+    },
+    {
+      "id": "GW-EN-126",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "We will walk you through",
+      "message": {
+        "en": "Announcing a walkthrough delays it; start with the first step."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:we(?:['’]ll|\\s{1,3}will)|I(?:['’]ll|\\s{1,3}will)|let\\s{1,3}us|let\\s{1,3}me)\\s{1,3}(?:walk|take)\\s{1,3}you\\s{1,3}through|below,?\\s{1,3}you(?:['’]ll|\\s{1,3}will)\\s{1,3}find)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["We'll walk you through each step.", "Below, you will find the full list."],
+        "negative": ["The guide walked us through the old mill.", "The full list is on page four."]
+      }
+    },
+    {
+      "id": "GW-EN-127",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-044",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Informational-purposes disclaimer",
+      "message": {
+        "en": "A generic disclaimer may be legally needed; check that it is deliberate and placed once."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:for\\s{1,3}(?:general\\s{1,3})?informational\\s{1,3}purposes\\s{1,3}only|(?:this|it)\\s{1,3}(?:is\\s{1,3}not|does\\s{1,3}not\\s{1,3}constitute|should\\s{1,3}not\\s{1,3}be\\s{1,3}(?:taken|considered)\\s{1,3}as)\\s{1,3}(?:professional\\s{1,3}|legal\\s{1,3}|medical\\s{1,3}|financial\\s{1,3})?advice)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This article is for informational purposes only.",
+          "This is not legal advice."
+        ],
+        "negative": [
+          "The leaflet explains how to apply for the grant.",
+          "Ask the advice centre about the grant."
+        ]
+      },
+      "notes": "Often required by regulators; never advise removal without checking."
+    },
+    {
+      "id": "GW-EN-128",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Happy coding closer",
+      "message": {
+        "en": "A cheerful sign-off such as Happy cooking! is a chat closer; keep it only if it fits the publication voice."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:happy\\s{1,3}(?:coding|writing|reading|cooking|baking|gardening|learning|travels|travelling|traveling|exploring|hunting|planning|shopping)!)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["That is all for the setup. Happy coding!", "Enjoy the trip. Happy travels!"],
+        "negative": [
+          "The children were happy reading in the garden.",
+          "She looked happy after the exam."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-129",
+      "status": "candidate",
+      "family": "typography",
+      "concept": "GW-CON-027",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Em dash density",
+      "message": {
+        "en": "Many em dashes in a short passage give the text a jumpy rhythm; replace some with commas, colons or full stops."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "em-dash-density",
+        "params": {
+          "language": "en"
+        }
+      },
+      "examples": {
+        "positive": [
+          "The plan — cheap, fast — worked. The team — tired — agreed. The board — finally — signed. The press — of course — noticed. The staff — relieved — went home."
+        ],
+        "negative": [
+          "The plan was cheap and fast, and it worked. The team agreed, the board signed, and the staff went home."
+        ]
+      },
+      "notes": "Thresholds belong to the engine; English accepts unspaced and spaced dashes alike.",
+      "aliases": ["TYP-01"]
+    },
+    {
+      "id": "GW-EN-130",
+      "status": "candidate",
+      "family": "formatting",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Title Case in headings",
+      "message": {
+        "en": "Every word capitalised in a heading follows one house style; check that it matches the publication, which often prefers sentence case."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "title-case-heading",
+        "params": {
+          "language": "en"
+        }
+      },
+      "examples": {
+        "positive": [
+          "## How To Build A Better Morning Routine For Busy Parents\nStart the night before."
+        ],
+        "negative": ["## How to build a better morning routine\nStart the night before."]
+      },
+      "notes": "Headline case is legitimate in several English style guides; report only.",
+      "aliases": ["TYP-06"]
+    },
+    {
+      "id": "GW-EN-131",
+      "status": "candidate",
+      "family": "structure",
+      "concept": "GW-CON-024",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Repeated sentence opener",
+      "message": {
+        "en": "Several sentences in a row open the same way; vary the openings unless the repetition is a deliberate refrain."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "repeated-opener",
+        "params": {
+          "language": "en"
+        }
+      },
+      "examples": {
+        "positive": [
+          "This tool saves time. This tool cuts costs. This tool helps teams. This tool is easy."
+        ],
+        "negative": [
+          "The tool saves time. Costs fall too. Teams find it easy, and training takes an hour."
+        ]
+      },
+      "aliases": ["SYN-07"]
+    },
+    {
+      "id": "GW-EN-132",
+      "status": "candidate",
+      "family": "structure",
+      "concept": "GW-CON-004",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Reflexive triplets",
+      "message": {
+        "en": "Lists of three appear by habit; keep three only when there are three things."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "rule-of-three-list",
+        "params": {
+          "language": "en"
+        }
+      },
+      "examples": {
+        "positive": [
+          "The app is fast, simple and reliable. It is clean, modern and intuitive. It is secure, private and safe."
+        ],
+        "negative": ["The app is fast. It crashed twice last week, both times during updates."]
+      },
+      "aliases": ["LOC-en-13", "SYN-04"]
+    },
+    {
+      "id": "GW-EN-133",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Promotional idiom",
+      "message": {
+        "en": "A stock promotional idiom replaces the specific claim; say what is actually better."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a\\s{1,3}|the\\s{1,3})?labou?r\\s{1,3}of\\s{1,3}love|a\\s{1,3}match\\s{1,3}made\\s{1,3}in\\s{1,3}heaven|the\\s{1,3}icing\\s{1,3}on\\s{1,3}the\\s{1,3}cake|the\\s{1,3}cherry\\s{1,3}on\\s{1,3}(?:top|the\\s{1,3}cake)|a\\s{1,3}breath\\s{1,3}of\\s{1,3}fresh\\s{1,3}air|stands?\\s{1,3}out\\s{1,3}from\\s{1,3}the\\s{1,3}crowd|a\\s{1,3}cut\\s{1,3}above\\s{1,3}the\\s{1,3}rest|(?:go|goes|going|went)\\s{1,3}above\\s{1,3}and\\s{1,3}beyond|the\\s{1,3}secret\\s{1,3}sauce|a\\s{1,3}force\\s{1,3}to\\s{1,3}be\\s{1,3}reckoned\\s{1,3}with|(?:taken|taking|took|takes)\\s{1,3}the\\s{1,3}(?:world|industry|internet|market)\\s{1,3}by\\s{1,3}storm|(?:is|are)\\s{1,3}here\\s{1,3}to\\s{1,3}stay)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The museum is a labour of love for its two founders.",
+          "Free parking is the icing on the cake.",
+          "The app has taken the world by storm."
+        ],
+        "negative": [
+          "The founders restored the museum over eleven winters.",
+          "The cake was iced the night before the party."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-134",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Something for everyone",
+      "message": {
+        "en": "Something for everyone or an ideal choice for all names no reader; say who it suits and why."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:there['’]s|there\\s{1,3}is|offers?|has|have|with)\\s{1,3}something\\s{1,3}for\\s{1,3}everyone|(?:the|an?)\\s{1,3}(?:perfect|ideal|go-to)\\s{1,3}(?:choice|option|solution|destination|place|spot|gift|companion)\\s{1,3}for\\s{1,3}(?:anyone|everyone|those|you|families|couples|all))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The festival has something for everyone.",
+          "This laptop is the perfect choice for anyone on the move."
+        ],
+        "negative": [
+          "The festival runs two stages, one for children and one for jazz.",
+          "The laptop weighs 1.1 kilograms and lasts nine hours."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-135",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Picture yourself",
+      "message": {
+        "en": "Asking the reader to picture themselves enjoying something is sales copy; describe the place or product."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:picture|imagine)\\s{1,3}yourself\\s{1,3}(?:sipping|relaxing|strolling|walking|lounging|enjoying|waking|soaking|savou?ring|unwinding|exploring))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Picture yourself sipping coffee on a sunny terrace.",
+          "Imagine yourself waking up to the sound of waves."
+        ],
+        "negative": [
+          "The terrace gets sun until about four in the afternoon.",
+          "She pictured the old house as it had been."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-136",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Thrilled to announce",
+      "message": {
+        "en": "Excited to announce is a press-release formula; open with the news."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:we|I)(?:['’]re|['’]m|\\s{1,3}are|\\s{1,3}am)\\s{1,3}(?:so\\s{1,3}|very\\s{1,3}|incredibly\\s{1,3}|truly\\s{1,3})?(?:thrilled|excited|delighted|proud|pleased|happy)\\s{1,3}to\\s{1,3}(?:announce|share|introduce|unveil|present|welcome))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "We're thrilled to announce our new range of bikes.",
+          "I am excited to share some big news with you."
+        ],
+        "negative": [
+          "The new bikes go on sale on 3 March at all branches.",
+          "She was pleased with the results of the survey."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-137",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-030",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Rest assured",
+      "message": {
+        "en": "Rest assured asks for trust instead of giving reasons; give the reason."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:rest\\s{1,3}assured(?:\\s{1,3}that)?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Rest assured, your data is safe with us.",
+          "Rest assured that we will fix the problem."
+        ],
+        "negative": [
+          "Your data is encrypted and stored in Frankfurt.",
+          "The team rested after the long shift."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-138",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Easy steps promise",
+      "message": {
+        "en": "A promise of simple steps is a selling point, not an instruction; give the steps."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:in|with|follow|following)\\s{1,3}(?:these|this|a\\s{1,3}few|three|five|ten|\\p{N}{1,2})\\s{1,3}(?:simple|easy|quick|straightforward|foolproof|painless)\\s{1,3}steps)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Clean your oven in five easy steps.",
+          "Follow these simple steps to reset your router."
+        ],
+        "negative": [
+          "Unplug the router, wait ten seconds and plug it back in.",
+          "The steps to the chapel are steep."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-139",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "The choice is yours",
+      "message": {
+        "en": "The choice is yours closes without advice; give the criteria that decide the choice."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:the\\s{1,3}(?:choice|decision)\\s{1,3}is\\s{1,3}(?:ultimately\\s{1,3})?(?:yours|up\\s{1,3}to\\s{1,3}you)|ultimately,?\\s{1,3}it\\s{1,3}(?:all\\s{1,3})?(?:comes|boils)\\s{1,3}down\\s{1,3}to|it\\s{1,3}all\\s{1,3}(?:comes|boils)\\s{1,3}down\\s{1,3}to)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Both phones are good, but the choice is yours.",
+          "Ultimately, it all comes down to personal preference."
+        ],
+        "negative": [
+          "Pick the cheaper phone if you mostly make calls.",
+          "The water boils in about four minutes."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-140",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "World of possibilities",
+      "message": {
+        "en": "A world of possibilities promises without content; name two of the possibilities."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|an\\s{1,3}entire|a\\s{1,3}whole|the)\\s{1,3}(?:new\\s{1,3})?(?:world|universe|realm)\\s{1,3}of\\s{1,3}(?:possibilities|opportunities|options|flavou?rs|fun|adventure)|(?:countless|endless|myriad|limitless)\\s{1,3}(?:benefits|advantages|possibilities|opportunities)|(?:a\\s{1,3})?(?:host|wealth|plethora|myriad|multitude)\\s{1,3}of\\s{1,3}(?:benefits|advantages))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Learning Python opens up a world of possibilities.",
+          "Cycling to work has countless benefits."
+        ],
+        "negative": [
+          "Learning Python lets you automate spreadsheets.",
+          "Cycling to work saves about forty pounds a month."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-141",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Spark your passion",
+      "message": {
+        "en": "Igniting passion or sparking creativity is a vague promise; say what the reader will make or do."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:spark|sparks|sparked|sparking|ignite|ignites|ignited|igniting|fuel|fuels|fuelled|fueled|fuelling|fueling|unleash|unleashes|unleashing)\\s{1,3}(?:a\\s{1,3}|your\\s{1,3}|the\\s{1,3}|their\\s{1,3}|our\\s{1,3})?(?:passion|creativity|curiosity|imagination|inner\\s{1,3}\\p{L}{1,30}|love\\s{1,3}of|joy|potential))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The workshop will ignite your passion for painting.",
+          "Our toys spark creativity in young minds."
+        ],
+        "negative": ["The spark plug was replaced in May.", "The fire was fuelled by dry grass."]
+      }
+    },
+    {
+      "id": "GW-EN-142",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Catalyst for change",
+      "message": {
+        "en": "Calling something a catalyst or springboard for change claims an effect without showing it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|the)\\s{1,3}(?:powerful\\s{1,3}|key\\s{1,3}|major\\s{1,3})?(?:catalyst|springboard|launchpad|driving\\s{1,3}force)\\s{1,3}(?:for|of|behind)\\s{1,3}(?:change|growth|innovation|success|progress|transformation))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The grant was a catalyst for change in the village.",
+          "Her blog became a springboard for success."
+        ],
+        "negative": [
+          "Platinum is used as a catalyst in the reaction.",
+          "The grant paid for a new roof and two staff posts."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-143",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Actionable insights",
+      "message": {
+        "en": "Actionable or valuable insights promise findings without stating them; state one."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:actionable\\s{1,3}(?:insights?|intelligence|takeaways?|advice|tips|data)|(?:gain|gains|gained|gaining|provide|provides|provided|providing|offer|offers|offered|offering|deliver|delivers)\\s{1,3}(?:valuable|unique|deep|key|powerful|invaluable|meaningful)\\s{1,3}insights?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The dashboard delivers actionable insights.",
+          "The course offers valuable insights into the market."
+        ],
+        "negative": [
+          "The dashboard shows weekly sales by shop.",
+          "The course explains how rents are set in Lisbon."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-144",
+      "status": "active",
+      "family": "formatting",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Gerund hype heading",
+      "message": {
+        "en": "Headings that start with Unlocking or Demystifying promise a reveal; a plain heading that names the topic reads better."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?:^|\\n)#{1,6}[ \\t]{1,3}(?:unlocking|unleashing|demystifying|decoding|harnessing|elevating|mastering|navigating)\\s{1,3}(?:the|your|a|an)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "## Unlocking the Secrets of Sourdough",
+          "# Demystifying the tax return\nStart with your P60."
+        ],
+        "negative": ["Unlocking the door took ten minutes.", "## Tax returns for first-time filers"]
+      },
+      "notes": "Only markdown headings; running text is not flagged."
+    },
+    {
+      "id": "GW-EN-145",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "For every skill level",
+      "message": {
+        "en": "Claims that something suits every level or budget name no reader; say who it suits."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:no\\s{1,3}matter\\s{1,3}(?:your|their|what\\s{1,3}your)\\s{1,3}(?:skill\\s{1,3}level|experience\\s{1,3}level|level\\s{1,3}of\\s{1,3}experience|budget|background)|(?:from|for)\\s{1,3}(?:complete\\s{1,3})?beginners\\s{1,3}to\\s{1,3}(?:seasoned\\s{1,3})?(?:experts|pros|professionals|veterans|seasoned)|(?:for|suits?)\\s{1,3}(?:all|every)\\s{1,3}(?:skill\\s{1,3}levels?|levels\\s{1,3}of\\s{1,3}experience|budgets?))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "No matter your skill level, this class is for you.",
+          "From beginners to seasoned pros, everyone will learn something."
+        ],
+        "negative": [
+          "The class is for people who can already swim 50 metres.",
+          "Everyone must wear a helmet regardless of their age."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-146",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Unmatched quality",
+      "message": {
+        "en": "Unmatched or unparalleled quality is a claim to support; give the comparison."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:unparalleled|unmatched|unrivall?ed|unsurpassed|exceptional|superior|second-to-none)\\s{1,3}(?:quality|performance|value|service|comfort|reliability|precision|craftsmanship|customer\\s{1,3}service|level\\s{1,3}of))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "We deliver unmatched quality at a fair price.",
+          "The car offers unparalleled comfort."
+        ],
+        "negative": [
+          "The car scored 4.6 out of 5 in the owner survey.",
+          "The service starts at nine."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-147",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Reply opener with comma",
+      "message": {
+        "en": "Opening with Sure, here is or Of course, I can is a reply to a request; start with the content."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:(?:sure|certainly|of\\s{1,3}course|absolutely|definitely),?\\s{1,3}(?:here(?:['’]s|\\s{1,3}is|\\s{1,3}are)|I(?:['’]d|\\s{1,3}would)\\s{1,3}be\\s{1,3}(?:happy|glad)|I\\s{1,3}can\\s{1,3}(?:help|do\\s{1,3}that)|let\\s{1,3}me|I['’]ll))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Sure, here's a short bio for the website.",
+          "Of course, I can help with that.",
+          "Certainly, let me explain the rules."
+        ],
+        "negative": [
+          "Of course, the museum is closed on Mondays.",
+          "Sure enough, the train was late."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-148",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Happy to help",
+      "message": {
+        "en": "Saying you are happy to help is a service phrase; in edited prose, just help."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:I(?:['’]d|\\s{1,3}would)\\s{1,3}be|I(?:['’]m|\\s{1,3}am)|we(?:['’]d|\\s{1,3}would)\\s{1,3}be|we(?:['’]re|\\s{1,3}are))\\s{1,3}(?:more\\s{1,3}than\\s{1,3}|always\\s{1,3}|so\\s{1,3})?(?:happy|glad|delighted)\\s{1,3}to\\s{1,3}(?:help|assist)(?:\\s{1,3}you)?(?:\\s{1,3}with\\s{1,3}(?:that|this|anything))?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "I'd be happy to help with your question.",
+          "We are always glad to assist you."
+        ],
+        "negative": [
+          "The desk is open until six for any questions.",
+          "She was glad the bus was on time."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-149",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "info",
+      "action": "suggest",
+      "title": "List introduction with colon",
+      "message": {
+        "en": "A line such as Here are some tips: introduces a list the way a chat reply does; let the heading or first item do the work."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:here\\s{1,3}are|below\\s{1,3}are|here\\s{1,3}is|below\\s{1,3}is)\\s{1,3}(?:some|a\\s{1,3}few|several|a\\s{1,3}list\\s{1,3}of|the\\s{1,3}(?:top|main|key)|\\p{N}{1,2})\\s{1,3}(?:\\p{L}{1,30}\\s{1,3}){0,2}(?:tips|ideas|suggestions|options|ways|examples|strategies|steps|reasons|points|considerations|factors|benefits)(?:\\s{1,3}[^:\\n]{1,40})?:)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Here are some tips to keep in mind:",
+          "Below are a few key considerations for your trip:"
+        ],
+        "negative": [
+          "Here are the keys to the shed.",
+          "The tips were shared between the waiting staff."
+        ]
+      },
+      "aliases": ["CON-19"]
+    },
+    {
+      "id": "GW-EN-150",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Safe to say",
+      "message": {
+        "en": "It is safe to say is a run-up to the claim; state the claim."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:it(?:['’]s|\\s{1,3}is)\\s{1,3}(?:safe|fair)\\s{1,3}to\\s{1,3}(?:say|assume)(?:\\s{1,3}that)?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "It's safe to say the trip was a success.",
+          "It is fair to say that the plan failed."
+        ],
+        "negative": ["The bridge is safe to cross again.", "Say what you saw, slowly."]
+      }
+    },
+    {
+      "id": "GW-EN-151",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "No small feat",
+      "message": {
+        "en": "No small feat is a set phrase for praise; give the number that shows the effort."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:is|was|it['’]s|that['’]s|no)\\s{1,3}(?:no\\s{1,3})?small\\s{1,3}feat|(?:a|the)\\s{1,3}(?:true\\s{1,3}|real\\s{1,3})?feat\\s{1,3}of\\s{1,3}(?:engineering|endurance))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Finishing in under four hours is no small feat.",
+          "That was no small feat for a team of five."
+        ],
+        "negative": [
+          "The team of five finished in three hours and fifty minutes.",
+          "His feet were small for his height."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-152",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "This is where the magic happens",
+      "message": {
+        "en": "This is where the magic happens is a stock flourish; describe what happens."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:this|that|here)\\s{1,3}is\\s{1,3}where\\s{1,3}the\\s{1,3}magic\\s{1,3}happens|(?:that['’]s|this\\s{1,3}is|here['’]s)\\s{1,3}where\\s{1,3}the\\s{1,3}magic\\s{1,3}happens|the\\s{1,3}(?:power|beauty|magic)\\s{1,3}of\\s{1,3}(?:it|this|that)\\s{1,3}(?:is|lies))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This is where the magic happens: the dough rests overnight.",
+          "The beauty of this is that it costs nothing."
+        ],
+        "negative": [
+          "The dough rests overnight in the fridge.",
+          "This is where the bus stops on Sundays."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-153",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Key component of",
+      "message": {
+        "en": "A key component of or cornerstone of asserts importance; say what the part does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|the|an)\\s{1,3}(?:key|crucial|vital|critical|essential|integral|fundamental)\\s{1,3}(?:component|aspect|element|pillar|building\\s{1,3}block|ingredient)\\s{1,3}of|(?:the|a)\\s{1,3}cornerstone\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Trust is a key component of any team.",
+          "Fair pay is the cornerstone of good management."
+        ],
+        "negative": [
+          "The valve is the part that controls pressure.",
+          "A cornerstone was laid in 1902 by the mayor."
+        ]
+      },
+      "notes": "Ordinary in technical writing; candidate.",
+      "aliases": ["LEX-en-050"]
+    },
+    {
+      "id": "GW-EN-154",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-005",
+      "severity": "info",
+      "action": "suggest",
+      "title": "To some extent",
+      "message": {
+        "en": "A hedge such as to some extent should say how far; give the measure."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:to\\s{1,3}(?:some|a\\s{1,3}certain|a\\s{1,3}large|a\\s{1,3}great|some\\s{1,3}degree\\s{1,3}or\\s{1,3}another)\\s{1,3}(?:extent|degree)|in\\s{1,3}(?:many|some|certain)\\s{1,3}ways)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["To some extent, the plan worked.", "In many ways, the city has changed."],
+        "negative": ["The plan cut queues by a third.", "The city has two new tram lines."]
+      }
+    },
+    {
+      "id": "GW-EN-155",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-042",
+      "severity": "info",
+      "action": "suggest",
+      "title": "It is clear that",
+      "message": {
+        "en": "It is clear that asserts clarity; if it is clear, the sentence can stand without it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:it(?:['’]s|\\s{1,3}is)\\s{1,3}(?:clear|evident|obvious|apparent|undeniable)\\s{1,3}that)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "It is clear that the bridge needs repairs.",
+          "It's evident that the team worked hard."
+        ],
+        "negative": ["The bridge needs repairs before winter.", "The water was clear and cold."]
+      }
+    },
+    {
+      "id": "GW-EN-156",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Gateway to",
+      "message": {
+        "en": "Calling a place a gateway to a region is brochure wording; give the travel time."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:the|a|your)\\s{1,3}(?:perfect\\s{1,3}|ideal\\s{1,3})?gateway\\s{1,3}to\\s{1,3}(?:the|a|an|your))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "The town is the gateway to the Highlands.",
+          "The course is your gateway to a new career."
+        ],
+        "negative": [
+          "The town is an hour by train from the mountains.",
+          "Close the garden gate when you leave."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-157",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-031",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Dash reveal",
+      "message": {
+        "en": "A dash followed by and that is the point stages a reveal; say the point once."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "[—–]\\s{0,2}(?:and\\s{1,3})?(?:that['’]s|that\\s{1,3}is|this\\s{1,3}is|which\\s{1,3}is)\\s{1,3}(?:exactly\\s{1,3}|precisely\\s{1,3})?(?:the\\s{1,3}point|why\\s{1,3}it\\s{1,3}(?:matters|works)|what\\s{1,3}(?:matters|counts))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "It costs nothing — and that is the point.",
+          "The menu is short—which is exactly why it works."
+        ],
+        "negative": [
+          "It costs nothing, so it suits students.",
+          "The menu is short: six dishes and two desserts."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-158",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "In-depth overview",
+      "message": {
+        "en": "Promising an in-depth overview describes the text rather than delivering it; deliver it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:a|an|this|our)\\s{1,3}(?:comprehensive|in-depth|detailed|thorough|holistic)\\s{1,3}(?:overview|look|analysis|exploration|examination|breakdown)\\s{1,3}(?:of|at|into))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "This post gives an in-depth overview of pensions.",
+          "We provide a comprehensive analysis of the market."
+        ],
+        "negative": [
+          "The post explains the three types of pension.",
+          "The analysis is in the second annex."
+        ]
+      },
+      "aliases": ["LEX-en-034"]
+    },
+    {
+      "id": "GW-EN-159",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Align with goals",
+      "message": {
+        "en": "Aligning with goals or values is vague; name the goal."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:align(?:s|ed|ing)?\\s{1,3}(?:perfectly\\s{1,3}|closely\\s{1,3}|seamlessly\\s{1,3})?with\\s{1,3}(?:your|our|their|its|the\\s{1,3}company['’]s)\\s{1,3}(?:goals|values|vision|mission|objectives|needs|priorities))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Choose a plan that aligns with your goals.",
+          "The project aligns perfectly with our values."
+        ],
+        "negative": [
+          "Align the edge of the paper with the ruler.",
+          "The plan cuts costs by 8 percent this year."
+        ]
+      },
+      "aliases": ["LEX-en-044"]
+    },
+    {
+      "id": "GW-EN-160",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Robust and scalable",
+      "message": {
+        "en": "Robust and scalable are claims; state the load or failure the system handles."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:robust|scalable|secure|reliable|flexible|efficient)(?:,|\\s{1,3}and)\\s{1,3}(?:robust|scalable|secure|reliable|flexible|efficient)(?:,?\\s{1,3}and\\s{1,3}(?:robust|scalable|secure|reliable|flexible|efficient))?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "We build robust and scalable systems.",
+          "The platform is secure, reliable and scalable."
+        ],
+        "negative": [
+          "The system handles 4,000 requests a second.",
+          "The bridge is reliable in all weathers."
+        ]
+      },
+      "notes": "Common in honest engineering prose; candidate.",
+      "aliases": ["LEX-en-033"]
+    },
+    {
+      "id": "GW-EN-161",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "In the world of",
+      "message": {
+        "en": "In the world of is a broad frame; name the field or the people."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?…:]\\s{1,3}|\\n)(?:in\\s{1,3}the\\s{1,3}(?:world|realm|universe)\\s{1,3}of)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "In the world of fashion, trends move fast.",
+          "In the universe of startups, cash is king."
+        ],
+        "negative": [
+          "The world of the novel is a small island.",
+          "Fashion trends now change every season."
+        ]
+      }
+    },
+    {
+      "id": "GW-EN-162",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "At its core",
+      "message": {
+        "en": "At its core announces an essence; say the essential fact."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:at\\s{1,3}(?:its|their|his|her)\\s{1,3}(?:very\\s{1,3})?(?:core|heart)|at\\s{1,3}heart,)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "At its core, the dispute is about money.",
+          "At their very heart, these rules protect tenants."
+        ],
+        "negative": ["The apple was rotten at the core.", "The reactor core was cooled for a week."]
+      }
+    },
+    {
+      "id": "GW-EN-163",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-033",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Stay tuned",
+      "message": {
+        "en": "Stay tuned promises future content; give a date or remove it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:stay\\s{1,3}tuned(?:\\s{1,3}for\\s{1,3}more)?|watch\\s{1,3}this\\s{1,3}space|more\\s{1,3}(?:on|about)\\s{1,3}(?:this|that)\\s{1,3}(?:soon|to\\s{1,3}come))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Stay tuned for more updates.", "Watch this space for the full line-up."],
+        "negative": [
+          "The radio stayed on all night.",
+          "The full line-up will be published on 2 May."
+        ]
+      }
+    }
+  ]
+}
