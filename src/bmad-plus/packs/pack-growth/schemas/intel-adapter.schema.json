@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmad-plus.rochetta.fr/schemas/growth/intel-adapter.schema.json",
+  "title": "BMAD+ Growth & SEO Intelligence Adapter Plan and Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "adapter_id", "tier", "budget_governance", "status"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "adapter_id": {
+      "type": "string",
+      "enum": ["tier0", "gsc", "ga4", "plausible", "bing", "openseo", "dataforseo", "ahrefs", "semrush", "ai-visibility"]
+    },
+    "tier": { "type": "integer", "enum": [0, 1, 2] },
+    "budget_governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["budget_cap_usd", "planned_calls", "estimated_cost_usd", "approved"],
+      "properties": {
+        "budget_cap_usd": { "type": "number", "minimum": 0 },
+        "planned_calls": { "type": "integer", "minimum": 0 },
+        "estimated_cost_usd": { "type": "number", "minimum": 0 },
+        "approved": { "type": "boolean" },
+        "approval_source": { "type": ["string", "null"] }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["planned", "executed", "refused-over-cap", "unavailable"]
+    },
+    "normalized_metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "domain": { "type": "string" },
+        "organic_keywords": { "type": ["integer", "null"] },
+        "organic_traffic": { "type": ["number", "null"] },
+        "referring_domains": { "type": ["integer", "null"] },
+        "ai_citations": { "type": ["integer", "null"] },
+        "field_provenance": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["observed", "inferred", "reported", "unverified"]
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

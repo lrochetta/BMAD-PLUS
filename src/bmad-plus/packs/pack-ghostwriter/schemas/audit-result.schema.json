@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bmad-plus/ghostwriter/audit-result/1",
+  "title": "Ghostwriter audit report",
+  "description": "Output of bmad-plus ghostwriter audit. Findings report spans for an editor to read; the engine never edits the text. The report carries no score, no verdict and no estimate of who or what wrote the text. Offsets are 0-based, half-open Unicode code point positions; line and column are 1-based.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "catalogVersion",
+    "status",
+    "input",
+    "languages",
+    "counts",
+    "findings",
+    "coverage",
+    "notes"
+  ],
+  "propertyNames": {
+    "not": {
+      "enum": [
+        "score",
+        "scores",
+        "verdict",
+        "ai",
+        "aiLikelihood",
+        "aiProbability",
+        "humanity",
+        "humanityScore",
+        "probability",
+        "perplexity",
+        "authorship",
+        "detector"
+      ]
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "engineVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalogVersion": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}\\.\\d{1,2}\\.\\d{1,3}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": ["ok", "invalid-input", "truncated"]
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "bytes", "codePoints", "format"],
+      "properties": {
+        "sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "codePoints": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "format": {
+          "enum": ["text", "markdown"]
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["fr", "en", "pt-BR", "es"]
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "reported", "byFamily", "bySeverity"],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byFamily": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "lexicon",
+              "phrase",
+              "rhetoric",
+              "structure",
+              "punctuation",
+              "typography",
+              "unicode",
+              "artifact",
+              "placeholder",
+              "citation",
+              "register",
+              "repetition",
+              "formatting"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "bySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["info", "minor", "major"],
+          "properties": {
+            "info": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "major": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rulesRun", "rulesSkipped", "protectedRegions", "protectedCodePoints"],
+      "properties": {
+        "rulesRun": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rulesSkipped": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["candidate", "language", "family", "deprecated", "selection"],
+          "properties": {
+            "candidate": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "language": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "family": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "deprecated": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "selection": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "protectedRegions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "protectedCodePoints": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]{1,40}(?::[A-Za-z0-9_-]{1,40})?$"
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ruleId",
+        "family",
+        "severity",
+        "action",
+        "start",
+        "end",
+        "line",
+        "column",
+        "message"
+      ],
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "score",
+            "scores",
+            "verdict",
+            "ai",
+            "aiLikelihood",
+            "aiProbability",
+            "humanity",
+            "humanityScore",
+            "probability",
+            "perplexity",
+            "authorship",
+            "detector"
+          ]
+        }
+      },
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "pattern": "^GW-(COM|FR|EN|PT|ES)-\\d{3}$"
+        },
+        "family": {
+          "enum": [
+            "lexicon",
+            "phrase",
+            "rhetoric",
+            "structure",
+            "punctuation",
+            "typography",
+            "unicode",
+            "artifact",
+            "placeholder",
+            "citation",
+            "register",
+            "repetition",
+            "formatting"
+          ]
+        },
+        "severity": {
+          "enum": ["info", "minor", "major"]
+        },
+        "action": {
+          "enum": ["report", "suggest", "verify"]
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Only with --excerpts. Invisible characters appear as <U+XXXX>."
+        },
+        "related": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^GW-(COM|FR|EN|PT|ES)-\\d{3}$"
+          },
+          "description": "Rules of the same family whose findings lie inside this one."
+        }
+      }
+    }
+  }
+}

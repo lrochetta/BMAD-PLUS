@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmad-plus.rochetta.fr/schemas/growth/page-diagnose.schema.json",
+  "title": "BMAD+ Growth Live Page Audit & CRO Diagnosis",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "url", "captured_at", "verbosity", "density", "ai_slop", "strong_proofs", "verdict", "handoffs"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "url": { "type": "string", "minLength": 1 },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "verbosity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["word_count", "sentence_count", "avg_sentence_length"],
+      "properties": {
+        "word_count": { "type": "integer", "minimum": 0 },
+        "sentence_count": { "type": "integer", "minimum": 0 },
+        "avg_sentence_length": { "type": "number", "minimum": 0 },
+        "bloated_sections": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "density": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cta_count", "link_count", "above_fold_cta"],
+      "properties": {
+        "cta_count": { "type": "integer", "minimum": 0 },
+        "link_count": { "type": "integer", "minimum": 0 },
+        "above_fold_cta": { "type": "boolean" },
+        "primary_cta_labels": { "type": "array", "items": { "type": "string" } },
+        "form_fields_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ai_slop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_count", "flagged_passages"],
+      "properties": {
+        "finding_count": { "type": "integer", "minimum": 0 },
+        "ghostwriter_rules": { "type": "array", "items": { "type": "string" } },
+        "flagged_passages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["excerpt", "reason"],
+            "properties": {
+              "excerpt": { "type": "string" },
+              "reason": { "type": "string" },
+              "rule_id": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "strong_proofs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observed_count", "items", "missing_proof_types"],
+      "properties": {
+        "observed_count": { "type": "integer", "minimum": 0 },
+        "items": { "type": "array", "items": { "type": "string" } },
+        "missing_proof_types": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "needs-copy-edit", "needs-design-rework", "needs-full-overhaul"]
+    },
+    "handoffs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pack-ghostwriter": { "type": "boolean" },
+        "pack-design": { "type": "boolean" },
+        "pack-seo": { "type": "boolean" },
+        "pack-shield": { "type": "boolean" }
+      }
+    },
+    "epistemic_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "provenance", "evidence_ref"],
+        "properties": {
+          "claim": { "type": "string" },
+          "provenance": { "type": "string", "enum": ["observed", "inferred", "reported", "unverified"] },
+          "evidence_ref": { "type": "string" }
+        }
+      }
+    }
+  }
+}

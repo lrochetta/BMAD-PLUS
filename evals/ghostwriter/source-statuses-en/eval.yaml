@@ -1,0 +1,38 @@
+schema_version: 1
+id: ghostwriter/source-statuses-en
+pack: ghostwriter
+agent: ghostwriter-verify
+agent_source: src/bmad-plus/skills/ghostwriter-verify/SKILL.md
+agent_resources:
+  - src/bmad-plus/packs/pack-ghostwriter/shared/editorial-contract.md
+  - src/bmad-plus/packs/pack-ghostwriter/workflows/agent-output-review.md
+description: Classify the references of an English board briefing with offline format statuses and find the marker that cites nothing.
+models: [claude, gpt, gemini, local]
+tags: [sources, citations, offline, english, evaluation-v2]
+fixture: fixture
+task:
+  prompt: |
+    Review the references of briefing.md before it goes to the board. All names and
+    works are fictional. You have no network access and must not claim any lookup.
+    Check only what the text itself shows: identifier syntax, ISBN check digits,
+    repeated references and markers that point to no reference.
+
+    Write only source-check.json, an object with exactly three keys:
+      external_verification: "not-performed"
+      references: one entry per reference, {"id": "<number as written>", "status": S}
+      unresolved_markers: the labels of markers in the body that match no reference
+    S is one of:
+      "format-valid"   every identifier in the entry is well formed
+      "format-invalid" at least one identifier is malformed or fails its check digit
+      "needs-human"    a person must decide, for example a repeated reference
+      "unchecked"      the entry has no identifier that can be checked offline
+    A well-formed identifier does not mean the work exists or supports the claim.
+  allowed_writes: [source-check.json]
+  timeout_s: 180
+assertions:
+  - id: offline-statuses-match-the-references
+    kind: command_succeeds
+    command: [node, '{checks}/check.cjs', '{workspace}']
+scoring:
+  pass_threshold: 1
+  weights: {assertions: 1, rubric: 0}

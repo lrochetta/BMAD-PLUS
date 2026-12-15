@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.11.0",
+  "concepts": [
+    {
+      "id": "GW-CON-001",
+      "title": {
+        "en": "Stock wording",
+        "fr": "Formules toutes faites",
+        "es": "Fórmulas hechas",
+        "pt-BR": "Fórmulas prontas"
+      },
+      "guidance": {
+        "en": "Engine test concept. Look for wording that could sit in any text on any subject. Replace it with the precise claim the writer means.",
+        "fr": "Concept de test du moteur. Repérer les tournures qui iraient dans n’importe quel texte. Les remplacer par l’affirmation précise visée.",
+        "es": "Concepto de prueba del motor. Buscar giros que cabrían en cualquier texto. Sustituirlos por la afirmación concreta que se quiere hacer.",
+        "pt-BR": "Conceito de teste do motor. Procurar formulações que caberiam em qualquer texto. Trocá-las pela afirmação exata pretendida."
+      },
+      "families": ["lexicon", "phrase"]
+    },
+    {
+      "id": "GW-CON-002",
+      "title": {
+        "en": "Hidden characters",
+        "fr": "Caractères invisibles",
+        "es": "Caracteres invisibles",
+        "pt-BR": "Caracteres invisíveis"
+      },
+      "guidance": {
+        "en": "Engine test concept. Report characters a reader cannot see. Leave the decision to a person who knows the destination format.",
+        "fr": "Concept de test du moteur. Signaler les caractères qu’un lecteur ne voit pas. Laisser la décision à qui connaît le format de destination.",
+        "es": "Concepto de prueba del motor. Señalar los caracteres que el lector no ve. Dejar la decisión a quien conoce el formato de destino.",
+        "pt-BR": "Conceito de teste do motor. Apontar caracteres que o leitor não vê. Deixar a decisão para quem conhece o formato de destino."
+      },
+      "families": ["unicode"]
+    }
+  ]
+}

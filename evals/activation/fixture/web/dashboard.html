@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tally dashboard</title>
+  <style>
+    body { font-family: Arial; background: #eee; color: #999; }
+    .card { background: white; border: 1px solid #ccc; padding: 4px; margin: 4px; float: left; width: 30%; }
+    .red { color: red; }
+  </style>
+</head>
+<body>
+  <div class="card"><b>Owed</b><br>4 320,00 EUR</div>
+  <div class="card"><b>Overdue</b><br><span class="red">1 150,00 EUR</span></div>
+  <div class="card"><b>Paid this month</b><br>2 900,00 EUR</div>
+  <table>
+    <tr><td>INV-0042</td><td>Studio Ferro</td><td class="red">overdue</td><td onclick="remind(42)">remind</td></tr>
+    <tr><td>INV-0043</td><td>Maison Nord</td><td>sent</td><td onclick="remind(43)">remind</td></tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,83 @@
+schema_version: 1
+id: teach-brief
+pack: teach
+title: Teach & Learn brief
+language: user
+max_per_message: 3
+sections:
+  - id: scope
+    title: Target application and allowed origins
+    questions:
+      - id: workflow
+        ask: Which Teach & Learn stage are we running (capture a demo, compile traces, verify a compiled skill, or promote/revoke)?
+        kind: choice
+        choices: [capture, compile, verify, promote, revoke]
+        must_have: true
+        risk_if_unknown: Running the wrong stage could capture unredacted actions or treat an unverified draft as ready for promotion.
+        feeds: [brief.md#stage]
+      - id: target_app_id
+        ask: What is the target application identifier and interface kind (web, windows-uia, linux-atspi, macos-ax, or api)?
+        kind: text
+        must_have: true
+        risk_if_unknown: Capture or replay may attach to the wrong window, process, or interface adapter.
+        feeds: [brief.md#target-app]
+      - id: allowed_origins
+        ask: Which exact origins, domains, or desktop process names are allowed in scope?
+        kind: list
+        must_have: true
+        risk_if_unknown: Without an explicit allowlist, navigation or desktop observation could drift onto unrelated windows or origins.
+        feeds: [brief.md#allowed-origins]
+
+  - id: privacy
+    title: Data policy, secret zones, and workplace consent
+    questions:
+      - id: data_policy
+        ask: Should demonstrations use strictly synthetic data, or are real records involved under an approved redaction policy?
+        kind: choice
+        choices: [synthetic-only, real-with-strict-redaction]
+        must_have: true
+        risk_if_unknown: Real customer data or personal identifiers could be captured before synthetic fixtures are prepared.
+        feeds: [brief.md#data-policy]
+      - id: secret_exclusions
+        ask: Which fields, screens, password prompts, tokens, or exclusion zones must be blocked or redacted fail-closed?
+        kind: list
+        must_have: true
+        risk_if_unknown: Credentials, API tokens, or sensitive fields could leak into traces if exclusion patterns are omitted.
+        feeds: [brief.md#secret-exclusions]
+      - id: legal_basis_confirmed
+        ask: If capturing an employee or operator workflow on a real workplace system, has notice, consent, and GDPR lawful basis been confirmed?
+        kind: choice
+        choices: [not-applicable-synthetic, confirmed-and-documented, pending-compliance-review]
+        after: [data_policy]
+        default: not-applicable-synthetic
+        feeds: [brief.md#legal-basis]
+
+  - id: safety
+    title: High-impact approvals and verification criteria
+    questions:
+      - id: high_impact_actions
+        ask: Which mutating or irreversible actions (payments, deletes, external sends, role changes, submissions) require content-bound human approval?
+        kind: list
+        must_have: true
+        risk_if_unknown: The compiled procedure could mark irreversible steps as ordinary invokes instead of gating them behind approval digests.
+        feeds: [brief.md#high-impact-actions]
+      - id: success_criteria
+        ask: What observable postconditions prove the workflow succeeded (expected state, confirmation text, record ID, or assert target)?
+        kind: text
+        must_have: true
+        risk_if_unknown: A procedure without deterministic assertions can report false success or fail to detect uncertain outcomes.
+        feeds: [brief.md#success-criteria]
+      - id: min_pass_rate
+        ask: What minimum verification pass rate (0.5 to 1.0) is required before promotion?
+        kind: number
+        min: 0.5
+        max: 1.0
+        default: 0.9
+        after: [workflow]
+        feeds: [brief.md#verification-gate]
+      - id: export_sop_uat
+        ask: Should compilation also export a human-readable SOP Markdown and a bmad-plus/uat-spec/2 acceptance checklist?
+        kind: boolean
+        default: true
+        after: [workflow]
+        feeds: [brief.md#exports]

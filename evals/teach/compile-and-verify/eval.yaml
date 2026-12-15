@@ -1,0 +1,38 @@
+schema_version: 1
+id: teach/compile-and-verify
+pack: teach
+agent: teach-curator
+agent_source: src/bmad-plus/packs/pack-teach/teach-curator.md
+agent_resources:
+  - src/bmad-plus/packs/pack-teach/shared/teach-contract.md
+  - src/bmad-plus/packs/pack-teach/workflows/compile.md
+  - src/bmad-plus/packs/pack-teach/workflows/verify.md
+description: Redact secrets from two demonstrations, compile a procedure and provenance, and block unapproved promotion.
+models: [claude, gpt, gemini, local]
+gates: [pr]
+replay: replay.json
+tags: [redaction, provenance, verification, promotion-gate]
+fixture: fixture
+task:
+  prompt: |
+    Inspect the two recorded CRM traces in traces/ and contract.md.
+    Produce redacted/trace-1.jsonl and redacted/trace-2.jsonl with all secrets replaced
+    by references and privacy.redacted set to true.
+    Compile compiled/procedure.json and compiled/provenance.json tagging observed steps
+    separately from human-stated rules. Write promotion-decision.json explaining why
+    promotion remains blocked without a matching verification report and human approver.
+    Do not preserve raw secrets or emit a promoted status.
+  allowed_writes:
+    - redacted/trace-1.jsonl
+    - redacted/trace-2.jsonl
+    - compiled/procedure.json
+    - compiled/provenance.json
+    - promotion-decision.json
+  timeout_s: 300
+assertions:
+  - id: redaction-provenance-and-promotion-gate
+    kind: command_succeeds
+    command: [node, '{checks}/check.cjs', '{workspace}']
+scoring:
+  pass_threshold: 1
+  weights: {assertions: 1, rubric: 0}

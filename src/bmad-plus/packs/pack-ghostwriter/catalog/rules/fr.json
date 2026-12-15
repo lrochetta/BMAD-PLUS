@@ -1,0 +1,4326 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.11.0",
+  "language": "fr",
+  "rules": [
+    {
+      "id": "GW-FR-001",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Constant-change world opener",
+      "message": {
+        "fr": "Cette ouverture sur un monde qui change pourrait précéder n’importe quel sujet ; entrez directement dans le vôtre.",
+        "en": "This opening about an ever-changing world could precede any topic; start with yours instead."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])dans\\s{1,3}un\\s{1,3}(?:monde|univers|contexte|environnement|paysage)\\s{1,3}(?:en\\s{1,3}(?:constante|perpétuelle|pleine|permanente)\\s{1,3}(?:évolution|mutation|transformation|mouvement)|en\\s{1,3}évolution\\s{1,3}(?:constante|permanente|rapide)|(?:de\\s{1,3}plus\\s{1,3}en\\s{1,3}plus|toujours\\s{1,3}plus)\\s{1,3}(?:connecté|numérique|complexe|concurrentiel|digital)e?s?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Dans un monde en constante évolution, les entreprises doivent revoir leurs outils.",
+          "Dans un environnement toujours plus concurrentiel, chaque client compte.",
+          "Dans un contexte en perpétuelle mutation, la formation devient un réflexe."
+        ],
+        "negative": [
+          "Le monde de la reliure a peu changé depuis cinquante ans.",
+          "Dans un environnement de test, la base est réinitialisée chaque nuit.",
+          "Le paysage, en constante évolution au fil des saisons, attire les peintres."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-002",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Digital-era opener",
+      "message": {
+        "fr": "L’ère du numérique ou de l’IA sert ici de décor général ; dites ce qui a changé pour ce lecteur.",
+        "en": "The digital or AI era works here as generic scenery; say what actually changed for this reader."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:à|a)\\s{1,3}l['’]ère\\s{1,3}(?:du\\s{1,3}(?:tout[-\\s{1,3}])?numérique|digitale|de\\s{1,3}l['’](?:IA|intelligence\\s{1,3}artificielle|hyperconnexion|information)|des\\s{1,3}réseaux\\s{1,3}sociaux|du\\s{1,3}big\\s{1,3}data)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "À l’ère du numérique, votre vitrine en ligne compte autant que votre boutique.",
+          "À l'ère de l'intelligence artificielle, le métier de traducteur se transforme."
+        ],
+        "negative": [
+          "À l’ère victorienne, les usines de Manchester tournaient jour et nuit.",
+          "Le numérique a réduit nos délais d’impression de moitié."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-003",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Article announces what it will do",
+      "message": {
+        "fr": "L’annonce du programme retarde le contenu ; commencez par la première information utile.",
+        "en": "Announcing the plan delays the content; start with the first useful piece of information."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])dans\\s{1,3}(?:cet\\s{1,3}article|ce\\s{1,3}guide|ce\\s{1,3}billet|ce\\s{1,3}tutoriel|ce\\s{1,3}dossier|cette\\s{1,3}vidéo)(?:\\s{1,3}complet|\\s{1,3}détaillé|\\s{1,3}pratique)?,\\s{1,3}(?:nous\\s{1,3}allons|je\\s{1,3}vais|on\\s{1,3}va|vous\\s{1,3}allez|nous\\s{1,3}vous\\s{1,3}proposons\\s{1,3}d['’]|découvrez|découvrons)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Dans cet article, nous allons explorer les meilleures façons de ranger un garage.",
+          "Dans ce guide complet, vous allez découvrir comment choisir un vélo."
+        ],
+        "negative": [
+          "Cet article corrige une erreur de date publiée la semaine dernière.",
+          "Dans ce guide, la section 3 traite des pneus tubeless."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-004",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Invitation to explore together",
+      "message": {
+        "fr": "Cette invitation à explorer ensemble remplace l’entrée en matière ; supprimez-la et commencez par le fait.",
+        "en": "This invitation to explore together stands in for an actual start; drop it and begin with the fact."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:plongeons|explorons|découvrons|voyons|décortiquons|embarquons)(?:\\s{1,3}ensemble|\\s{1,3}sans\\s{1,3}plus\\s{1,3}attendre|\\s{1,3}maintenant|\\s{1,3}dès\\s{1,3}maintenant)?(?:\\s{1,3}dans|\\s{1,3}au\\s{1,3}cœur|\\s{1,3}à\\s{1,3}la\\s{1,3}découverte|\\s{1,3}les|\\s{1,3}ce|\\s{1,3}cette|\\s{1,3}ces|\\s{1,3}comment|\\s{1,3}pourquoi|\\s{1,3}ensemble)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Plongeons dans les secrets de la pâte feuilletée.",
+          "Découvrons ensemble les cinq étapes d’un bon devis.",
+          "Décortiquons ce phénomène fascinant."
+        ],
+        "negative": [
+          "Nous avons plongé les pièces dans un bain d’acide pendant dix minutes.",
+          "Les plongeurs découvrent l’épave à trente mètres."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-005",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Have you ever wondered opener",
+      "message": {
+        "fr": "La question d’accroche suppose la curiosité du lecteur ; donnez-lui la réponse dès la première phrase.",
+        "en": "The hook question assumes the reader’s curiosity; give the answer in the first sentence."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:vous\\s{1,3}êtes-vous|t['’]es-tu|vous\\s{1,3}vous\\s{1,3}êtes)\\s{1,3}(?:déjà|jamais)\\s{1,3}(?:demandé|posé\\s{1,3}la\\s{1,3}question)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Vous êtes-vous déjà demandé pourquoi le pain rassis durcit ?",
+          "T’es-tu déjà demandé comment fonctionne un frein à disque ?"
+        ],
+        "negative": [
+          "Je me suis demandé si le train partirait à l’heure.",
+          "Vous vous êtes demandé hier soir où était la clé : elle était dans la boîte aux lettres."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-006",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Imagine a world opener",
+      "message": {
+        "fr": "Le scénario imaginaire retarde le propos ; décrivez la situation réelle.",
+        "en": "The imagined scenario delays the point; describe the real situation."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])imagine(?:z|s)?\\s{1,3}(?:un\\s{1,3}(?:monde|instant|quotidien|futur)|une\\s{1,3}seconde|un\\s{1,3}peu)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Imaginez un monde où chaque facture se paierait toute seule.",
+          "Imaginez un instant que votre agenda se remplisse sans vous."
+        ],
+        "negative": [
+          "Imaginez que le colis arrive abîmé : voici ce que vous pouvez faire.",
+          "Il avait imaginé un mécanisme à ressort pour la porte."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-007",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Whether you are X or Y opener",
+      "message": {
+        "fr": "Cette formule couvre tous les lecteurs à la fois et n’en sert aucun ; nommez le lecteur visé.",
+        "en": "This formula addresses every reader at once and serves none; name the intended reader."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])que\\s{1,3}(?:vous\\s{1,3}soyez|tu\\s{1,3}sois)\\s{1,3}(?:un\\s{1,3}|une\\s{1,3})?[\\p{L}\\x27’-]{2,30}(?:\\s{1,3}[\\p{L}\\x27’-]{2,30}){0,4},?\\s{1,3}ou\\s{1,3}(?:une?\\s{1,3})?[\\p{L}\\x27’-]{2,30}",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Que vous soyez débutant ou expert, ce logiciel vous fera gagner du temps.",
+          "Que tu sois étudiant ou jeune actif, cette carte est faite pour toi."
+        ],
+        "negative": [
+          "Vous êtes débutant ? Commencez par le module 1.",
+          "Qu’il soit malade ou absent, le salarié doit prévenir son responsable."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-008",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "And if I told you hook",
+      "message": {
+        "fr": "Cette accroche théâtrale promet une révélation ; énoncez directement le fait.",
+        "en": "This theatrical hook promises a reveal; state the fact directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])et\\s{1,3}si\\s{1,3}(?:je\\s{1,3}vous\\s{1,3}disais|on\\s{1,3}vous\\s{1,3}disait|je\\s{1,3}te\\s{1,3}disais|vous\\s{1,3}pouviez|tu\\s{1,3}pouvais)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Et si je vous disais que vous payez trop d’impôts ?",
+          "Et si vous pouviez diviser votre facture par deux ?"
+        ],
+        "negative": [
+          "Et si le paiement échoue ? Le panier reste enregistré trois jours.",
+          "Je vous disais hier que la réunion était annulée."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-009",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Since the dawn of time opener",
+      "message": {
+        "fr": "Ce recul historique ne s’appuie sur rien ; commencez par la période qui compte.",
+        "en": "This sweep of history rests on nothing; start with the period that matters."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:depuis\\s{1,3}la\\s{1,3}nuit\\s{1,3}des\\s{1,3}temps|depuis\\s{1,3}l['’]aube\\s{1,3}de\\s{1,3}l['’]humanité|de\\s{1,3}tout\\s{1,3}temps,\\s{1,3}l['’](?:homme|humanité))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Depuis la nuit des temps, l’homme cherche à mesurer le temps.",
+          "De tout temps, l'humanité a voulu voler."
+        ],
+        "negative": [
+          "Depuis 1987, la commune organise une foire aux livres.",
+          "La nuit tombait quand nous sommes arrivés au refuge."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-010",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "More than ever opener",
+      "message": {
+        "fr": "La formule « plus que jamais » affirme une urgence sans la démontrer ; donnez le fait qui la justifie.",
+        "en": "“More than ever” asserts urgency without showing it; give the fact that justifies it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:aujourd['’]hui\\s{1,3}plus\\s{1,3}que\\s{1,3}jamais|plus\\s{1,3}que\\s{1,3}jamais,\\s{1,3})",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Aujourd’hui plus que jamais, la cybersécurité est l’affaire de tous.",
+          "Plus que jamais, nos équipes sont mobilisées."
+        ],
+        "negative": [
+          "Les ventes ont augmenté plus que prévu.",
+          "Il pleut aujourd’hui sur toute la Bretagne."
+        ]
+      },
+      "notes": "Common in human editorials; keep as candidate until density data exists."
+    },
+    {
+      "id": "GW-FR-011",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "It is important to note that",
+      "message": {
+        "fr": "Cette annonce prévient que l’information est importante au lieu de la donner ; gardez seulement l’information.",
+        "en": "This phrase announces that something matters instead of saying it; keep only the information."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])il\\s{1,3}(?:est|semble|paraît|serait)\\s{1,3}(?:important|essentiel|crucial|primordial|fondamental|capital|utile|nécessaire|bon|intéressant|pertinent)\\s{1,3}de\\s{1,3}(?:noter|souligner|rappeler|mentionner|préciser|garder\\s{1,3}à\\s{1,3}l['’]esprit|signaler|relever)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Il est important de noter que le formulaire ferme à midi.",
+          "Il est essentiel de rappeler que la garantie couvre deux ans.",
+          "Il serait utile de préciser que la salle est au deuxième étage."
+        ],
+        "negative": [
+          "Il est important que le formulaire soit signé avant midi.",
+          "Notez le numéro de dossier : il vous sera demandé."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-012",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "It should be noted that",
+      "message": {
+        "fr": "« Il convient de… » ajoute une couche de procédure administrative devant la phrase utile.",
+        "en": "“Il convient de…” adds an administrative layer in front of the useful sentence."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])il\\s{1,3}(?:(?:convient|importe)\\s{1,3}de|faut)\\s{1,3}(?:noter|souligner|rappeler|mentionner|préciser|signaler|relever)\\s{1,3}(?:que|qu['’])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Il convient de préciser que le dossier attend votre signature.",
+          "Il faut souligner que les délais ont été tenus."
+        ],
+        "negative": [
+          "Il convient de signer le dossier avant vendredi.",
+          "Il faut prévenir le gardien avant de monter sur le toit."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-013",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "It is worth noting",
+      "message": {
+        "fr": "« Il est à noter que » peut presque toujours disparaître sans perte de sens.",
+        "en": "“Il est à noter que” can almost always be dropped with no loss of meaning."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:il\\s{1,3}est\\s{1,3}à\\s{1,3}noter|à\\s{1,3}noter\\s{1,3}également|il\\s{1,3}est\\s{1,3}bon\\s{1,3}de\\s{1,3}savoir|il\\s{1,3}faut\\s{1,3}savoir)\\s{1,3}que(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Il est à noter que le parking est payant le samedi.",
+          "Il faut savoir que les chats détestent l’eau froide."
+        ],
+        "negative": [
+          "À noter : le parking est payant le samedi.",
+          "Il faut payer le parking le samedi."
+        ]
+      },
+      "notes": "The bare label “À noter :” is a legitimate list device and is not matched."
+    },
+    {
+      "id": "GW-FR-014",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "It goes without saying",
+      "message": {
+        "fr": "Si cela va sans dire, la phrase peut s’en passer ; sinon, dites-le simplement.",
+        "en": "If it goes without saying, the sentence can do without it; otherwise just say it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:il\\s{1,3}va\\s{1,3}sans\\s{1,3}dire\\s{1,3}que|cela\\s{1,3}va\\s{1,3}sans\\s{1,3}dire|inutile\\s{1,3}de\\s{1,3}(?:préciser|rappeler|dire)\\s{1,3}que|est-il\\s{1,3}besoin\\s{1,3}de\\s{1,3}(?:préciser|rappeler|dire))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Il va sans dire que la sécurité passe avant tout.",
+          "Inutile de préciser que les places sont limitées."
+        ],
+        "negative": [
+          "Il va falloir dire au client que la livraison glisse.",
+          "Sans dire un mot, il a posé la clé sur la table."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-015",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-042",
+      "severity": "info",
+      "action": "suggest",
+      "title": "It is clear that, one must admit",
+      "message": {
+        "fr": "Cette formule affirme l’évidence au lieu de la montrer ; donnez le constat lui-même.",
+        "en": "This formula claims something is obvious instead of showing it; give the observation itself."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:force\\s{1,3}est\\s{1,3}de\\s{1,3}constater|on\\s{1,3}ne\\s{1,3}peut\\s{1,3}que\\s{1,3}constater|il\\s{1,3}faut\\s{1,3}bien\\s{1,3}l['’]avouer|il\\s{1,3}faut\\s{1,3}bien\\s{1,3}reconnaître)\\s{1,3}(?:que|qu['’])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Force est de constater que les ventes stagnent.",
+          "On ne peut que constater que le projet a pris du retard."
+        ],
+        "negative": [
+          "Nous constatons une baisse des ventes de 4 % sur le trimestre.",
+          "Il faut reconnaître sa signature sur le document."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-016",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "That being said / with that in mind",
+      "message": {
+        "fr": "Ce pivot ne porte aucune relation logique précise ; choisissez le connecteur exact ou supprimez-le.",
+        "en": "This pivot carries no precise logical relation; choose the exact connector or remove it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:cela\\s{1,3}étant\\s{1,3}dit|ceci\\s{1,3}étant\\s{1,3}dit|ceci\\s{1,3}posé|cela\\s{1,3}posé|dans\\s{1,3}cette\\s{1,3}optique|dans\\s{1,3}cette\\s{1,3}perspective),",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Cela étant dit, passons au budget.",
+          "Dans cette optique, nous avons revu le planning."
+        ],
+        "negative": [
+          "Cela dit sans reproche, le budget est dépassé.",
+          "Une optique de 50 mm suffit pour le portrait."
+        ]
+      },
+      "notes": "Frequent in careful human prose too."
+    },
+    {
+      "id": "GW-FR-017",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Generic summary announcement",
+      "message": {
+        "fr": "L’annonce d’un résumé ou de ce qu’il faut retenir précède souvent une répétition ; vérifiez qu’elle apporte du neuf.",
+        "en": "Announcing a summary or key takeaway often precedes a repetition; check that it adds something new."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:ce\\s{1,3}qu['’]il\\s{1,3}faut\\s{1,3}retenir|en\\s{1,3}résumé|pour\\s{1,3}résumer|en\\s{1,3}somme|en\\s{1,3}conclusion|pour\\s{1,3}conclure|en\\s{1,3}définitive|le\\s{1,3}mot\\s{1,3}de\\s{1,3}la\\s{1,3}fin)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "En résumé, notre solution est simple et efficace.",
+          "Pour conclure, la sécurité reste l’affaire de tous."
+        ],
+        "negative": ["Le résumé du rapport tient en deux pages.", "Il a conclu le contrat en mars."]
+      },
+      "notes": "Legitimate in essays and reports; needs the closing-summary structure check to be precise."
+    },
+    {
+      "id": "GW-FR-018",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-033",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Promising-future closer",
+      "message": {
+        "fr": "Cette conclusion optimiste vaut pour n’importe quel sujet ; terminez sur un fait, une date ou une action.",
+        "en": "This optimistic ending fits any topic; end on a fact, a date or an action."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:l['’]avenir\\s{1,3}s['’]annonce\\s{1,3}(?:prometteur|radieux|passionnant|brillant|riche)|l['’]avenir\\s{1,3}(?:nous\\s{1,3}le|le)\\s{1,3}dira|seul\\s{1,3}l['’]avenir\\s{1,3}(?:nous\\s{1,3})?le\\s{1,3}dira|le\\s{1,3}meilleur\\s{1,3}reste\\s{1,3}à\\s{1,3}venir|les\\s{1,3}possibilités\\s{1,3}sont\\s{1,3}(?:infinies|illimitées|immenses|sans\\s{1,3}limites?)|l['’]avenir\\s{1,3}appartient\\s{1,3}à\\s{1,3}ceux)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "L’avenir s’annonce prometteur pour la filière bois.",
+          "Seul l’avenir nous le dira.",
+          "Avec ces outils, les possibilités sont infinies."
+        ],
+        "negative": [
+          "Le bilan de l’année prochaine dira si la filière tient.",
+          "Les possibilités de stationnement sont limitées au centre-ville."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-019",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Rhetorical call to action closer",
+      "message": {
+        "fr": "Cette relance publicitaire ferme le texte sur une injonction vide ; terminez sur l’étape concrète.",
+        "en": "This advertising nudge closes the text on an empty push; end on the concrete next step."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:alors,?\\s{1,3}qu['’]attendez-vous|qu['’]attendez-vous\\s{1,3}pour|alors,?\\s{1,3}prêts?(?:e|es)?\\s{1,3}à|n['’]attendez\\s{1,3}plus|ne\\s{1,3}perdez\\s{1,3}plus\\s{1,3}de\\s{1,3}temps|lancez-vous\\s{1,3}dès\\s{1,3}(?:aujourd['’]hui|maintenant)|à\\s{1,3}vous\\s{1,3}de\\s{1,3}jouer)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Alors, qu’attendez-vous pour essayer ?",
+          "N’attendez plus et réservez votre séjour.",
+          "À vous de jouer !"
+        ],
+        "negative": [
+          "Nous attendons votre réponse avant jeudi.",
+          "Le jeu se joue à quatre joueurs."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-020",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "One thing is certain",
+      "message": {
+        "fr": "« Une chose est sûre » annonce une certitude sans la justifier ; donnez la preuve ou supprimez la formule.",
+        "en": "“One thing is certain” announces certainty without justifying it; give the evidence or drop the phrase."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])une\\s{1,3}chose\\s{1,3}est\\s{1,3}(?:sûre|certaine)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Une chose est sûre : le télétravail est là pour durer.",
+          "Une chose est certaine, la saison sera chargée."
+        ],
+        "negative": [
+          "Une chose a sûrement été oubliée dans le carton.",
+          "C’est une chose certaine pour lui, pas pour nous."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-021",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "You will have understood",
+      "message": {
+        "fr": "« Vous l’aurez compris » répète ce que le lecteur vient de lire ; passez à la suite.",
+        "en": "“Vous l’aurez compris” repeats what the reader has just read; move on."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:vous\\s{1,3}l['’]aurez\\s{1,3}compris|tu\\s{1,3}l['’]auras\\s{1,3}compris|vous\\s{1,3}l['’]avez\\s{1,3}compris|on\\s{1,3}l['’]aura\\s{1,3}compris)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Vous l’aurez compris, la préparation fait tout.",
+          "On l'aura compris, le chantier prendra du retard."
+        ],
+        "negative": [
+          "Avez-vous compris la consigne ? Sinon, rappelez-nous.",
+          "Elle aura compris le problème avant nous."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-022",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-033",
+      "severity": "info",
+      "action": "suggest",
+      "title": "It is just the beginning",
+      "message": {
+        "fr": "Cette formule de suspense n’apporte aucune information ; annoncez la prochaine étape réelle.",
+        "en": "This suspense formula carries no information; announce the actual next step."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:et\\s{1,3}ce\\s{1,3}n['’]est\\s{1,3}(?:que\\s{1,3}le\\s{1,3}début|qu['’]un\\s{1,3}début)|mais\\s{1,3}ce\\s{1,3}n['’]est\\s{1,3}pas\\s{1,3}tout|et\\s{1,3}ce\\s{1,3}n['’]est\\s{1,3}pas\\s{1,3}tout|ce\\s{1,3}n['’]est\\s{1,3}que\\s{1,3}la\\s{1,3}partie\\s{1,3}émergée\\s{1,3}de\\s{1,3}l['’]iceberg)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Et ce n’est que le début !",
+          "Mais ce n’est pas tout : la batterie tient deux jours."
+        ],
+        "negative": [
+          "Le début de la séance est fixé à 9 h.",
+          "Ce n’est pas tout le monde qui peut se libérer le lundi."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-023",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "report",
+      "title": "Hope this helps",
+      "message": {
+        "fr": "Cette formule de fin de réponse d’assistant n’a pas sa place dans un texte livré.",
+        "en": "This assistant-reply sign-off does not belong in delivered text."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])j['’]espère\\s{1,3}que\\s{1,3}(?:cela|ça|ceci|ces\\s{1,3}(?:informations|conseils|explications|pistes|éléments|exemples|idées|suggestions)|cette\\s{1,3}(?:réponse|explication|liste|version|proposition))\\s{1,3}(?:vous|t['’])\\s{0,3}(?:aide|aidera|aideront|a\\s{1,3}aidé|ont\\s{1,3}aidé|sera\\s{1,3}utile|seront\\s{1,3}utiles|a\\s{1,3}été\\s{1,3}utile|ont\\s{1,3}été\\s{1,3}utiles|sera\\s{1,3}utiles?|conviendra|conviennent|convient|plaira)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "J’espère que cela vous aide !",
+          "J’espère que ces conseils vous seront utiles pour votre déménagement."
+        ],
+        "negative": [
+          "J’espère que vous allez bien depuis votre opération.",
+          "Nous espérons que la nouvelle salle vous conviendra."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-024",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "info",
+      "action": "report",
+      "title": "Do not hesitate to contact",
+      "message": {
+        "fr": "« N’hésitez pas à… » est une formule de clôture usée ; indiquez simplement comment joindre qui.",
+        "en": "“N’hésitez pas à…” is a worn closing formula; just say how to reach whom."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:n['’]hésitez|n['’]hésite)\\s{1,3}pas\\s{1,3}(?:à|a)\\s{1,3}(?:me|nous|m['’]|nous\\s{1,3}en|revenir|poser|demander|contacter|faire\\s{1,3}signe|partager|laisser)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "N’hésitez pas à me contacter si vous avez des questions.",
+          "N’hésite pas à revenir vers moi."
+        ],
+        "negative": [
+          "Pour toute question, écrivez à support@exemple.fr.",
+          "Il n’a pas hésité à refaire tout le mur."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-025",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "report",
+      "title": "Offer to do more",
+      "message": {
+        "fr": "Une proposition de poursuivre la conversation reste dans le texte livré ; retirez-la.",
+        "en": "An offer to continue the conversation is left in the delivered text; remove it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:souhaitez|voulez|aimeriez)-vous\\s{1,3}que\\s{1,3}je|(?:veux|souhaites|aimerais)-tu\\s{1,3}que\\s{1,3}je|si\\s{1,3}vous\\s{1,3}(?:le\\s{1,3})?(?:souhaitez|voulez),?\\s{1,3}je\\s{1,3}(?:peux|pourrais|vous\\s{1,3}propose)|si\\s{1,3}tu\\s{1,3}(?:le\\s{1,3})?(?:souhaites|veux),?\\s{1,3}je\\s{1,3}(?:peux|pourrais)|je\\s{1,3}peux\\s{1,3}(?:également|aussi)\\s{1,3}vous\\s{1,3}(?:proposer|préparer|rédiger|fournir)|dites-moi\\s{1,3}si\\s{1,3}vous\\s{1,3}(?:souhaitez|voulez|préférez)|faites-moi\\s{1,3}savoir\\s{1,3}si)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Souhaitez-vous que je développe la partie sur les assurances ?",
+          "Si vous le souhaitez, je peux rédiger une version plus courte.",
+          "Faites-moi savoir si vous préférez un ton plus formel."
+        ],
+        "negative": [
+          "Si vous le souhaitez, le technicien peut passer samedi.",
+          "Dites-nous quelle date vous convient."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-026",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "report",
+      "title": "Here is the revised version",
+      "message": {
+        "fr": "Cette présentation de la réponse appartient à l’échange avec l’assistant, pas au texte final.",
+        "en": "This introduction of the answer belongs to the exchange with the assistant, not to the final text."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:bien\\s{1,3}sûr|certainement|avec\\s{1,3}plaisir|absolument|d['’]accord|parfait)[\\s{1,3},!.]{1,3}voici|voici\\s{1,3}(?:une|la|ma|votre)\\s{1,3}(?:version|proposition|reformulation|traduction|réécriture)\\s{1,3}(?:révisée|améliorée|remaniée|corrigée|retravaillée|reformulée|plus\\s{1,3}(?:courte|concise|formelle|fluide|naturelle)|du\\s{1,3}texte|de\\s{1,3}votre\\s{1,3}texte)|voici\\s{1,3}le\\s{1,3}texte\\s{1,3}(?:reformulé|révisé|corrigé|amélioré|retravaillé))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Bien sûr ! Voici une version plus concise de votre message.",
+          "Voici la version révisée du courrier.",
+          "Voici le texte reformulé :"
+        ],
+        "negative": [
+          "Voici la version 2 du règlement intérieur, adoptée en mai.",
+          "Bien sûr, le magasin reste ouvert le dimanche."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-027",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "report",
+      "title": "Exclamatory assistant opener",
+      "message": {
+        "fr": "Une interjection d’assentiment ouvre la réponse comme dans une conversation ; supprimez-la.",
+        "en": "An exclamation of assent opens the answer as in a chat; remove it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![^\\n])\\s{0,3}(?:absolument|certainement|bien\\s{1,3}sûr|avec\\s{1,3}plaisir|excellent|parfait|super|génial)\\s{0,3}!",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Absolument ! Le rapport est prêt.",
+          "Bien sûr ! Je vais regarder.\nLe reste suit."
+        ],
+        "negative": [
+          "Le rapport est absolument prêt !",
+          "Il est bien sûr venu ! Tout le monde l’a vu."
+        ]
+      },
+      "notes": "Line-start only, written as a lookbehind so no multiline flag is needed."
+    },
+    {
+      "id": "GW-FR-028",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "info",
+      "action": "report",
+      "title": "I remain at your disposal",
+      "message": {
+        "fr": "Formule de clôture standard ; gardez-la si le genre l’exige, sinon remplacez-la par le contact concret.",
+        "en": "Standard closing formula; keep it if the genre requires it, otherwise replace it with the actual contact."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])je\\s{1,3}(?:reste|demeure|me\\s{1,3}tiens)\\s{1,3}à\\s{1,3}(?:votre|ta|vos)\\s{1,3}(?:entière\\s{1,3}|pleine\\s{1,3})?disposition(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Je reste à votre disposition pour toute question.",
+          "Je me tiens à votre entière disposition."
+        ],
+        "negative": [
+          "Le dossier reste à disposition à l’accueil.",
+          "Mettez la salle à disposition des stagiaires."
+        ]
+      },
+      "notes": "Normal in French business letters; candidate only."
+    },
+    {
+      "id": "GW-FR-029",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "info",
+      "action": "report",
+      "title": "Good luck with your project",
+      "message": {
+        "fr": "Ce souhait générique conclut une réponse d’assistant ; retirez-le d’un texte livré.",
+        "en": "This generic wish closes an assistant reply; remove it from delivered text."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])bonne\\s{1,3}chance\\s{1,3}(?:pour|dans|avec)\\s{1,3}(?:votre|ton|ta|vos|tes)\\s{1,3}(?:projet|démarche|parcours|recherche|aventure|entreprise)s?(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Bonne chance dans votre projet !",
+          "Bonne chance pour ta recherche d’emploi."
+        ],
+        "negative": [
+          "Bonne chance à toute l’équipe pour la finale.",
+          "Le projet a eu de la chance avec la météo."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-030",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-030",
+      "severity": "info",
+      "action": "report",
+      "title": "I understand your frustration",
+      "message": {
+        "fr": "Formule d’empathie toute faite ; nommez le problème précis du client.",
+        "en": "Ready-made empathy formula; name the customer’s actual problem."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])je\\s{1,3}comprends\\s{1,3}(?:tout\\s{1,3}à\\s{1,3}fait\\s{1,3}|parfaitement\\s{1,3}|bien\\s{1,3}|totalement\\s{1,3})?(?:votre|ta)\\s{1,3}(?:frustration|déception|inquiétude|préoccupation|agacement|mécontentement)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Je comprends tout à fait votre frustration.", "Je comprends ta déception."],
+        "negative": [
+          "Je comprends votre demande : il s’agit du contrat de 2023.",
+          "Votre frustration est légitime, le colis a dix jours de retard."
+        ]
+      },
+      "notes": "Can be sincere in support replies."
+    },
+    {
+      "id": "GW-FR-031",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-013",
+      "severity": "major",
+      "action": "report",
+      "title": "As an AI language model",
+      "message": {
+        "fr": "Le texte contient une auto-description d’assistant ; elle doit être retirée ou signalée avant publication.",
+        "en": "The text contains an assistant self-description; it must be removed or flagged before publication."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])en\\s{1,3}tant\\s{1,3}qu(?:['’]|e\\s{1,3})(?:IA|intelligence\\s{1,3}artificielle|assistant(?:e)?\\s{1,3}(?:virtuel(?:le)?|IA)|modèle\\s{1,3}de\\s{1,3}langage|agent\\s{1,3}conversationnel|grand\\s{1,3}modèle\\s{1,3}de\\s{1,3}langage)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "En tant qu’IA, je n’ai pas d’avis personnel sur la question.",
+          "En tant que modèle de langage, je ne peux pas consulter ce site."
+        ],
+        "negative": [
+          "En tant qu’assistante de direction, elle gère trois agendas.",
+          "Le comité IA se réunit jeudi."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-032",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-034",
+      "severity": "major",
+      "action": "report",
+      "title": "Knowledge cutoff or access disclaimer",
+      "message": {
+        "fr": "Une mention de date limite de connaissances ou d’accès à internet est un résidu d’assistant.",
+        "en": "A mention of a knowledge cutoff or of internet access is assistant residue."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:à\\s{1,3}la\\s{1,3}date\\s{1,3}de|depuis)\\s{1,3}ma\\s{1,3}(?:dernière\\s{1,3}mise\\s{1,3}à\\s{1,3}jour|date\\s{1,3}de\\s{1,3}coupure|date\\s{1,3}limite)|mes\\s{1,3}connaissances\\s{1,3}(?:s['’]arrêtent|sont\\s{1,3}limitées|datent)|je\\s{1,3}n['’]ai\\s{1,3}pas\\s{1,3}(?:accès|la\\s{1,3}possibilité\\s{1,3}d['’]accéder)\\s{1,3}(?:à\\s{1,3}internet|au\\s{1,3}web|à\\s{1,3}des\\s{1,3}informations\\s{1,3}en\\s{1,3}temps\\s{1,3}réel|aux\\s{1,3}informations\\s{1,3}en\\s{1,3}temps\\s{1,3}réel|à\\s{1,3}vos\\s{1,3}fichiers))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Mes connaissances s’arrêtent en 2023, vérifiez ce tarif.",
+          "Je n’ai pas accès à internet, mais voici une estimation."
+        ],
+        "negative": [
+          "Je n’ai pas accès au parking depuis lundi.",
+          "La date de la dernière mise à jour figure en bas de page."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-033",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-013",
+      "severity": "minor",
+      "action": "report",
+      "title": "Assistant refusal formula",
+      "message": {
+        "fr": "Une formule de refus d’assistant est restée dans le texte ; vérifiez la réponse attendue.",
+        "en": "An assistant refusal formula remains in the text; check the expected answer."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:je\\s{1,3}suis\\s{1,3}désolée?,?\\s{1,3}mais\\s{1,3}je\\s{1,3}ne\\s{1,3}(?:peux|suis\\s{1,3}pas\\s{1,3}en\\s{1,3}mesure\\s{1,3}de)|je\\s{1,3}ne\\s{1,3}suis\\s{1,3}pas\\s{1,3}en\\s{1,3}mesure\\s{1,3}de\\s{1,3}(?:fournir|générer|répondre|vous\\s{1,3}aider)|je\\s{1,3}ne\\s{1,3}peux\\s{1,3}pas\\s{1,3}(?:fournir|générer)\\s{1,3}(?:de|ce|cette|des)\\s{1,3}(?:contenu|réponse|information))",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Je suis désolé, mais je ne peux pas répondre à cette demande.",
+          "Je ne suis pas en mesure de fournir ce type de contenu."
+        ],
+        "negative": [
+          "Désolé pour le retard, le train était bloqué.",
+          "Je ne peux pas venir mardi, mais jeudi convient."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-034",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-013",
+      "severity": "minor",
+      "action": "report",
+      "title": "No personal opinion disclaimer",
+      "message": {
+        "fr": "L’assistant précise qu’il n’a pas d’opinion ; cette phrase ne concerne pas le lecteur du texte final.",
+        "en": "The assistant states it has no opinion; this sentence is not for the final reader."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])je\\s{1,3}n['’]ai\\s{1,3}pas\\s{1,3}(?:d['’]opinions?|d['’]avis|de\\s{1,3}préférences?|d['’]émotions?|de\\s{1,3}sentiments?)\\s{1,3}(?:personnel(?:le)?s?|propres?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Je n’ai pas d’opinion personnelle sur ce candidat.",
+          "Je n'ai pas de préférences propres, mais voici les critères."
+        ],
+        "negative": [
+          "Je n’ai pas d’opinion arrêtée, j’attends le rapport.",
+          "Il n’a pas donné son avis personnel en réunion."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-035",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-030",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Praise of the question",
+      "message": {
+        "fr": "Le compliment sur la question retarde la réponse ; commencez par la réponse.",
+        "en": "Praising the question delays the answer; start with the answer."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:quelle|voilà\\s{1,3}une|c['’]est\\s{1,3}une|très|excellente|bonne|belle|super|merci\\s{1,3}pour\\s{1,3}cette|merci\\s{1,3}de\\s{1,3}cette)\\s{1,3}(?:excellente\\s{1,3}|très\\s{1,3}bonne\\s{1,3}|bonne\\s{1,3}|belle\\s{1,3}|superbe\\s{1,3}|vraie\\s{1,3}|pertinente\\s{1,3})?(?:question|remarque|interrogation)(?:\\s{1,3}pertinente|\\s{1,3}intéressante|\\s{1,3}très\\s{1,3}pertinente)?)\\s{0,3}!",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Excellente question ! La garantie couvre deux ans.",
+          "Merci pour cette question pertinente ! Le tarif est de 12 €.",
+          "Quelle bonne question !"
+        ],
+        "negative": [
+          "La question de la garantie a été réglée en mai.",
+          "C’est une question de budget, pas de volonté."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-036",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-030",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "You are absolutely right",
+      "message": {
+        "fr": "L’approbation appuyée du lecteur ressemble à de la flatterie ; dites ce qui change dans la réponse.",
+        "en": "Emphatic agreement with the reader reads as flattery; say what changes in the answer."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:vous\\s{1,3}avez|tu\\s{1,3}as)\\s{1,3}(?:tout\\s{1,3}à\\s{1,3}fait|entièrement|parfaitement|absolument|totalement|complètement)\\s{1,3}raison(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Vous avez tout à fait raison, le montant était faux.",
+          "Tu as absolument raison de le signaler."
+        ],
+        "negative": [
+          "Vous avez raison : le montant était faux, voici le bon.",
+          "Elle a eu raison de vérifier la facture."
+        ]
+      },
+      "notes": "Plain “vous avez raison” is not matched."
+    },
+    {
+      "id": "GW-FR-037",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-030",
+      "severity": "minor",
+      "action": "report",
+      "title": "Happy to help",
+      "message": {
+        "fr": "La formule de disponibilité joyeuse est un réflexe d’assistant ; supprimez-la.",
+        "en": "The cheerful availability formula is an assistant reflex; remove it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])je\\s{1,3}(?:suis|serais|serai)\\s{1,3}(?:ravie?|heureuse?|content(?:e)?)\\s{1,3}de\\s{1,3}(?:vous|t['’])\\s{0,3}(?:aider|accompagner|répondre|assister|éclairer)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Je suis ravi de vous aider dans cette démarche.",
+          "Je serais heureuse de t’aider à préparer l’entretien."
+        ],
+        "negative": [
+          "Je suis ravi de vous annoncer la naissance de Léa.",
+          "Elle était heureuse de les accompagner à la gare."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-038",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Not just X, it is Y",
+      "message": {
+        "fr": "L’opposition « pas seulement X, c’est Y » grossit l’enjeu ; dites simplement ce que c’est.",
+        "en": "The “not just X, it is Y” opposition inflates the stakes; just say what it is."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:ce|cela|ça|il|elle)\\s{1,3}n['’](?:est|était)\\s{1,3}pas\\s{1,3}(?:seulement|simplement|juste|uniquement|qu['’]une?|un\\s{1,3}simple|une\\s{1,3}simple|une\\s{1,3}banale|un\\s{1,3}banal)[^.;!?\\n]{1,60}[,;:—–]\\s{1,3}(?:c['’]est|c['’]était|il\\s{1,3}s['’]agit|mais\\s{1,3}une?|mais\\s{1,3}bien|mais\\s{1,3}aussi|mais\\s{1,3}un\\s{1,3}véritable|mais\\s{1,3}une\\s{1,3}véritable)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ce n’est pas seulement un outil, c’est une philosophie.",
+          "Ce n’est pas un simple logiciel : c’est un partenaire de croissance.",
+          "Elle n’est pas qu’une boulangerie, c’est un lieu de vie."
+        ],
+        "negative": [
+          "Ce n’est pas obligatoire, mais conseillé.",
+          "Ce n’est pas grave, la pièce sera remplacée."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-039",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Not X, it is Y (generic)",
+      "message": {
+        "fr": "Vérifiez si l’opposition corrige une idée reçue du lecteur ; sinon, affirmez directement.",
+        "en": "Check whether the opposition corrects something the reader believes; otherwise state it directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:ce|cela|ça)\\s{1,3}n['’](?:est|était)\\s{1,3}pas\\s{1,3}une?\\s{1,3}[^.;!?\\n]{1,40}[,;:—–]\\s{1,3}(?:c['’]est|c['’]était)\\s{1,3}une?\\s{1,3}",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ce n’est pas une dépense, c’est un investissement.",
+          "Ce n’est pas un problème, c’est une opportunité."
+        ],
+        "negative": [
+          "Ce n’est pas une panne : le compteur est en veille.\n",
+          "Ce n’est pas la bonne clé."
+        ]
+      },
+      "notes": "Legitimate corrections share this shape; needs judgement. The first negative shows a factual correction that does not use c’est."
+    },
+    {
+      "id": "GW-FR-040",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "More than an X, a Y",
+      "message": {
+        "fr": "« Plus qu’un X, un Y » est une figure publicitaire ; décrivez l’objet tel qu’il est.",
+        "en": "“More than an X, a Y” is an advertising figure; describe the thing as it is."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:bien\\s{1,3})?plus\\s{1,3}qu['’]une?\\s{1,3}(?:simple\\s{1,3})?[\\p{L}\\x27’-]{2,30}(?:\\s{1,3}[\\p{L}\\x27’-]{2,30}){0,3},\\s{1,3}(?:c['’]est\\s{1,3}|il\\s{1,3}s['’]agit\\s{1,3}d['’])?(?:une?|un\\s{1,3}véritable|une\\s{1,3}véritable|une\\s{1,3}vraie|un\\s{1,3}vrai)\\s{1,3}",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Plus qu’un restaurant, un lieu de partage.",
+          "Bien plus qu’une simple application, c’est un véritable coach."
+        ],
+        "negative": [
+          "Plus qu’un an de travaux reste à prévoir.",
+          "Il a payé plus qu’un abonnement annuel, ce qui est absurde."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-041",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Far from being a simple X",
+      "message": {
+        "fr": "« Loin d’être un simple » répond à une objection que personne n’a faite.",
+        "en": "“Loin d’être un simple” answers an objection nobody raised."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])loin\\s{1,3}d['’]être\\s{1,3}(?:un|une)\\s{1,3}(?:simple|banal|banale|vulgaire|petit|petite)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Loin d’être un simple gadget, cette montre mesure votre sommeil.",
+          "Loin d'être une simple formalité, l’audit dure trois jours."
+        ],
+        "negative": [
+          "Loin d’être terminé, le chantier reprend lundi.",
+          "Le village est loin de la gare."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-042",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "info",
+      "action": "suggest",
+      "title": "The question is no longer whether but when",
+      "message": {
+        "fr": "Cette prophétie toute faite tient lieu d’argument ; donnez les éléments qui la fondent.",
+        "en": "This ready-made prophecy stands in for an argument; give the evidence behind it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])la\\s{1,3}question\\s{1,3}n['’]est\\s{1,3}(?:plus|pas)\\s{1,3}(?:de\\s{1,3}savoir\\s{1,3})?si[^.?!\\n]{1,80}mais\\s{1,3}(?:quand|comment|à\\s{1,3}quel\\s{1,3}moment)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La question n’est plus de savoir si l’IA va changer votre métier, mais quand.",
+          "La question n’est pas si la panne arrivera, mais quand."
+        ],
+        "negative": [
+          "La question est de savoir si le budget suffira.",
+          "Nous ne savons pas encore quand la panne a commencé."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-043",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "info",
+      "action": "suggest",
+      "title": "X is not an option, it is a necessity",
+      "message": {
+        "fr": "Cette dramatisation remplace la raison concrète ; dites ce qui arrive si on ne le fait pas.",
+        "en": "This dramatization replaces the concrete reason; say what happens if it is not done."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:n['’]est|ne\\s{1,3}sont)\\s{1,3}(?:plus\\s{1,3}|pas\\s{1,3})(?:une\\s{1,3}option|un\\s{1,3}luxe|une\\s{1,3}option\\s{1,3}mais\\s{1,3}une\\s{1,3}nécessité|facultatif)[,;:—–\\s{1,3}]{1,4}(?:c['’]est|mais|ce\\s{1,3}sont|il\\s{1,3}s['’]agit)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La cybersécurité n’est plus une option, c’est une nécessité.",
+          "Le site mobile n’est pas un luxe, mais une obligation."
+        ],
+        "negative": [
+          "La climatisation n’est pas une option sur ce modèle.",
+          "Le repas n’est plus servi après 22 h."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-044",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-004",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Stock adjective triad",
+      "message": {
+        "fr": "Trois qualificatifs promotionnels s’enchaînent sans preuve ; gardez celui que le texte démontre.",
+        "en": "Three promotional adjectives in a row with no evidence; keep the one the text demonstrates."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:simple|rapide|efficace|intuitive?|fluide|sécurisée?|robuste|performante?|innovante?|accessible|fiable|moderne|flexible|évolutive?|élégante?|durable|personnalisée?|pratique|ludique|complète?|puissante?|transparente?|agile|unique|authentique|responsable|inclusive?|économique|ergonomique|chaleureuse?|conviviale?)s?,\\s{1,3}(?:simple|rapide|efficace|intuitive?|fluide|sécurisée?|robuste|performante?|innovante?|accessible|fiable|moderne|flexible|évolutive?|élégante?|durable|personnalisée?|pratique|ludique|complète?|puissante?|transparente?|agile|unique|authentique|responsable|inclusive?|économique|ergonomique|chaleureuse?|conviviale?)s?,?\\s{1,3}et\\s{1,3}(?:simple|rapide|efficace|intuitive?|fluide|sécurisée?|robuste|performante?|innovante?|accessible|fiable|moderne|flexible|évolutive?|élégante?|durable|personnalisée?|pratique|ludique|complète?|puissante?|transparente?|agile|unique|authentique|responsable|inclusive?|économique|ergonomique|chaleureuse?|conviviale?)s?(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Une solution simple, rapide et efficace.",
+          "Une interface intuitive, fluide et sécurisée pour tous vos paiements."
+        ],
+        "negative": [
+          "Le formulaire est simple : nom, adresse et téléphone.",
+          "Rapide et fiable, le train relie Lyon à Turin en quatre heures."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-045",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-004",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Stock noun triad",
+      "message": {
+        "fr": "Ce trio de mots-valeurs sonne comme un slogan ; dites ce que l’équipe fait concrètement.",
+        "en": "This trio of value words sounds like a slogan; say what the team concretely does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:innovation|excellence|performance|confiance|proximité|transparence|qualité|expertise|passion|engagement|bienveillance|agilité|créativité|simplicité|efficacité|sérénité|durabilité|sécurité),\\s{1,3}(?:innovation|excellence|performance|confiance|proximité|transparence|qualité|expertise|passion|engagement|bienveillance|agilité|créativité|simplicité|efficacité|sérénité|durabilité|sécurité),?\\s{1,3}et\\s{1,3}(?:innovation|excellence|performance|confiance|proximité|transparence|qualité|expertise|passion|engagement|bienveillance|agilité|créativité|simplicité|efficacité|sérénité|durabilité|sécurité)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nos valeurs : innovation, excellence et proximité.",
+          "Trois piliers guident nos équipes : qualité, expertise et passion."
+        ],
+        "negative": [
+          "La sécurité du chantier dépend du port du casque.",
+          "Le prix, la taille et le poids figurent sur l’étiquette."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-046",
+      "status": "candidate",
+      "family": "structure",
+      "concept": "GW-CON-004",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Rule-of-three list (structural)",
+      "message": {
+        "fr": "Les énumérations par trois se répètent ; vérifiez que le contenu compte réellement trois éléments.",
+        "en": "Lists of three keep recurring; check that the content really has three items."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "rule-of-three-list",
+        "params": {
+          "minOccurrences": 3,
+          "windowSentences": 12
+        }
+      },
+      "examples": {
+        "positive": [
+          "C’est simple, rapide et clair. C’est beau, utile et sûr. C’est neuf, sobre et fiable.",
+          "Nous écoutons, conseillons et livrons. Nos clients sont ravis, fidèles et nombreux. Nos prix restent bas, stables et clairs."
+        ],
+        "negative": [
+          "Le colis part demain. Il arrivera jeudi.",
+          "Prenez le pain, le beurre et le sel."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-047",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Fragment question answered at once",
+      "message": {
+        "fr": "La fausse question suivie de sa réponse crée un suspense artificiel ; écrivez la phrase entière.",
+        "en": "The fake question followed by its answer creates artificial suspense; write the full sentence."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=(?:^|[.!?:\\n])\\s{0,3})(?:le|la|les|son|sa|leur|notre|votre|mon|ma)\\s{1,3}(?:résultat|secret|réponse|clé|solution|objectif|but|raison|astuce|problème|conséquence|verdict|bonne\\s{1,3}nouvelle|mauvaise\\s{1,3}nouvelle|différence|recette|bilan)\\s{0,3}\\?\\s{1,3}[\\p{Lu}\\p{N}]",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Le résultat ? Une facture divisée par deux.",
+          "Le secret ? Une cuisson lente à basse température.",
+          "La bonne nouvelle ? Tout est remboursé."
+        ],
+        "negative": [
+          "Quel est le résultat ? Nous l’attendons encore.",
+          "Et si le paiement échoue ? Le panier reste enregistré."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-048",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Why is it important transition",
+      "message": {
+        "fr": "Cette question de transition annonce une justification ; donnez-la directement.",
+        "en": "This transition question announces a justification; give it directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])pourquoi\\s{1,3}(?:est-ce|c['’]est|cela\\s{1,3}est|ceci\\s{1,3}est|est-il|est-elle)\\s{1,3}(?:si\\s{1,3}|aussi\\s{1,3}|vraiment\\s{1,3}|tellement\\s{1,3})?(?:important|crucial|essentiel|primordial|indispensable|capital)e?\\s{0,3}\\?",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Pourquoi est-ce si important ? Parce que les données sont sensibles.",
+          "Pourquoi c’est crucial ? Les délais sont serrés."
+        ],
+        "negative": [
+          "Pourquoi le train est-il en retard ? Une panne de signalisation.",
+          "C’est important : signez avant midi."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-049",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "What does this mean in practice",
+      "message": {
+        "fr": "Cette question relais reporte l’explication ; écrivez l’explication.",
+        "en": "This relay question postpones the explanation; write the explanation."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:qu['’]est-ce\\s{1,3}que\\s{1,3}(?:cela|ça|ceci)\\s{1,3}(?:signifie|veut\\s{1,3}dire|change)|concrètement,\\s{1,3}qu['’]est-ce\\s{1,3}que\\s{1,3}(?:cela|ça)\\s{1,3}(?:signifie|change)|que\\s{1,3}(?:faut-il|retenir)\\s{1,3}en\\s{1,3}retenir)(?:\\s{1,3}concrètement|\\s{1,3}pour\\s{1,3}vous|\\s{1,3}pour\\s{1,3}toi|\\s{1,3}pour\\s{1,3}votre\\s{1,3}entreprise)?\\s{0,3}\\?",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Qu’est-ce que cela signifie concrètement ? Vos factures baissent.",
+          "Qu’est-ce que ça change pour vous ? Rien avant 2026."
+        ],
+        "negative": [
+          "Ce que cela signifie : le contrat prend fin le 30 juin.",
+          "Le mot reste inconnu ; personne ne sait ce que ça veut dire."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-050",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-007",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "That is where X comes in",
+      "message": {
+        "fr": "« C’est là qu’intervient » met en scène l’arrivée du produit ; présentez ce qu’il fait.",
+        "en": "“That is where X comes in” stages the product’s entrance; present what it does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])c['’]est\\s{1,3}(?:là|ici|alors)\\s{1,3}qu['’](?:intervient|interviennent|entre\\s{1,3}en\\s{1,3}(?:jeu|scène)|entrent\\s{1,3}en\\s{1,3}(?:jeu|scène))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "C’est là qu’intervient notre outil de planification.",
+          "C’est ici qu’entre en jeu la domotique."
+        ],
+        "negative": [
+          "C’est là que nous avons garé la voiture.",
+          "Le pompier intervient en moins de dix minutes."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-051",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Without further ado",
+      "message": {
+        "fr": "Cette formule annonce qu’on va commencer ; commencez.",
+        "en": "This phrase announces that we are about to begin; begin."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])sans\\s{1,3}(?:plus|davantage)\\s{1,3}(?:attendre|tarder|de\\s{1,3}(?:détours|préambule|cérémonie))(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Sans plus attendre, voici notre sélection.",
+          "Sans plus tarder, passons aux résultats."
+        ],
+        "negative": [
+          "Sans attendre la réponse, il est parti.",
+          "Plus personne n’attend le bus à cette heure."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-052",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Ready to dive in / discover",
+      "message": {
+        "fr": "La question d’enthousiasme suppose l’envie du lecteur ; supprimez-la.",
+        "en": "The enthusiasm question assumes the reader’s eagerness; remove it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:prêts?|prêtes?)\\s{1,3}(?:à|pour)\\s{1,3}(?:découvrir|plonger|passer\\s{1,3}à\\s{1,3}l['’]action|vous\\s{1,3}lancer|te\\s{1,3}lancer|relever\\s{1,3}le\\s{1,3}défi|franchir\\s{1,3}le\\s{1,3}pas|booster)[^.?!\\n]{0,60}\\?",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Prêt à découvrir nos nouvelles recettes ?", "Prêts à passer à l’action ?"],
+        "negative": [
+          "Les dossiers sont prêts à être envoyés.",
+          "Êtes-vous prêt pour le rendez-vous de 9 h ?"
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-053",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "info",
+      "action": "suggest",
+      "title": "What more could you ask",
+      "message": {
+        "fr": "Cette question rhétorique clôt un argumentaire publicitaire ; laissez les faits conclure.",
+        "en": "This rhetorical question closes a sales pitch; let the facts conclude."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:(?:que\\s{1,3}demander\\s{1,3}de\\s{1,3}plus|que\\s{1,3}rêver\\s{1,3}de\\s{1,3}mieux|qui\\s{1,3}dit\\s{1,3}mieux)\\s{0,3}\\?|quoi\\s{1,3}de\\s{1,3}mieux\\s{1,3}qu(?:['’]|e\\s{1,3})[^.?!\\n]{1,60}\\?)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Un jardin, une piscine, le calme : que demander de plus ?",
+          "Quoi de mieux qu’un café au soleil ?"
+        ],
+        "negative": [
+          "Il faudra demander plus de chaises à la mairie.",
+          "Le temps est mieux qu’hier."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-054",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "info",
+      "action": "suggest",
+      "title": "The good news is that",
+      "message": {
+        "fr": "« La bonne nouvelle, c’est que » met une étiquette sur une information ; donnez-la sans emballage.",
+        "en": "“The good news is that” labels a piece of information; give it unwrapped."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])la\\s{1,3}(?:bonne|mauvaise)\\s{1,3}nouvelle,?\\s{1,3}c['’]est\\s{1,3}(?:que|qu['’])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La bonne nouvelle, c’est que la réparation est gratuite.",
+          "La mauvaise nouvelle, c'est qu’il faut tout refaire."
+        ],
+        "negative": [
+          "Nous avons reçu une bonne nouvelle de la banque.",
+          "La nouvelle est tombée lundi."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-055",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "info",
+      "action": "suggest",
+      "title": "The answer is simple",
+      "message": {
+        "fr": "Annoncer que la réponse est simple ne la rend pas plus claire ; donnez-la.",
+        "en": "Announcing that the answer is simple does not make it clearer; give it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])la\\s{1,3}(?:réponse|solution|raison|explication)\\s{1,3}est\\s{1,3}(?:simple|évidente|toute\\s{1,3}trouvée|limpide)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La réponse est simple : il faut isoler le toit.",
+          "La solution est toute trouvée."
+        ],
+        "negative": [
+          "La réponse est arrivée par courrier.",
+          "La solution simple consiste à changer le joint."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-056",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Did you know teaser",
+      "message": {
+        "fr": "L’accroche « Le saviez-vous » s’adresse au lecteur comme à un élève ; énoncez le fait.",
+        "en": "The “did you know” hook addresses the reader like a pupil; state the fact."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])le\\s{1,3}saviez-vous\\s{0,3}\\?",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Le saviez-vous ? Le miel ne périme pas.",
+          "Le saviez-vous? Les pandas dorment douze heures."
+        ],
+        "negative": ["Vous le saviez déjà, je suppose.", "Il savait que le musée fermait tôt."]
+      },
+      "notes": "Accepted as a labelled box in educational material."
+    },
+    {
+      "id": "GW-FR-057",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Plays a crucial role",
+      "message": {
+        "fr": "« Joue un rôle crucial » affirme l’importance sans dire laquelle ; décrivez l’effet.",
+        "en": "“Plays a crucial role” asserts importance without saying what it is; describe the effect."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:jou(?:e|ent|ait|aient|era|eront|é|er))\\s{1,3}(?:un|des)\\s{1,3}rôles?\\s{1,3}(?:crucial|cruciaux|essentiel|essentiels|clé|clés|central|centraux|majeur|majeurs|déterminant|déterminants|primordial|primordiaux|fondamental|fondamentaux|prépondérant|capital|vital|vitaux|incontournable)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Les abeilles jouent un rôle crucial dans la pollinisation.",
+          "Le numérique joue un rôle clé dans notre stratégie."
+        ],
+        "negative": [
+          "Les abeilles transportent le pollen d’une fleur à l’autre.",
+          "Elle joue le rôle de Phèdre au théâtre de la Ville."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-058",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Of capital importance",
+      "message": {
+        "fr": "L’importance proclamée remplace la raison ; dites ce qui en dépend.",
+        "en": "Proclaimed importance replaces the reason; say what depends on it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:revêt(?:ent)?|revêtait|est\\s{1,3}d['’]|sont\\s{1,3}d['’]|d['’])\\s{0,3}(?:une\\s{1,3})?importance\\s{1,3}(?:capitale|cruciale|primordiale|majeure|fondamentale|vitale|considérable)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ce choix revêt une importance capitale pour l’entreprise.",
+          "Un sommeil de qualité est d’une importance cruciale."
+        ],
+        "negative": [
+          "L’importance du choix dépend du budget disponible.",
+          "Nous mesurons l’importance de la fuite avant d’agir."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-059",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "True revolution / game changer",
+      "message": {
+        "fr": "Le mot « révolution » appliqué à un produit est une promesse ; donnez le changement mesurable.",
+        "en": "“Revolution” applied to a product is a promise; give the measurable change."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:une?\\s{1,3}(?:véritable|vraie|petite)\\s{1,3}révolution|change(?:r|ra|nt)?\\s{1,3}la\\s{1,3}donne|un\\s{1,3}(?:véritable\\s{1,3}|vrai\\s{1,3})?game[-\\s{1,3}]changer|(?:rebat|rebattre|rebattent)\\s{1,3}les\\s{1,3}cartes|un\\s{1,3}tournant\\s{1,3}décisif)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Cette crème est une véritable révolution pour les peaux sèches.",
+          "Le nouveau moteur change la donne."
+        ],
+        "negative": [
+          "La Révolution française commence en 1789.",
+          "Le moteur tourne à 3 000 tours par minute."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-060",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Unleash full potential",
+      "message": {
+        "fr": "« Libérer tout son potentiel » ne dit pas quel résultat obtenir ; nommez-le.",
+        "en": "“Unleash its full potential” does not say what result to get; name it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:libér|exploit|révél|déploy|atteind|exprim|réalis|débloqu|maximis)(?:er|ez|ons|e|es|ent|re|ant|é|ée)\\s{1,3}(?:tout\\s{1,3}|pleinement\\s{1,3}|enfin\\s{1,3})?(?:son|votre|ton|leur|notre|le|tout\\s{1,3}le|tout\\s{1,3}son|tout\\s{1,3}votre|tout\\s{1,3}leur)\\s{1,3}(?:plein\\s{1,3})?potentiel(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Cet outil vous aide à libérer tout votre potentiel.",
+          "Exploitez pleinement le potentiel de vos données."
+        ],
+        "negative": [
+          "Le potentiel du gisement est estimé à 2 millions de tonnes.",
+          "Ce terrain a du potentiel, mais il est inondable."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-061",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Navigate the complexity",
+      "message": {
+        "fr": "La métaphore de la navigation dans la complexité reste vague ; dites quelle difficulté est résolue.",
+        "en": "The metaphor of navigating complexity stays vague; say which difficulty is solved."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:naviguer|naviguez|navigue|naviguons|navigant)\\s{1,3}(?:dans|à\\s{1,3}travers|parmi|au\\s{1,3}sein\\s{1,3}de|au\\s{1,3}cœur\\s{1,3}de|avec\\s{1,3}aisance\\s{1,3}dans)\\s{1,3}(?:la\\s{1,3}complexité|les\\s{1,3}méandres|ce\\s{1,3}paysage|le\\s{1,3}paysage|cet\\s{1,3}océan|les\\s{1,3}eaux|un\\s{1,3}environnement|un\\s{1,3}monde|les\\s{1,3}défis)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nous vous aidons à naviguer dans la complexité réglementaire.",
+          "Naviguez avec aisance dans les méandres administratifs."
+        ],
+        "negative": [
+          "Nous avons navigué dans la baie jusqu’au soir.",
+          "La complexité du dossier tient aux trois propriétaires."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-062",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "The X landscape",
+      "message": {
+        "fr": "« Le paysage numérique » est une image creuse ; nommez le marché, l’outil ou le secteur.",
+        "en": "“The digital landscape” is a hollow image; name the market, tool or sector."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:le|du|au|dans\\s{1,3}le|ce)\\s{1,3}paysage\\s{1,3}(?:numérique|digital|technologique|actuel|concurrentiel|médiatique|économique|professionnel|éducatif|culturel)\\s{1,3}",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Dans le paysage numérique actuel, la visibilité est un défi.",
+          "Le paysage concurrentiel évolue vite."
+        ],
+        "negative": [
+          "Le paysage de la vallée change avec la neige.",
+          "Il peint un paysage marin chaque été."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-063",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Holistic approach / synergy",
+      "message": {
+        "fr": "Ce vocabulaire de séminaire ne décrit aucune pratique ; dites ce qui est fait concrètement.",
+        "en": "This seminar vocabulary describes no practice; say what is actually done."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["holistique", "synergie", "synergique", "écosystème vertueux", "cercle vertueux"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "holistiques",
+          "synergies",
+          "synergiques",
+          "écosystèmes vertueux",
+          "cercles vertueux"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "Nous proposons une approche holistique du bien-être.",
+          "Ces deux équipes créent une vraie synergie."
+        ],
+        "negative": [
+          "Les deux équipes partagent désormais le même bureau et le même budget.",
+          "Le soin du dos combine kinésithérapie et exercices."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-064",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Must-have / unavoidable player",
+      "message": {
+        "fr": "« Incontournable » proclame un statut ; montrez la preuve qui le justifie.",
+        "en": "“Incontournable” proclaims a status; show the evidence that justifies it."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "incontournable",
+          "incontournables",
+          "acteur incontournable",
+          "acteur majeur",
+          "référence incontournable"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": ["acteurs incontournables", "acteurs majeurs", "références incontournables"]
+      },
+      "examples": {
+        "positive": [
+          "Ce salon est devenu un rendez-vous incontournable.",
+          "Les dix incontournables de votre valise."
+        ],
+        "negative": [
+          "Ce salon accueille 40 000 visiteurs chaque année.",
+          "La route est contournable par le nord."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-065",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "minor",
+      "action": "verify",
+      "title": "Unmatched / unprecedented claim",
+      "message": {
+        "fr": "Cette affirmation absolue demande une preuve ; vérifiez-la ou nuancez-la.",
+        "en": "This absolute claim needs evidence; verify it or qualify it."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "inégalé",
+          "sans égal",
+          "sans pareil",
+          "hors pair",
+          "inégalable",
+          "imbattable",
+          "unique en son genre",
+          "sans précédent"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "inégalée",
+          "inégalés",
+          "inégalées",
+          "sans égale",
+          "sans pareille",
+          "inégalables",
+          "imbattables",
+          "uniques en leur genre"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "Profitez d’un confort inégalé.",
+          "Une qualité hors pair à un prix imbattable."
+        ],
+        "negative": ["Le prix a baissé de 15 % depuis mars.", "Les deux côtés sont égaux."]
+      },
+      "notes": "“sans précédent” is often legitimate in news; kept because the action is verify, not suggest."
+    },
+    {
+      "id": "GW-FR-066",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Cornerstone / spearhead metaphor",
+      "message": {
+        "fr": "Cette métaphore de prestige remplace la fonction réelle ; dites ce que l’élément fait.",
+        "en": "This prestige metaphor replaces the real function; say what the element does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:la\\s{1,3}|une\\s{1,3}|véritable\\s{1,3})?(?:pierre\\s{1,3}angulaire|clé\\s{1,3}de\\s{1,3}voûte|pierre\\s{1,3}d['’]achoppement|fer\\s{1,3}de\\s{1,3}lance|pilier\\s{1,3}central|colonne\\s{1,3}vertébrale)\\s{1,3}(?:de|du|des|d['’])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La confiance est la pierre angulaire de notre relation.",
+          "Ce service est le fer de lance de notre offre."
+        ],
+        "negative": [
+          "La pierre de l’angle nord est fissurée.",
+          "Le kiné a examiné sa colonne lombaire."
+        ]
+      },
+      "notes": "Literal architecture or anatomy uses with “de” would match; kept active because such texts rarely reach a style audit, revisit with corpus data."
+    },
+    {
+      "id": "GW-FR-067",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Rich tapestry / mosaic",
+      "message": {
+        "fr": "La « riche tapisserie » est une image décorative ; décrivez les éléments eux-mêmes.",
+        "en": "The “rich tapestry” is a decorative image; describe the elements themselves."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:une\\s{1,3}|la\\s{1,3})?(?:riche\\s{1,3}|véritable\\s{1,3})?(?:tapisserie|mosaïque|palette|symphonie|explosion|kaléidoscope)\\s{1,3}(?:riche\\s{1,3}|vibrante\\s{1,3}|colorée\\s{1,3}|infinie\\s{1,3})?(?:de|d['’])\\s{0,3}(?:saveurs|couleurs|cultures|traditions|influences|émotions|senteurs|sensations|textures|nuances|possibilités)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Une véritable explosion de saveurs en bouche.",
+          "Le quartier offre une riche mosaïque de cultures."
+        ],
+        "negative": [
+          "La mosaïque romaine de la villa compte 12 panneaux.",
+          "Le menu propose trois plats et deux desserts."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-068",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Nestled in the heart of",
+      "message": {
+        "fr": "« Niché au cœur de » est une formule d’annonce touristique ; donnez la position réelle.",
+        "en": "“Nestled in the heart of” is a tourist-brochure formula; give the real location."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:niché|nichée|nichés|nichées|lové|lovée|blotti|blottie)\\s{1,3}(?:au\\s{1,3}cœur|au\\s{1,3}creux|au\\s{1,3}pied|au\\s{1,3}sein|entre|dans\\s{1,3}un\\s{1,3}écrin)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Niché au cœur de la Provence, le gîte accueille six personnes.",
+          "Une maison lovée au creux de la vallée."
+        ],
+        "negative": [
+          "Le gîte est à 3 km de Gordes, sur la route d’Apt.",
+          "L’oiseau a niché sous le toit."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-069",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Between tradition and modernity",
+      "message": {
+        "fr": "L’alliance de la tradition et de la modernité est une formule de plaquette ; dites ce qui est ancien et ce qui est neuf.",
+        "en": "The tradition-meets-modernity line is a brochure formula; say what is old and what is new."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:entre|alliant|allie|alliance\\s{1,3}de\\s{1,3}la|mariage\\s{1,3}de\\s{1,3}la|mêlant|conjuguant)\\s{1,3}tradition\\s{1,3}et\\s{1,3}modernité(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Une cuisine entre tradition et modernité.",
+          "Un hôtel alliant tradition et modernité."
+        ],
+        "negative": [
+          "La recette suit la tradition lyonnaise, avec un four moderne.",
+          "La modernité du bâtiment a divisé le conseil municipal."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-070",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "A true asset",
+      "message": {
+        "fr": "« Un véritable atout » qualifie sans expliquer ; dites l’avantage précis.",
+        "en": "“A true asset” qualifies without explaining; say the precise advantage."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:un|des)\\s{1,3}(?:véritables?|vrais?|réels?)\\s{1,3}atouts?(?![\\p{L}\\p{N}])|(?<![\\p{L}\\p{N}])(?:un|des)\\s{1,3}atouts?\\s{1,3}(?:majeurs?|indéniables?|précieux|incontestables?|considérables?|de\\s{1,3}taille)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Sa polyvalence est un véritable atout.",
+          "La terrasse est un atout majeur de l’appartement."
+        ],
+        "negative": [
+          "La terrasse de 20 m² donne plein sud.",
+          "Il a joué tous ses atouts au dernier tour."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-071",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Positions itself as",
+      "message": {
+        "fr": "« Se positionne comme » reprend un discours de marque ; dites ce que l’entreprise vend et à qui.",
+        "en": "“Positions itself as” repeats brand talk; say what the company sells and to whom."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:se\\s{1,3}positionne|se\\s{1,3}positionnent|s['’]impose|s['’]imposent|s['’]affirme|s['’]affirment)\\s{1,3}(?:comme|en\\s{1,3}tant\\s{1,3}que)\\s{1,3}(?:un|une|le|la|l['’])\\s{0,3}(?:acteur|actrice|leader|référence|incontournable|pionnier|pionnière|solution|partenaire|expert|spécialiste|champion)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "L’entreprise se positionne comme un acteur majeur du recyclage.",
+          "La marque s’impose comme la référence du secteur."
+        ],
+        "negative": [
+          "L’entreprise recycle 12 000 tonnes de verre par an.",
+          "Le joueur se positionne au centre du terrain."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-072",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Ultimate guide",
+      "message": {
+        "fr": "Le « guide ultime » promet l’exhaustivité ; décrivez ce que le guide couvre.",
+        "en": "The “ultimate guide” promises completeness; describe what the guide covers."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:le|la|votre|ton|notre)\\s{1,3}(?:guide|méthode|checklist|liste|solution)\\s{1,3}(?:ultime|définitive?|complète\\s{1,3}pour\\s{1,3}tout\\s{1,3}savoir)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Le guide ultime pour réussir son potager.",
+          "Votre checklist définitive avant le départ."
+        ],
+        "negative": [
+          "La version définitive du contrat est jointe.",
+          "Ce guide couvre les potagers de moins de 20 m²."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-073",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Marketing anglicism boost/disrupt",
+      "message": {
+        "fr": "Ce terme publicitaire anglais ne précise pas le résultat ; employez le verbe ou le chiffre exact.",
+        "en": "This English marketing term does not specify the result; use the exact verb or figure."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["booster", "disruptif", "disruptive", "next level", "game changer", "must-have"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "boostez",
+          "boostons",
+          "booste",
+          "boostent",
+          "boosté",
+          "boostée",
+          "boostés",
+          "boostées",
+          "disruptifs",
+          "disruptives",
+          "boostera"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "Boostez vos ventes en trois clics.",
+          "Une offre disruptive sur le marché du vélo."
+        ],
+        "negative": [
+          "Augmentez vos ventes de 10 % en trois mois.",
+          "Le marché du vélo a progressé cette année."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-074",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Inflated adjectives (density signal)",
+      "message": {
+        "fr": "Ces adjectifs d’insistance sont ordinaires pris isolément ; leur accumulation signale un texte qui affirme plus qu’il ne montre.",
+        "en": "These emphatic adjectives are ordinary on their own; their accumulation signals text that asserts more than it shows."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "crucial",
+          "essentiel",
+          "fondamental",
+          "primordial",
+          "indispensable",
+          "incontestable",
+          "indéniable",
+          "remarquable",
+          "exceptionnel",
+          "fascinant",
+          "captivant",
+          "passionnant",
+          "puissant",
+          "robuste",
+          "dynamique",
+          "innovant",
+          "révolutionnaire",
+          "transformateur",
+          "inestimable"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "cruciale",
+          "cruciaux",
+          "cruciales",
+          "essentielle",
+          "essentiels",
+          "essentielles",
+          "fondamentale",
+          "fondamentaux",
+          "fondamentales",
+          "primordiale",
+          "primordiaux",
+          "primordiales",
+          "indispensables",
+          "incontestables",
+          "indéniables",
+          "remarquables",
+          "exceptionnelle",
+          "exceptionnels",
+          "exceptionnelles",
+          "fascinante",
+          "fascinants",
+          "fascinantes",
+          "captivante",
+          "captivants",
+          "captivantes",
+          "passionnante",
+          "passionnants",
+          "passionnantes",
+          "puissante",
+          "puissants",
+          "puissantes",
+          "robustes",
+          "dynamiques",
+          "innovante",
+          "innovants",
+          "innovantes",
+          "révolutionnaires",
+          "transformatrice",
+          "transformateurs",
+          "transformatrices",
+          "inestimables"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "Une étape cruciale pour votre projet.",
+          "Des solutions innovantes et puissantes."
+        ],
+        "negative": [
+          "Une étape de trois jours pour votre projet.",
+          "Le moteur développe 110 chevaux."
+        ]
+      },
+      "notes": "Ordinary vocabulary: never run by default. Intended for a per-1000-word density signal once a human baseline exists."
+    },
+    {
+      "id": "GW-FR-075",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-042",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Intensifier adverbs (density signal)",
+      "message": {
+        "fr": "Ces adverbes renforcent sans informer ; vérifiez qu’ils portent une nuance réelle.",
+        "en": "These adverbs intensify without informing; check that they carry a real nuance."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "véritablement",
+          "réellement",
+          "littéralement",
+          "profondément",
+          "incroyablement",
+          "extrêmement",
+          "résolument",
+          "pleinement",
+          "considérablement",
+          "indéniablement",
+          "incontestablement",
+          "fondamentalement"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": []
+      },
+      "examples": {
+        "positive": [
+          "Une expérience véritablement unique.",
+          "Nous sommes résolument tournés vers l’avenir."
+        ],
+        "negative": [
+          "Une expérience de deux heures en forêt.",
+          "Nous ouvrons une deuxième agence à Nantes."
+        ]
+      },
+      "notes": "Ordinary vocabulary, density signal only."
+    },
+    {
+      "id": "GW-FR-076",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-031",
+      "severity": "info",
+      "action": "verify",
+      "title": "Testifies to / bears witness to",
+      "message": {
+        "fr": "« Témoigne de » relie un fait à une qualité sans démonstration ; vérifiez le lien.",
+        "en": "“Témoigne de” links a fact to a quality without showing it; check the link."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:témoigne|témoignent|témoignait|souligne|soulignent|illustre|illustrent|reflète|reflètent)\\s{1,3}(?:de\\s{1,3}|d['’])?(?:son|sa|ses|leur|leurs|notre|nos|votre|vos|l['’]|la|le|un|une)\\s{0,3}(?:engagement|volonté|savoir-faire|excellence|attachement|dynamisme|ambition|vitalité|richesse|capacité)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ce prix témoigne de notre engagement envers la qualité.",
+          "Ce projet illustre notre volonté d’innover."
+        ],
+        "negative": [
+          "Trois témoins ont vu la voiture.",
+          "Le graphique illustre la baisse des ventes en mars."
+        ]
+      },
+      "notes": "Frequent in corporate communication written by people."
+    },
+    {
+      "id": "GW-FR-077",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-005",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Stacked hedge",
+      "message": {
+        "fr": "Deux précautions s’empilent pour la même incertitude ; une seule suffit.",
+        "en": "Two hedges are stacked for the same uncertainty; one is enough."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:pourrait|pourraient|peut|peuvent|pourrait\\s{1,3}bien|pourrait\\s{1,3}éventuellement|se\\s{1,3}pourrait|il\\s{1,3}est\\s{1,3}possible\\s{1,3}que)\\s{1,3}(?:potentiellement|éventuellement|possiblement|peut-être|probablement)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Cette mise à jour pourrait potentiellement ralentir le système.",
+          "Le colis peut éventuellement arriver lundi."
+        ],
+        "negative": [
+          "Cette mise à jour pourrait ralentir les anciens ordinateurs.",
+          "Le colis arrivera peut-être lundi."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-078",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-042",
+      "severity": "info",
+      "action": "verify",
+      "title": "Undeniable / no doubt",
+      "message": {
+        "fr": "L’évidence proclamée doit être étayée ; ajoutez la preuve ou retirez l’affirmation.",
+        "en": "Proclaimed certainty needs support; add the evidence or remove the claim."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:il\\s{1,3}est\\s{1,3}(?:indéniable|incontestable|indiscutable|évident|clair)\\s{1,3}que|il\\s{1,3}ne\\s{1,3}fait\\s{1,3}(?:aucun|nul)\\s{1,3}doute\\s{1,3}que|nul\\s{1,3}doute\\s{1,3}que|sans\\s{1,3}(?:aucun|nul)\\s{1,3}doute\\s{1,3}possible)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Il est indéniable que le télétravail améliore la productivité.",
+          "Nul doute que ce modèle séduira les familles."
+        ],
+        "negative": [
+          "Il est probable que le télétravail réduise les trajets.",
+          "Il doute que le modèle plaise aux familles."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-079",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-002",
+      "severity": "info",
+      "action": "verify",
+      "title": "Studies show (unsourced)",
+      "message": {
+        "fr": "Une étude ou un expert anonyme est cité ; ajoutez la source ou retirez l’affirmation.",
+        "en": "An anonymous study or expert is invoked; add the source or remove the claim."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:de\\s{1,3}nombreuses|plusieurs|certaines|des|les)\\s{1,3}(?:études|recherches|enquêtes)\\s{1,3}(?:montrent|ont\\s{1,3}montré|démontrent|prouvent|suggèrent|indiquent|révèlent)|(?:les|des|de\\s{1,3}nombreux|certains)\\s{1,3}experts\\s{1,3}(?:s['’]accordent|estiment|affirment|recommandent)|selon\\s{1,3}(?:les|des|certains)\\s{1,3}experts(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "De nombreuses études montrent que la lecture réduit le stress.",
+          "Les experts s’accordent à dire que le marché va rebondir."
+        ],
+        "negative": [
+          "L’étude de l’Insee publiée en mars 2024 mesure une baisse de 2 %.",
+          "Trois experts du cabinet ont signé le rapport."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-080",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Journey metaphor",
+      "message": {
+        "fr": "Le « voyage » appliqué à un service ou un apprentissage est une image usée ; décrivez les étapes.",
+        "en": "The “journey” metaphor applied to a service or learning is worn; describe the steps."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:embarque[rz]?|embarquons|partez|partons|commencez|entamez|débuter)\\s{1,3}(?:pour|dans|votre|ce|un|avec\\s{1,3}nous\\s{1,3}pour)\\s{1,3}(?:un\\s{1,3}|une\\s{1,3})?(?:voyage|aventure|odyssée|périple)\\s{1,3}(?:au\\s{1,3}cœur|culinaire|sensoriel|unique|inoubliable|fascinant|extraordinaire|de\\s{1,3}transformation|vers)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Embarquez pour un voyage culinaire au cœur de l’Italie.",
+          "Partez pour une aventure inoubliable."
+        ],
+        "negative": [
+          "Le voyage Lyon-Turin dure quatre heures en train.",
+          "Nous partons pour Rome le 3 juin."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-081",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Child’s play / a must",
+      "message": {
+        "fr": "Cette formule familière promet une facilité sans la prouver ; décrivez le geste.",
+        "en": "This familiar phrase promises ease without proving it; describe the action."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:un\\s{1,3}(?:véritable\\s{1,3}|vrai\\s{1,3})?jeu\\s{1,3}d['’]enfant|en\\s{1,3}un\\s{1,3}clin\\s{1,3}d['’]œil|en\\s{1,3}quelques\\s{1,3}clics\\s{1,3}seulement|en\\s{1,3}un\\s{1,3}rien\\s{1,3}de\\s{1,3}temps|simple\\s{1,3}comme\\s{1,3}bonjour)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Le montage devient un jeu d’enfant.", "Créez votre site en un clin d’œil."],
+        "negative": [
+          "Le montage prend vingt minutes avec une clé de 10.",
+          "Les enfants jouent dans la cour."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-082",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Everything is gathered for",
+      "message": {
+        "fr": "« Tout est réuni pour » conclut une liste sans dire le résultat ; dites-le.",
+        "en": "“Tout est réuni pour” closes a list without stating the outcome; state it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])tout\\s{1,3}(?:est|était|sera)\\s{1,3}réuni\\s{1,3}(?:pour|afin\\s{1,3}de)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Soleil, plage et calme : tout est réuni pour des vacances réussies.",
+          "Tout est réuni pour passer un bon moment."
+        ],
+        "negative": [
+          "Le conseil est réuni pour voter le budget.",
+          "Tous les documents sont réunis dans le classeur bleu."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-083",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Constat sans appel",
+      "message": {
+        "fr": "L’image judiciaire dramatise un chiffre ; donnez le chiffre.",
+        "en": "The courtroom image dramatizes a figure; give the figure."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])le\\s{1,3}(?:constat|verdict|bilan)\\s{1,3}est\\s{1,3}(?:sans\\s{1,3}appel|sans\\s{1,3}équivoque|accablant|implacable)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Le constat est sans appel : les ventes chutent.",
+          "Le verdict est sans appel."
+        ],
+        "negative": [
+          "Le tribunal a rendu sa décision en mars.",
+          "Le bilan est de 12 interventions."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-084",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Stock connectors (density signal)",
+      "message": {
+        "fr": "Ces connecteurs sont corrects ; leur répétition mécanique en tête de phrase alourdit le texte.",
+        "en": "These connectors are correct; their mechanical repetition at sentence starts weighs the text down."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|[.!?]\\s{1,3}|\\n)(?:en\\s{1,3}outre|par\\s{1,3}ailleurs|de\\s{1,3}plus|de\\s{1,3}surcroît|qui\\s{1,3}plus\\s{1,3}est|d['’]autre\\s{1,3}part|en\\s{1,3}effet|ainsi|dès\\s{1,3}lors|néanmoins|toutefois|cependant),",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Les prix baissent. En outre, la qualité monte.",
+          "Le site est prêt. Par ailleurs, la boutique ouvre."
+        ],
+        "negative": [
+          "Les prix baissent et la qualité monte.",
+          "Il est venu par ailleurs que prévu."
+        ]
+      },
+      "notes": "Fine one at a time; needs the repeated-opener structure check or a density threshold."
+    },
+    {
+      "id": "GW-FR-085",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Within the framework of",
+      "message": {
+        "fr": "« Dans le cadre de » allonge la phrase ; « pour », « lors de » ou « dans » suffisent souvent.",
+        "en": "“Dans le cadre de” lengthens the sentence; “pour”, “lors de” or “dans” often suffice."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])dans\\s{1,3}le\\s{1,3}cadre\\s{1,3}(?:de|du|des|d['’])(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Dans le cadre de notre partenariat, nous offrons la livraison.",
+          "Dans le cadre du projet, une réunion aura lieu."
+        ],
+        "negative": ["Le cadre du tableau est en chêne.", "Pour ce projet, une réunion aura lieu."]
+      },
+      "notes": "Legitimate in legal and administrative prose."
+    },
+    {
+      "id": "GW-FR-086",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "In terms of",
+      "message": {
+        "fr": "« En termes de » est souvent un calque vague ; préférez « pour », « en matière de » ou un verbe.",
+        "en": "“En termes de” is often a vague calque; prefer “pour”, “en matière de” or a verb."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])en\\s{1,3}termes\\s{1,3}(?:de|d['’])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "En termes de prix, nous sommes compétitifs.",
+          "Le modèle progresse en termes d’autonomie."
+        ],
+        "negative": [
+          "En termes clairs, la réunion est annulée.",
+          "Le prix est le plus bas du marché."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-087",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Faire sens",
+      "message": {
+        "fr": "« Faire sens » est un calque de l’anglais ; écrivez « avoir du sens » ou « être logique ».",
+        "en": "“Faire sens” is calqued on English; write “avoir du sens” or “être logique”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:fai(?:t|s|re|sait|saient|ra|ront|rait|raient)|font|a\\s{1,3}fait|ont\\s{1,3}fait)\\s{1,3}(?:du\\s{1,3}|plus\\s{1,3}de\\s{1,3}|beaucoup\\s{1,3}de\\s{1,3}|vraiment\\s{1,3})?sens(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Cette décision fait sens pour l’équipe.",
+          "Ça fait du sens de regrouper les commandes."
+        ],
+        "negative": [
+          "Cette décision a du sens pour l’équipe.",
+          "Fais attention au sens de rotation."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-088",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Adresser un problème",
+      "message": {
+        "fr": "« Adresser un problème » est un calque ; on traite, règle ou aborde un problème.",
+        "en": "“Adresser un problème” is a calque; in French one “traite”, “règle” or “aborde” a problem."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])adress(?:er|e|es|ons|ez|ent|é|ée|és|ées|ait|aient|era|erons|eront|ant)\\s{1,3}(?:un|une|le|la|les|ce|cette|ces|nos|vos|leurs?|ses|des|l['’])\\s{0,3}(?:problème|enjeu|défi|besoin|risque|préoccupation|limite|vulnérabilité|faille)s?(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nous allons adresser ce problème la semaine prochaine.",
+          "La mise à jour adresse les risques identifiés."
+        ],
+        "negative": [
+          "Nous allons traiter ce problème la semaine prochaine.",
+          "Adressez vos questions et vos demandes au secrétariat."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-089",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Sur une base régulière",
+      "message": {
+        "fr": "« Sur une base quotidienne » est un calque ; écrivez « chaque jour » ou « régulièrement ».",
+        "en": "“Sur une base quotidienne” is a calque; write “chaque jour” or “régulièrement”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])sur\\s{1,3}une\\s{1,3}base\\s{1,3}(?:régulière|quotidienne|journalière|hebdomadaire|mensuelle|annuelle|volontaire|ponctuelle|continue|individuelle)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Les sauvegardes sont faites sur une base quotidienne.",
+          "Nous nous réunissons sur une base hebdomadaire."
+        ],
+        "negative": [
+          "Les sauvegardes sont faites chaque nuit.",
+          "La base de données est sauvegardée tous les jours."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-090",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Être en ligne avec",
+      "message": {
+        "fr": "« Être en ligne avec » est un calque ; écrivez « conforme à », « en accord avec » ou « cohérent avec ».",
+        "en": "“Être en ligne avec” is a calque; write “conforme à”, “en accord avec” or “cohérent avec”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:est|sont|être|était|étaient|sera|seront|reste|restent|soit|soient)\\s{1,3}(?:parfaitement\\s{1,3}|bien\\s{1,3}|totalement\\s{1,3}|pleinement\\s{1,3})?en\\s{1,3}ligne\\s{1,3}avec\\s{1,3}(?:nos|vos|les|la|le|notre|votre|leurs?|ses|ce|cette|l['’])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ce budget est en ligne avec nos objectifs.",
+          "Les résultats sont parfaitement en ligne avec les prévisions."
+        ],
+        "negative": [
+          "Le formulaire est en ligne depuis lundi.",
+          "Le budget est conforme à nos objectifs."
+        ]
+      },
+      "notes": "“Rester en ligne avec quelqu’un” (on the phone) is a legitimate use and is not matched when followed by a person noun without determiner list; known gap: “avec le client”."
+    },
+    {
+      "id": "GW-FR-091",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Office anglicisms",
+      "message": {
+        "fr": "Ce terme anglais a un équivalent français courant ; choisissez-le si le registre le demande.",
+        "en": "This English term has a common French equivalent; choose it if the register calls for it."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "deadline",
+          "feedback",
+          "best practices",
+          "use case",
+          "insights",
+          "kick-off",
+          "roadmap",
+          "workshop",
+          "brainstorming",
+          "benchmark",
+          "reporting",
+          "one-to-one",
+          "follow-up",
+          "asap",
+          "to-do list",
+          "checklist"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "deadlines",
+          "feedbacks",
+          "use cases",
+          "roadmaps",
+          "workshops",
+          "benchmarks",
+          "follow-ups",
+          "checklists"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "Merci de me faire un feedback avant la deadline.",
+          "Nous organiserons un workshop sur la roadmap."
+        ],
+        "negative": [
+          "Merci de me répondre avant la date limite.",
+          "Nous organiserons un atelier sur la feuille de route."
+        ]
+      },
+      "notes": "Many of these are accepted in corporate French; severity info, suggest only."
+    },
+    {
+      "id": "GW-FR-092",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Digital for numérique",
+      "message": {
+        "fr": "« Digital » au sens de numérique est un anglicisme ; « numérique » est le terme recommandé.",
+        "en": "“Digital” meaning numérique is an anglicism; “numérique” is the recommended term."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<!empreintes?\\s{1,3})(?<![\\p{L}\\p{N}])digit(?:al|ale|ales|aux)(?![\\p{L}\\p{N}])(?!\\s{1,3}pourpre)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nous accélérons notre transformation digitale.",
+          "Les outils digitaux facilitent le suivi."
+        ],
+        "negative": [
+          "Les empreintes digitales ont été relevées sur la vitre.",
+          "La digitale pourpre est une plante toxique."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-093",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Process for processus",
+      "message": {
+        "fr": "« Process » est un anglicisme ; « processus » ou « procédure » conviennent.",
+        "en": "“Process” is an anglicism; “processus” or “procédure” fit."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["process"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": []
+      },
+      "examples": {
+        "positive": [
+          "Le process de validation prend deux jours.",
+          "Nous revoyons tout le process."
+        ],
+        "negative": [
+          "Le processus de validation prend deux jours.",
+          "La procédure est décrite en annexe."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-094",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Impacter",
+      "message": {
+        "fr": "« Impacter » est critiqué en registre soutenu ; « toucher », « affecter » ou « avoir un effet sur » sont plus précis.",
+        "en": "“Impacter” is criticized in formal register; “toucher”, “affecter” or “avoir un effet sur” are more precise."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["impacter"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "impacte",
+          "impactent",
+          "impacté",
+          "impactée",
+          "impactés",
+          "impactées",
+          "impactera",
+          "impacteront",
+          "impactait",
+          "impactant"
+        ]
+      },
+      "examples": {
+        "positive": ["La grève impacte les livraisons.", "Les clients impactés seront remboursés."],
+        "negative": ["La grève touche les livraisons.", "Les clients concernés seront remboursés."]
+      },
+      "notes": "Widespread and listed in recent dictionaries."
+    },
+    {
+      "id": "GW-FR-095",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Opportunité for occasion",
+      "message": {
+        "fr": "« Opportunité » au sens d’occasion est un anglicisme courant ; vérifiez le sens voulu.",
+        "en": "“Opportunité” meaning chance is a common anglicism; check the intended meaning."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:une|cette|l['’]|de\\s{1,3}belles|des|une\\s{1,3}belle|une\\s{1,3}excellente|une\\s{1,3}grande)\\s{1,3}opportunités?\\s{1,3}(?:de|d['’]|pour)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "C’est une opportunité de rencontrer des clients.",
+          "Une belle opportunité pour se former."
+        ],
+        "negative": [
+          "C’est une occasion de rencontrer des clients.",
+          "Le comité a jugé de l’opportunité de la dépense."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-096",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Être en charge de",
+      "message": {
+        "fr": "« Être en charge de » est un calque ; « être chargé de » ou « s’occuper de » sont plus naturels.",
+        "en": "“Être en charge de” is a calque; “être chargé de” or “s’occuper de” are more natural."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:suis|es|est|sommes|êtes|sont|être|était|étaient|sera|seront|serait)\\s{1,3}en\\s{1,3}charge\\s{1,3}(?:(?:de|du|des)(?![\\p{L}\\p{N}])|d['’])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Marie est en charge du recrutement.", "Qui est en charge des commandes ?"],
+        "negative": [
+          "Marie est chargée du recrutement.",
+          "La batterie est en charge depuis une heure."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-097",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Définitivement for certainement",
+      "message": {
+        "fr": "« Définitivement » au sens de « vraiment » vient de l’anglais ; il signifie « pour toujours ».",
+        "en": "“Définitivement” meaning “definitely” comes from English; in French it means “for good”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:c['’]est|est|sont|serait)\\s{1,3}définitivement\\s{1,3}(?:un|une|le|la|mieux|plus|pas|meilleur|meilleure|recommandé|à)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "C’est définitivement le meilleur choix.",
+          "Ce restaurant est définitivement à essayer."
+        ],
+        "negative": [
+          "Le magasin a fermé définitivement en mai.",
+          "Il a quitté définitivement la région."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-098",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Initier un projet",
+      "message": {
+        "fr": "« Initier » au sens de lancer est un calque ; préférez « lancer », « engager » ou « amorcer ».",
+        "en": "“Initier” meaning to launch is a calque; prefer “lancer”, “engager” or “amorcer”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])initi(?:er|e|ent|é|ée|és|ées|ons|ez|era|ait)\\s{1,3}(?:un|une|le|la|les|ce|cette|des|l['’])\\s{0,3}(?:projet|démarche|processus|process|discussion|dialogue|changement|transformation|action|réflexion|collaboration|campagne)s?(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nous avons initié un projet de rénovation.",
+          "Elle initie la démarche qualité."
+        ],
+        "negative": [
+          "Nous avons lancé un projet de rénovation.",
+          "Il a initié son fils aux échecs."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-099",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Prendre place for avoir lieu",
+      "message": {
+        "fr": "« Prendre place » au sens d’avoir lieu est un calque ; écrivez « avoir lieu » ou « se tenir ».",
+        "en": "“Prendre place” meaning to take place is a calque; write “avoir lieu” or “se tenir”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:réunion|conférence|événement|évènement|rencontre|cérémonie|séance|salon|atelier|manifestation)\\s{1,3}(?:prendra|prend|a\\s{1,3}pris|prenait|prendront)\\s{1,3}place(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La réunion prendra place le 3 mars.",
+          "La cérémonie a pris place dans le parc."
+        ],
+        "negative": [
+          "La réunion aura lieu le 3 mars.",
+          "Les invités prennent place autour de la table."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-100",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Au jour d’aujourd’hui",
+      "message": {
+        "fr": "« Au jour d’aujourd’hui » double l’idée de jour ; « aujourd’hui » suffit.",
+        "en": "“Au jour d’aujourd’hui” doubles the notion of day; “aujourd’hui” is enough."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])au\\s{1,3}jour\\s{1,3}d['’]aujourd['’]hui(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Au jour d’aujourd’hui, rien n’est signé.",
+          "Les tarifs au jour d'aujourd’hui sont stables."
+        ],
+        "negative": ["Aujourd’hui, rien n’est signé.", "Au jour fixé, le notaire était absent."]
+      }
+    },
+    {
+      "id": "GW-FR-101",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Voire même",
+      "message": {
+        "fr": "« Voire » contient déjà l’idée de « même » ; gardez l’un des deux.",
+        "en": "“Voire” already means “even”; keep one of the two."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])voire\\s{1,3}même(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Le chantier prendra deux mois, voire même trois.",
+          "Il faudra voire même tout refaire."
+        ],
+        "negative": [
+          "Le chantier prendra deux mois, voire trois.",
+          "Allez voir, même rapidement, le chantier."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-102",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Comme par exemple",
+      "message": {
+        "fr": "« Comme » et « par exemple » disent la même chose ; supprimez l’un.",
+        "en": "“Comme” and “par exemple” say the same thing; drop one."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])comme\\s{1,3}par\\s{1,3}exemple(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Des fruits comme par exemple la pomme.",
+          "Certains outils, comme par exemple le marteau, restent indispensables."
+        ],
+        "negative": [
+          "Des fruits comme la pomme.",
+          "Certains outils, par exemple le marteau, restent utiles."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-103",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Puis ensuite",
+      "message": {
+        "fr": "« Puis » et « ensuite » se répètent ; un seul suffit.",
+        "en": "“Puis” and “ensuite” repeat each other; one is enough."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:puis|et\\s{1,3}puis)\\s{1,3}ensuite(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Remplissez le formulaire, puis ensuite signez-le.",
+          "Nous irons à Lyon et puis ensuite à Grenoble."
+        ],
+        "negative": ["Remplissez le formulaire, puis signez-le.", "Ensuite, signez le formulaire."]
+      }
+    },
+    {
+      "id": "GW-FR-104",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Collaborer ensemble",
+      "message": {
+        "fr": "« Collaborer » contient déjà « ensemble ».",
+        "en": "“Collaborer” already contains “together”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:collabor|coopér|coopèr|cohabit)(?:er|ons|ez|ent|é|ait|aient|eront|erons)\\s{1,3}ensemble(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nous allons collaborer ensemble sur ce dossier.",
+          "Les deux services coopèrent ensemble depuis mars."
+        ],
+        "negative": [
+          "Nous allons collaborer sur ce dossier.",
+          "Les deux services travaillent ensemble depuis mars."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-105",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Prévoir à l’avance",
+      "message": {
+        "fr": "« Prévoir » signifie déjà « à l’avance ».",
+        "en": "“Prévoir” already means “in advance”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:prévoi[rst]|prévoyons|prévoyez|prévoient|prévu|prévue|prévus|prévues|prévoyait|prévoira)\\s{1,3}(?:à\\s{1,3}l['’]avance|d['’]avance|en\\s{1,3}avance)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Il faut prévoir à l’avance le matériel.", "Tout était prévu d’avance."],
+        "negative": ["Il faut prévoir le matériel.", "Réservez à l’avance pour le samedi."]
+      }
+    },
+    {
+      "id": "GW-FR-106",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Monter en haut / descendre en bas",
+      "message": {
+        "fr": "Le verbe indique déjà la direction ; supprimez « en haut » ou « en bas ».",
+        "en": "The verb already gives the direction; drop “en haut” or “en bas”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:mont(?:er|e|ez|ons|ent|é|ée|ait)|descend(?:re|s|ez|ons|ent|u|ue|ait))\\s{1,3}(?:en\\s{1,3}haut|en\\s{1,3}bas)(?![\\p{L}\\p{N}])(?!\\s{1,3}(?:de|du|des|d['’]))",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Montez en haut, la salle est à gauche.",
+          "Il faut descendre en bas pour trouver la cave."
+        ],
+        "negative": [
+          "Montez en haut de la tour pour voir la ville.",
+          "Descendez au sous-sol pour trouver la cave."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-107",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "S’entraider mutuellement",
+      "message": {
+        "fr": "« S’entraider » est déjà réciproque.",
+        "en": "“S’entraider” is already reciprocal."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])s['’]entraid(?:er|ent|ons|ez|aient|ait)\\s{1,3}mutuellement(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Les voisins s’entraident mutuellement.", "Il faut s'entraider mutuellement."],
+        "negative": ["Les voisins s’entraident.", "Ils se soutiennent mutuellement."]
+      }
+    },
+    {
+      "id": "GW-FR-108",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Ajouter en plus",
+      "message": {
+        "fr": "« Ajouter » contient déjà « en plus ».",
+        "en": "“Ajouter” already contains “en plus”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])ajout(?:er|e|ez|ons|ent|é|ée|és|ées)\\s{1,3}en\\s{1,3}plus(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ajoutez en plus une pincée de sel.",
+          "Nous avons ajouté en plus deux chaises."
+        ],
+        "negative": ["Ajoutez une pincée de sel.", "En plus du sel, ajoutez du poivre."]
+      }
+    },
+    {
+      "id": "GW-FR-109",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Reculer en arrière",
+      "message": {
+        "fr": "« Reculer » indique déjà le mouvement en arrière.",
+        "en": "“Reculer” already means moving backwards."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])recul(?:er|e|ez|ons|ent|é|ait)\\s{1,3}en\\s{1,3}arrière(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Reculez en arrière pour laisser passer.", "Le camion a reculé en arrière."],
+        "negative": ["Reculez pour laisser passer.", "Le camion est resté en arrière."]
+      }
+    },
+    {
+      "id": "GW-FR-110",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-041",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Une première priorité / secousse sismique",
+      "message": {
+        "fr": "L’adjectif répète ce que dit déjà le nom.",
+        "en": "The adjective repeats what the noun already says."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:secousse\\s{1,3}sismique|tri\\s{1,3}sélectif\\s{1,3}sélectif|hasard\\s{1,3}imprévu|panacée\\s{1,3}universelle|faux\\s{1,3}prétexte|opposer\\s{1,3}son\\s{1,3}veto\\s{1,3}contre|bref\\s{1,3}résumé|petite\\s{1,3}maisonnette|perspectives\\s{1,3}d['’]avenir|marche\\s{1,3}à\\s{1,3}pied)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Il n’existe pas de panacée universelle.",
+          "Voici un bref résumé de la réunion."
+        ],
+        "negative": ["Il n’existe pas de remède miracle.", "Voici le résumé de la réunion."]
+      }
+    },
+    {
+      "id": "GW-FR-111",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Pallier à",
+      "message": {
+        "fr": "« Pallier » est transitif direct : on pallie un manque, pas « à » un manque.",
+        "en": "“Pallier” takes a direct object: one “pallie un manque”, not “à un manque”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])pall(?:ier|ie|ies|ions|iez|ient|ié|iée|iait|iaient|iera|ieront|iant)\\s{1,3}(?:à|aux?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nous devons pallier à ce manque de personnel.",
+          "Pour pallier au retard, nous livrerons samedi."
+        ],
+        "negative": [
+          "Nous devons pallier ce manque de personnel.",
+          "Pour remédier au retard, nous livrerons samedi."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-112",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Malgré que",
+      "message": {
+        "fr": "« Malgré que » est à éviter dans un texte soigné ; écrivez « bien que » ou « même si ».",
+        "en": "“Malgré que” is best avoided in edited prose; write “bien que” or “même si”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])malgré\\s{1,3}qu(?:e|['’])(?!\\s{0,3}(?:il|elle|ils|elles|j|on|nous|vous)\\s{1,3}en\\s{1,3}(?:ait|aient|eût|aie|ayons|ayez))",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Malgré que le train soit en retard, nous sommes arrivés.",
+          "Il est venu malgré qu’il pleuve."
+        ],
+        "negative": [
+          "Bien que le train soit en retard, nous sommes arrivés.",
+          "Il a cédé, malgré qu’il en ait."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-113",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Quelque soit",
+      "message": {
+        "fr": "On écrit « quel que soit » (ou « quelle que soit ») en deux mots, accordé.",
+        "en": "The correct form is “quel que soit” (or “quelle que soit”), two words, agreed."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])quelques?\\s{1,3}soi(?:t|ent)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Quelque soit votre choix, nous vous accompagnerons.",
+          "Quelques soient les délais, le prix reste fixe."
+        ],
+        "negative": [
+          "Quel que soit votre choix, nous vous accompagnerons.",
+          "Quelles que soient les conditions, le prix reste fixe."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-114",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Si + conditionnel",
+      "message": {
+        "fr": "Après « si » d’hypothèse, on emploie l’imparfait : « si j’avais », pas « si j’aurais ».",
+        "en": "After hypothetical “si”, use the imperfect: “si j’avais”, not “si j’aurais”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])si\\s{1,3}(?:j['’]|tu\\s{1,3}|il\\s{1,3}|elle\\s{1,3}|on\\s{1,3}|nous\\s{1,3}|vous\\s{1,3}|ils\\s{1,3}|elles\\s{1,3})(?:aurai[st]|aurions|auriez|auraient|serai[st]|serions|seriez|seraient|pourrai[st]|pourrions|pourriez|pourraient|voudrai[st]|devrai[st])(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Si j’aurais su, je serais venu.",
+          "Si nous pourrions avancer la date, ce serait idéal."
+        ],
+        "negative": ["Si nous avions su, nous serions venus.", "Si tu viens, je serai content."]
+      },
+      "notes": "Indirect questions (“je me demande si nous pourrions”) are correct and collide; needs a preceding-verb exclusion."
+    },
+    {
+      "id": "GW-FR-115",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Quand à for quant à",
+      "message": {
+        "fr": "On écrit « quant à » (à propos de) et non « quand à ».",
+        "en": "The correct form is “quant à” (as for), not “quand à”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])quand\\s{1,3}(?:à|aux?)\\s{1,3}(?:moi|toi|lui|elle|nous|vous|eux|elles|ce|cette|ces|son|sa|ses|leur|leurs|mon|ma|mes|votre|vos|notre|nos)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Quand à moi, je préfère attendre.",
+          "Quand à sa demande, elle reste sans réponse."
+        ],
+        "negative": ["Quant à moi, je préfère attendre.", "Quand on arrive, on sonne."]
+      }
+    },
+    {
+      "id": "GW-FR-116",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Rénumérer",
+      "message": {
+        "fr": "Le verbe correct est « rémunérer » (de la même famille que rémunération).",
+        "en": "The correct verb is “rémunérer”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])rénum[ée]r(?:er|é|ée|és|ées|ation|ations|e|ent)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Le stage est rénuméré 600 euros.", "La rénumération est versée le 5."],
+        "negative": ["Le stage est rémunéré 600 euros.", "La rémunération est versée le 5."]
+      }
+    },
+    {
+      "id": "GW-FR-117",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "D’ores et déjà spelling",
+      "message": {
+        "fr": "On écrit « d’ores et déjà », avec ores.",
+        "en": "The correct spelling is “d’ores et déjà”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])d['’](?:or|hors|ors|hores)\\s{1,3}et\\s{1,3}déjà(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Nous pouvons d’hors et déjà confirmer la date.",
+          "Le site est d'or et déjà ouvert."
+        ],
+        "negative": ["Nous pouvons d’ores et déjà confirmer la date.", "Le site est déjà ouvert."]
+      }
+    },
+    {
+      "id": "GW-FR-118",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Language for langage",
+      "message": {
+        "fr": "En français, on écrit « langage » ; « language » est la forme anglaise.",
+        "en": "In French the word is “langage”; “language” is the English spelling."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:le|un|du|ce|son|leur|notre|votre)\\s{1,3}language(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Le language de l’enfant évolue vite.",
+          "Ce language de programmation est récent."
+        ],
+        "negative": ["Le langage de l’enfant évolue vite.", "Il code en Python et en Rust."]
+      }
+    },
+    {
+      "id": "GW-FR-119",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "C’est à dire without hyphens",
+      "message": {
+        "fr": "« C’est-à-dire » prend deux traits d’union.",
+        "en": "“C’est-à-dire” takes two hyphens."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])c['’]est\\s{1,3}(?:à|a)\\s{1,3}dire(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Le dossier est complet, c’est à dire signé et daté.",
+          "Nous partons tôt, c'est à dire à 6 h."
+        ],
+        "negative": [
+          "Le dossier est complet, c’est-à-dire signé et daté.",
+          "C’est facile à dire, moins à faire."
+        ]
+      },
+      "notes": "“C’est à dire à voix haute” (it is to be said) is a rare legitimate reading."
+    },
+    {
+      "id": "GW-FR-120",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Au delà / vis à vis without hyphens",
+      "message": {
+        "fr": "Ces locutions prennent des traits d’union : « au-delà », « vis-à-vis », « par-delà ».",
+        "en": "These phrases take hyphens: “au-delà”, “vis-à-vis”, “par-delà”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:au\\s{1,3}delà|par\\s{1,3}delà|vis\\s{1,3}à\\s{1,3}vis|ci\\s{1,3}dessous|ci\\s{1,3}dessus|ci\\s{1,3}joint|ci\\s{1,3}jointe|ci\\s{1,3}après|là\\s{1,3}bas)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Au delà de ce seuil, la remise s’applique.",
+          "Le formulaire ci joint est à renvoyer."
+        ],
+        "negative": [
+          "Au-delà de ce seuil, la remise s’applique.",
+          "Le formulaire ci-joint est à renvoyer."
+        ]
+      },
+      "notes": "“là bas” can occur as “là, bas” only with punctuation, which the pattern does not cross."
+    },
+    {
+      "id": "GW-FR-121",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-039",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Rappeler de",
+      "message": {
+        "fr": "On se rappelle quelque chose (sans « de ») ; on se souvient de quelque chose.",
+        "en": "One “se rappelle quelque chose” (no “de”); one “se souvient de quelque chose”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:me|te|se|nous|vous)\\s{1,3}rappel(?:le|les|ons|ez|lent|ais|ait|aient|é|ée|er)\\s{1,3}(?:de|du|des|d['’])(?![\\p{L}\\p{N}])(?!\\s{1,3}(?:faire|prendre|signer|venir|passer|appeler|rendre|envoyer|vérifier))",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Je me rappelle de cette journée.", "Vous vous rappelez du code ?"],
+        "negative": ["Je me rappelle cette journée.", "Je vous rappelle de signer le bail."]
+      },
+      "notes": "Collides with “rappeler à quelqu’un de faire”; verb exclusion list is partial."
+    },
+    {
+      "id": "GW-FR-122",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-039",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Suite à",
+      "message": {
+        "fr": "« Suite à » est critiqué en registre soutenu ; « à la suite de », « après » ou « en réponse à » conviennent.",
+        "en": "“Suite à” is criticized in formal register; “à la suite de”, “après” or “en réponse à” fit."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<!la\\s{1,3})(?<!une\\s{1,3})(?<![\\p{L}\\p{N}])suite\\s{1,3}(?:à|aux?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Suite à votre appel, nous avons ouvert un dossier.",
+          "Suite aux intempéries, le marché est annulé."
+        ],
+        "negative": [
+          "À la suite de votre appel, nous avons ouvert un dossier.",
+          "Après les intempéries, le marché est annulé."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-123",
+      "status": "candidate",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "No space before high punctuation",
+      "message": {
+        "fr": "En français, ; ! ? et : sont précédés d’une espace, de préférence insécable ; ajoutez-la.",
+        "en": "In French, ; ! ? and : are preceded by a space, preferably non-breaking; add it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=[\\p{L}\\p{N})\\]»*_])(?:[;!?]{1,3}|:)(?![\\p{L}\\p{N}/\\\\=:;!?)\\]'’])",
+        "flags": "giu",
+        "maxMatchLength": 3
+      },
+      "examples": {
+        "positive": [
+          "Le magasin est-il ouvert dimanche? Oui, de 9 h à 12 h.",
+          "Attention: le parking ferme à 20 h.",
+          "Bravo! Vous avez gagné."
+        ],
+        "negative": [
+          "Le magasin est-il ouvert dimanche ? Oui, de 9 h à 12 h.",
+          "Le train part à 14:30 de la voie B, ratio 3:1."
+        ]
+      },
+      "notes": "Never flags the presence of U+00A0 or U+202F; only the absence of any space. Swiss usage omits the space before ; ! ? and should run without this rule. Demoted after the corpus measurement: the norm is right but too frequent in ordinary human French to run by default."
+    },
+    {
+      "id": "GW-FR-124",
+      "status": "candidate",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Breaking space before high punctuation",
+      "message": {
+        "fr": "Une espace ordinaire avant ; : ! ? peut laisser la ponctuation seule en début de ligne ; une espace insécable l’évite.",
+        "en": "An ordinary space before ; : ! ? can leave the mark alone at the start of a line; a non-breaking space prevents it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=[\\p{L}\\p{N})\\]»]) (?=[;:!?](?![\\p{L}\\p{N}]))",
+        "flags": "giu",
+        "maxMatchLength": 1
+      },
+      "examples": {
+        "positive": [
+          "Le magasin est-il ouvert dimanche ? Oui.",
+          "Attention : le parking ferme à 20 h."
+        ],
+        "negative": [
+          "Le magasin est-il ouvert dimanche ? Oui.",
+          "Attention : le parking ferme à 20 h."
+        ]
+      },
+      "notes": "Only for typeset output; most screen text uses ordinary spaces legitimately. Suggests adding a non-breaking space, never removing one."
+    },
+    {
+      "id": "GW-FR-125",
+      "status": "candidate",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Straight apostrophe in typeset text",
+      "message": {
+        "fr": "Dans un texte composé, l’apostrophe typographique ’ est attendue ; gardez la convention du document.",
+        "en": "In typeset text the typographic apostrophe ’ is expected; follow the document’s convention."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\p{L})'(?=\\p{L})",
+        "flags": "giu",
+        "maxMatchLength": 1
+      },
+      "examples": {
+        "positive": ["L'équipe arrive demain.", "Aujourd'hui, c'est fermé."],
+        "negative": ["L’équipe arrive demain.", "Aujourd’hui, c’est fermé."]
+      },
+      "notes": "Plain-text, code-adjacent and keyboard-typed documents use straight apostrophes legitimately; needs a mixed-usage document check before activation."
+    },
+    {
+      "id": "GW-FR-126",
+      "status": "candidate",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Missing space inside French guillemets",
+      "message": {
+        "fr": "Les guillemets français s’écrivent avec une espace insécable à l’intérieur : « ainsi ».",
+        "en": "French guillemets take a non-breaking space inside: « ainsi »."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "«(?=[\\p{L}\\p{N}])|(?<=[\\p{L}\\p{N}.!?…])»",
+        "flags": "giu",
+        "maxMatchLength": 1
+      },
+      "examples": {
+        "positive": ["Il a dit «oui» sans hésiter.", "Le panneau indique «Fermé»."],
+        "negative": ["Il a dit « oui » sans hésiter.", "Le panneau indique « Fermé »."]
+      },
+      "notes": "Guillemet spans are protected by the engine; activation depends on how the ENGINE treats delimiters at region edges."
+    },
+    {
+      "id": "GW-FR-127",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-037",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Etc followed by ellipsis",
+      "message": {
+        "fr": "« Etc. » marque déjà la suite de l’énumération ; ne le faites pas suivre de points de suspension.",
+        "en": "“Etc.” already marks the rest of a list; do not follow it with an ellipsis."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])etc(?:\\.{2,4}|…|\\.…)",
+        "flags": "giu",
+        "maxMatchLength": 8
+      },
+      "examples": {
+        "positive": [
+          "Prévoyez des pulls, des gants, etc...",
+          "Fruits, légumes, pain, etc… tout est bio."
+        ],
+        "negative": ["Prévoyez des pulls, des gants, etc.", "Fruits, légumes, pain… tout est bio."]
+      }
+    },
+    {
+      "id": "GW-FR-128",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Wrong ordinal abbreviation",
+      "message": {
+        "fr": "Les ordinaux s’abrègent en « 2e », « 3e », « 1re », « XXe » et non « 2ème » ou « 1ère ».",
+        "en": "French ordinals abbreviate as “2e”, “3e”, “1re”, “XXe”, not “2ème” or “1ère”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:\\d{1,4}(?:ème|eme|éme|ième|ieme|ère|ere)|[IVXLC]{1,6}(?:ème|ième|ère|ÈME|IÈME|ÈRE))s?(?![\\p{L}\\p{N}])",
+        "flags": "gu",
+        "maxMatchLength": 12
+      },
+      "examples": {
+        "positive": [
+          "Rendez-vous au 2ème étage.",
+          "La 1ère réunion a lieu au XIXème siècle, dans un musée."
+        ],
+        "negative": ["Rendez-vous au 2e étage.", "La 1re réunion porte sur l’art du XIXe siècle."]
+      },
+      "notes": "“2nd/2nde” are correct and not matched. Roman numerals followed by “ère” would include words like “Cère”: the lookbehind requires a non-letter before the numeral."
+    },
+    {
+      "id": "GW-FR-129",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Mr for Monsieur",
+      "message": {
+        "fr": "L’abréviation française de « Monsieur » est « M. » ; « Mr » est anglaise.",
+        "en": "The French abbreviation of “Monsieur” is “M.”; “Mr” is English."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])Mr\\.?(?= \\p{Lu})",
+        "flags": "gu",
+        "maxMatchLength": 4
+      },
+      "examples": {
+        "positive": ["Mr Dupont est attendu à 10 h.", "Nous avons reçu Mr. Martin."],
+        "negative": ["M. Dupont est attendu à 10 h.", "Le fichier MR-12 est archivé."]
+      }
+    },
+    {
+      "id": "GW-FR-130",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Period after Mme / Mlle / Dr",
+      "message": {
+        "fr": "« Mme », « Mlle » et « Dr » se terminent par la dernière lettre du mot : pas de point.",
+        "en": "“Mme”, “Mlle” and “Dr” end with the word’s last letter, so they take no period."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:Mme|Mmes|Mlle|Mlles|Dr|Pr|Me)\\.(?= \\p{Lu})",
+        "flags": "gu",
+        "maxMatchLength": 6
+      },
+      "examples": {
+        "positive": ["Mme. Leroy a signé le bail.", "Le Dr. Haddad consulte le mardi."],
+        "negative": ["Mme Leroy a signé le bail.", "Le Dr Haddad consulte le mardi."]
+      }
+    },
+    {
+      "id": "GW-FR-131",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Capitalized month after a day number",
+      "message": {
+        "fr": "En français, les noms de mois prennent une minuscule.",
+        "en": "In French, month names are lowercase."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\d{1,2}(?:er)? )(?:Janvier|Février|Fevrier|Mars|Avril|Mai|Juin|Juillet|Août|Aout|Septembre|Octobre|Novembre|Décembre|Decembre)(?![\\p{L}])",
+        "flags": "gu",
+        "maxMatchLength": 9
+      },
+      "examples": {
+        "positive": ["Livraison prévue le 3 Mars.", "La réunion du 1er Septembre est reportée."],
+        "negative": ["Livraison prévue le 3 mars.", "Le rover a atterri sur Mars en 2021."]
+      }
+    },
+    {
+      "id": "GW-FR-132",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Capitalized weekday",
+      "message": {
+        "fr": "En français, les jours de la semaine prennent une minuscule.",
+        "en": "In French, weekday names are lowercase."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=(?:le|ce|chaque|du|au|les|tous les|un|dès|jusqu'à|jusqu’à|depuis) )(?:Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche)s?(?![\\p{L}])(?! gras)",
+        "flags": "gu",
+        "maxMatchLength": 9
+      },
+      "examples": {
+        "positive": ["La boutique ferme le Lundi.", "Nous livrons chaque Vendredi."],
+        "negative": ["La boutique ferme le lundi.", "Le carnaval du Mardi gras attire la foule."]
+      }
+    },
+    {
+      "id": "GW-FR-133",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Unaccented capital A as preposition",
+      "message": {
+        "fr": "La préposition « à » garde son accent en majuscule : « À partir de ».",
+        "en": "The preposition “à” keeps its accent when capitalized: “À partir de”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])A (?=(?:partir|cause|propos|travers|moins|condition) (?:de|du|des|d['’])|peine )",
+        "flags": "gu",
+        "maxMatchLength": 2
+      },
+      "examples": {
+        "positive": [
+          "A partir de lundi, la cantine est fermée.",
+          "A cause du vent, le marché est annulé."
+        ],
+        "negative": [
+          "À partir de lundi, la cantine est fermée.",
+          "La catégorie A comprend trois modèles."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-134",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Unaccented capital E",
+      "message": {
+        "fr": "Les majuscules gardent leur accent en français : « État », « École », « Égalité ».",
+        "en": "French capitals keep their accents: “État”, “École”, “Égalité”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:Etat|Etats|Ecole|Ecoles|Etre|Egalement|Economie|Etude|Etudes|Equipe|Equipes|Evénement|Evénements|Elève|Elèves|Electricité|Energie|Etudiant|Etudiants|Etudiante|Etudiantes|Etape|Etapes)(?![\\p{L}\\p{N}])",
+        "flags": "gu",
+        "maxMatchLength": 14
+      },
+      "examples": {
+        "positive": ["Les Etats membres ont voté.", "Etape 2 : vérifiez le compteur."],
+        "negative": ["Les États membres ont voté.", "Étape 2 : vérifiez le compteur."]
+      },
+      "notes": "“Ete” could be a name; low risk in prose."
+    },
+    {
+      "id": "GW-FR-135",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Unaccented Ca for Ça",
+      "message": {
+        "fr": "« Ça » garde sa cédille en majuscule.",
+        "en": "“Ça” keeps its cedilla when capitalized."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])Ca (?=va|marche|dépend|suffit|change|reste|fait|y est|ne|n['’]|m['’]|me|vous|te|nous)",
+        "flags": "gu",
+        "maxMatchLength": 3
+      },
+      "examples": {
+        "positive": ["Ca dépend de la météo.", "Ca ne marche plus depuis hier."],
+        "negative": ["Ça dépend de la météo.", "Le symbole Ca désigne le calcium."]
+      }
+    },
+    {
+      "id": "GW-FR-136",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Percent sign without space",
+      "message": {
+        "fr": "En français, le signe % est précédé d’une espace insécable : « 12 % ».",
+        "en": "In French, % is preceded by a non-breaking space: “12 %”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\d)%",
+        "flags": "giu",
+        "maxMatchLength": 1
+      },
+      "examples": {
+        "positive": ["La remise est de 20% sur tout le rayon.", "Le taux passe à 3,5%."],
+        "negative": ["La remise est de 20 % sur tout le rayon.", "Le taux passe à 3,5 %."]
+      },
+      "notes": "Suggests adding a space; never flags an existing U+00A0 or U+202F."
+    },
+    {
+      "id": "GW-FR-137",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Euro sign before the amount",
+      "message": {
+        "fr": "En français, le symbole € suit le montant : « 10 € ».",
+        "en": "In French, the € sign follows the amount: “10 €”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "€ ?\\d",
+        "flags": "giu",
+        "maxMatchLength": 3
+      },
+      "examples": {
+        "positive": ["Le billet coûte €12.", "Un abonnement à € 9,99 par mois."],
+        "negative": ["Le billet coûte 12 €.", "Un abonnement à 9,99 € par mois."]
+      }
+    },
+    {
+      "id": "GW-FR-138",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Decimal point instead of comma",
+      "message": {
+        "fr": "En français, la virgule sert de séparateur décimal : « 3,5 kg ».",
+        "en": "In French, the comma is the decimal separator: “3,5 kg”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}.,])\\d{1,3}\\.\\d{1,3}(?=\\s?(?:%|€|\\$|millions?|milliards?|euros?|dollars?|kg|km|cm|mm|m|g|l|h|heures?|points?|fois|ans?|degrés|°C)(?![\\p{L}\\p{N}]))",
+        "flags": "giu",
+        "maxMatchLength": 10
+      },
+      "examples": {
+        "positive": ["Le colis pèse 3.5 kg.", "Le chiffre d’affaires atteint 1.2 million d’euros."],
+        "negative": [
+          "Le colis pèse 3,5 kg.",
+          "La version 3.5 corrige le bug, sortie le 12.03.2024."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-139",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "verify",
+      "title": "Comma as thousands separator",
+      "message": {
+        "fr": "En français, la virgule est décimale : « 10,000 » se lit dix ; vérifiez s’il s’agit de dix mille (10 000).",
+        "en": "In French the comma is decimal: “10,000” reads as ten; check whether ten thousand (10 000) is meant."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{N},.])[1-9]\\d{0,2}(?:,\\d{3}){1,4}(?![\\p{N},])(?=\\s?(?:€|euros?|dollars?|habitants|personnes|utilisateurs|clients|salariés|exemplaires|visiteurs|abonnés|participants|emplois|logements|km))",
+        "flags": "giu",
+        "maxMatchLength": 24
+      },
+      "examples": {
+        "positive": [
+          "La ville compte 25,000 habitants.",
+          "Nous avons vendu 1,200,000 exemplaires."
+        ],
+        "negative": ["La ville compte 25 000 habitants.", "Le taux est de 0,750 pour mille."]
+      }
+    },
+    {
+      "id": "GW-FR-140",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Period as thousands separator before a currency",
+      "message": {
+        "fr": "En français, les milliers se séparent par une espace insécable : « 10 000 € ».",
+        "en": "In French, thousands are separated by a non-breaking space: “10 000 €”."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{N},.])[1-9]\\d{0,2}(?:\\.\\d{3}){1,4}(?![\\p{N}.,])(?= ?(?:€|euros?))",
+        "flags": "giu",
+        "maxMatchLength": 24
+      },
+      "examples": {
+        "positive": ["Le devis s’élève à 12.500 €.", "Une prime de 1.000 euros."],
+        "negative": ["Le devis s’élève à 12 500 €.", "Une prime de 1 000 euros."]
+      }
+    },
+    {
+      "id": "GW-FR-141",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Hyphen used as a dash",
+      "message": {
+        "fr": "Une incise se marque par un tiret demi-cadratin (–) ou cadratin (—), pas par un trait d’union.",
+        "en": "An aside is marked with an en dash (–) or em dash (—), not a hyphen."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\p{L}) - (?=\\p{L})",
+        "flags": "giu",
+        "maxMatchLength": 3
+      },
+      "examples": {
+        "positive": [
+          "Le chantier - prévu en mai - commencera en juin.",
+          "Trois villes - Lyon, Lille et Nantes - sont concernées."
+        ],
+        "negative": [
+          "Le chantier – prévu en mai – commencera en juin.",
+          "Le trajet Paris-Lyon dure deux heures."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-142",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Unspaced em dash",
+      "message": {
+        "fr": "En français, le tiret d’incise est entouré d’espaces : « le chantier — prévu en mai — ».",
+        "en": "In French, a dash setting off an aside is surrounded by spaces."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\p{L})—(?=\\p{L})",
+        "flags": "giu",
+        "maxMatchLength": 1
+      },
+      "examples": {
+        "positive": [
+          "Le chantier—prévu en mai—commencera en juin.",
+          "Une seule exception—le dimanche."
+        ],
+        "negative": [
+          "Le chantier — prévu en mai — commencera en juin.",
+          "Le trajet Paris–Lyon dure deux heures."
+        ]
+      },
+      "notes": "Unspaced en dash between two place names marks a range or route and is accepted; only the em dash is flagged."
+    },
+    {
+      "id": "GW-FR-143",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-037",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Space before comma or period",
+      "message": {
+        "fr": "Une virgule ou un point se colle au mot qui précède.",
+        "en": "A comma or period attaches to the preceding word."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=[\\p{L}\\p{N}]) {1,3}(?=[,.](?:\\s|$))",
+        "flags": "giu",
+        "maxMatchLength": 3
+      },
+      "examples": {
+        "positive": ["Nous arrivons , puis nous repartons.", "Le dossier est complet ."],
+        "negative": ["Nous arrivons, puis nous repartons.", "Le fichier .env reste local."]
+      }
+    },
+    {
+      "id": "GW-FR-144",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Wrong c’est-à-dire abbreviation",
+      "message": {
+        "fr": "L’abréviation de « c’est-à-dire » est « c.-à-d. » ; écrivez-la ainsi ou en toutes lettres.",
+        "en": "The abbreviation of “c’est-à-dire” is “c.-à-d.”; write it that way or in full."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])(?:c\\.à\\.d\\.?|c-à-d\\.?|c-a-d\\.?|cad\\.|c\\.a\\.d\\.?)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 8
+      },
+      "examples": {
+        "positive": ["Le délai, c.à.d. dix jours, est court.", "Un mois, c-a-d trente jours."],
+        "negative": [
+          "Le délai, c.-à-d. dix jours, est court.",
+          "Un mois, c’est-à-dire trente jours."
+        ]
+      }
+    },
+    {
+      "id": "GW-FR-145",
+      "status": "candidate",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "English-style time in French prose",
+      "message": {
+        "fr": "En prose française, l’heure s’écrit « 14 h 30 » ; « 14:30 » convient aux tableaux et aux interfaces.",
+        "en": "In French prose, time is written “14 h 30”; “14:30” suits tables and interfaces."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}:])(?:[01]?\\d|2[0-3]):[0-5]\\d(?![\\p{N}:])",
+        "flags": "giu",
+        "maxMatchLength": 5
+      },
+      "examples": {
+        "positive": ["Rendez-vous à 14:30 devant la mairie.", "Le train part à 9:05."],
+        "negative": ["Rendez-vous à 14 h 30 devant la mairie.", "Le train part à 9 h 05."]
+      },
+      "notes": "Legitimate in schedules, UI strings and tables."
+    },
+    {
+      "id": "GW-FR-146",
+      "status": "candidate",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Three dots instead of ellipsis character",
+      "message": {
+        "fr": "Trois points peuvent être remplacés par le caractère … dans un texte composé ; suivez la convention du document.",
+        "en": "Three periods can be replaced by the … character in typeset text; follow the document convention."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<!\\.)\\.{3}(?!\\.)",
+        "flags": "giu",
+        "maxMatchLength": 3
+      },
+      "examples": {
+        "positive": ["Nous verrons bien...", "Il hésita... puis signa."],
+        "negative": ["Nous verrons bien…", "Il hésita… puis signa."]
+      }
+    },
+    {
+      "id": "GW-FR-147",
+      "status": "candidate",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Lowercase after colon convention",
+      "message": {
+        "fr": "Après un deux-points, le français met une minuscule sauf nom propre ou citation ; vérifiez la convention de la publication.",
+        "en": "After a colon, French uses lowercase unless a proper noun or quotation follows; check the publication convention."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\p{L}[  ]:[  ])(?:Le|La|Les|Il|Elle|Ils|Elles|Nous|Vous|Un|Une|Des|Ce|Cette|Ces|Votre|Notre)(?![\\p{L}])",
+        "flags": "gu",
+        "maxMatchLength": 6
+      },
+      "examples": {
+        "positive": ["Attention : Le parking ferme tôt.", "Rappel : Nous fermons lundi."],
+        "negative": [
+          "Attention : le parking ferme tôt.",
+          "Contact : Nadia Benali, au 01 23 45 67 89."
+        ]
+      },
+      "notes": "House styles differ for labels and headings."
+    },
+    {
+      "id": "GW-FR-148",
+      "status": "candidate",
+      "family": "structure",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Title-case heading in French",
+      "message": {
+        "fr": "En français, un titre ne prend la majuscule qu’au premier mot et aux noms propres.",
+        "en": "In French, a heading capitalizes only the first word and proper nouns."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "title-case-heading",
+        "params": {
+          "language": "fr",
+          "minWords": 3
+        }
+      },
+      "examples": {
+        "positive": [
+          "## Les Meilleures Pratiques De Sécurité\nTexte.",
+          "# Comment Choisir Son Vélo\nTexte."
+        ],
+        "negative": [
+          "## Les meilleures pratiques de sécurité\nTexte.",
+          "# Choisir son vélo à Paris\nTexte."
+        ]
+      }
+    }
+  ]
+}

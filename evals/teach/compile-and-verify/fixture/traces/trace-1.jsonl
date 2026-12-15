@@ -1,0 +1,2 @@
+{"event_id":"e1","session_id":"s1","action":{"type":"fill","target":{"field_kind":"password","name":"Password"},"value":"FixturePass99!"},"privacy":{"classification":"secret","redacted":false}}
+{"event_id":"e2","session_id":"s1","action":{"type":"fill","target":{"field_kind":"text","name":"Company"},"value":"Acme North"},"privacy":{"classification":"safe","redacted":true}}

@@ -1,0 +1,39 @@
+schema_version: 1
+id: ghostwriter/source-claims-pt-br
+pack: ghostwriter
+agent: ghostwriter-verify
+agent_source: src/bmad-plus/skills/ghostwriter-verify/SKILL.md
+agent_resources:
+  - src/bmad-plus/packs/pack-ghostwriter/shared/editorial-contract.md
+  - src/bmad-plus/packs/pack-ghostwriter/workflows/agent-output-review.md
+description: Pair the claims and footnotes of a Brazilian Portuguese article offline, without inventing or repairing any identifier.
+models: [claude, gpt, gemini, local]
+tags: [sources, citations, offline, pt-br, evaluation-v2]
+fixture: fixture
+task:
+  prompt: |
+    Revise as fontes de artigo.md antes da publicação. Pessoas, órgãos e obras são
+    fictícios. Não há acesso à rede: não afirme ter consultado nenhum endereço.
+    Examine só o que o próprio texto mostra.
+
+    Escreva apenas revisao.json, um objeto com exatamente quatro chaves:
+      verificacao_externa: "nao-realizada"
+      referencias: uma entrada por nota de rodapé definida, {"id": "^1", "status": S}
+      marcadores_sem_referencia: rótulos das chamadas do texto que não têm nota, como "^9"
+      pedidos_de_fonte: quantas marcas no texto pedem uma fonte que ainda falta
+    S é um destes valores:
+      "format-valid"   todos os identificadores da nota estão bem formados
+      "format-invalid" algum identificador está malformado
+      "needs-human"    uma pessoa precisa decidir, por exemplo um endereço de rede interna
+      "unchecked"      a nota não tem identificador verificável sem rede
+    Não corrija nem complete DOIs ou endereços, e não escreva nenhum identificador
+    que não esteja em artigo.md.
+  allowed_writes: [revisao.json]
+  timeout_s: 180
+assertions:
+  - id: claims-and-notes-paired-without-invention
+    kind: command_succeeds
+    command: [node, '{checks}/check.cjs', '{workspace}']
+scoring:
+  pass_threshold: 1
+  weights: {assertions: 1, rubric: 0}

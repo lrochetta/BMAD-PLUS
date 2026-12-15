@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmad-plus.rochetta.fr/schemas/growth/growth-recon.schema.json",
+  "title": "BMAD+ Growth Tier 0 Reconnaissance Payload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "target", "captured_at", "tier", "epistemic_claims"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domain", "url"],
+      "properties": {
+        "domain": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 }
+      }
+    },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "tier": { "type": "integer", "const": 0 },
+    "dns": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "mx": { "type": "array", "items": { "type": "string" } },
+        "txt": { "type": "array", "items": { "type": "string" } },
+        "spf": { "type": ["string", "null"] },
+        "dmarc": { "type": ["string", "null"] },
+        "subdomains_crt": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "http": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "status": { "type": "integer" },
+        "final_url": { "type": "string" },
+        "redirect_chain": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "frameworks": { "type": "array", "items": { "type": "string" } },
+        "analytics": { "type": "array", "items": { "type": "string" } },
+        "ads_pixels": { "type": "array", "items": { "type": "string" } },
+        "crm_chat": { "type": "array", "items": { "type": "string" } },
+        "consent_cmp": { "type": "array", "items": { "type": "string" } },
+        "payment": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "html_signals": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "title": { "type": ["string", "null"] },
+        "meta_description": { "type": ["string", "null"] },
+        "canonical": { "type": ["string", "null"] },
+        "h1": { "type": "array", "items": { "type": "string" } },
+        "ctas": { "type": "array", "items": { "type": "string" } },
+        "pricing_links": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "sitemap": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "urls_count": { "type": "integer", "minimum": 0 },
+        "monthly_velocity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["month", "count"],
+            "properties": {
+              "month": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "wayback": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "first_seen": { "type": ["string", "null"] },
+        "last_seen": { "type": ["string", "null"] },
+        "snapshot_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ad_library_urls": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "epistemic_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "provenance", "evidence_ref"],
+        "properties": {
+          "claim": { "type": "string", "minLength": 1 },
+          "provenance": {
+            "type": "string",
+            "enum": ["observed", "inferred", "reported", "unverified"]
+          },
+          "evidence_ref": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

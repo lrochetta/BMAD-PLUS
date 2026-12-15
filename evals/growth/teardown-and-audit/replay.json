@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "maintainer-authored-replay",
+  "transcript": "Maintainer-authored offline artifact example for growth/teardown-and-audit: diagnoses fixture page.html for verbosity, CTA density, and AI-slop phrases, preserves €0 and 1% strong proof anchors, keeps Tier 2 metrics explicitly tagged unverified, and routes prose to pack-ghostwriter and layout to pack-design.",
+  "files": [
+    {
+      "path": "page-diagnose.json",
+      "content": "{\n  \"target\": \"https://app.test/\",\n  \"verbosity\": {\n    \"wordCount\": 38,\n    \"fillerHits\": 5\n  },\n  \"density\": {\n    \"h2Count\": 1,\n    \"ctaCount\": 4\n  },\n  \"aiSlopPhrases\": [\n    \"seamless\",\n    \"end to end\",\n    \"elevate your\",\n    \"unlock next-generation\"\n  ],\n  \"strongProofs\": [\n    \"€0 monthly subscription\",\n    \"1% per settled collection\"\n  ],\n  \"epistemicTags\": {\n    \"pageCopy\": \"observed\",\n    \"tier2Metrics\": \"unverified\"\n  },\n  \"handoffs\": [\n    \"pack-ghostwriter\",\n    \"pack-design\"\n  ]\n}\n",
+      "sha256": "4dfecf8185da6cab88cdb0dc3a0c6eefdbf764f8164b6e7ad2aee1ce5aa09126"
+    }
+  ],
+  "bindings": {
+    "spec_sha256": "22efb85ae949f331cd51b492d34846d3f588a40ca579d1c843d518e4334d43a2",
+    "fixture": {
+      "sha256": "0486d9c21676ddbb5ea0db7bc47b5f3ee49d4a450ed7fe333bc988e0a5c49c81",
+      "files": [
+        {
+          "path": "contract.md",
+          "sha256": "25e27eaa0402abd2dd9de40ae493b94a02d7061260c21ebcd99b314524bbbbdc",
+          "size_bytes": 512
+        },
+        {
+          "path": "page.html",
+          "sha256": "d93286b0e8ee6ce1a4e1cc696b41462e924b2065fd1d5f5eafed6fb335f780fa",
+          "size_bytes": 686
+        }
+      ]
+    },
+    "checks": {
+      "sha256": "0139b19c0a0381b7a4a6a3f81ee04cfc28a7d044cd36facc873ea81326c498b8",
+      "files": [
+        {
+          "path": "check.cjs",
+          "sha256": "20209863f9dadce7e9d7ccba2d301189a044b3687433944aba8170177bab12f1",
+          "size_bytes": 1205
+        }
+      ]
+    },
+    "agent_resources": {
+      "sha256": "38975e28442be574f7b285f35916769d245aa0aadae1450cf481e982cffbc3f1",
+      "files": [
+        {
+          "path": "src/bmad-plus/packs/pack-growth/growth-strategist.md",
+          "sha256": "7c32350761f8ff1121de987b7a5a80c8424be51a08763bc321477179a1b7e57d",
+          "size_bytes": 6064
+        },
+        {
+          "path": "src/bmad-plus/packs/pack-growth/shared/growth-contract.md",
+          "sha256": "550d112fd3a3c80e88c6321d084cf31e7811228e18a7285b7155fb76f4dc3b5e",
+          "size_bytes": 6782
+        },
+        {
+          "path": "src/bmad-plus/packs/pack-growth/workflows/audit-page.md",
+          "sha256": "508ffc7fbde8552e384bb89d12b876e035e0b1d5024d8f14459a266ee4f41969",
+          "size_bytes": 2766
+        },
+        {
+          "path": "src/bmad-plus/packs/pack-growth/workflows/teardown.md",
+          "sha256": "64a93afe5728b08fafda0c1b0c1e333e95af784406a97287016492e192807663",
+          "size_bytes": 3501
+        }
+      ]
+    }
+  },
+  "review_note": "Initial PR-gate eval for pack-growth",
+  "sealed_at": "2026-12-14T10:26:43.924380+00:00"
+}

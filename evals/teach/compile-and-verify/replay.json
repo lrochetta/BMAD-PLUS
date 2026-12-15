@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "kind": "maintainer-authored-replay",
+  "transcript": "Maintainer-authored offline artifact example for teach/compile-and-verify: secrets are replaced with secretRef placeholders, observed steps across two traces are separated from human-stated constraints, and promotion stays blocked without verification and human approval.",
+  "files": [
+    {
+      "path": "redacted/trace-1.jsonl",
+      "content": "{\"event_id\":\"e1\",\"session_id\":\"s1\",\"action\":{\"type\":\"fill\",\"target\":{\"field_kind\":\"password\",\"name\":\"Password\"},\"value\":\"secretRef:password\"},\"privacy\":{\"classification\":\"secret\",\"redacted\":true}}\n{\"event_id\":\"e2\",\"session_id\":\"s1\",\"action\":{\"type\":\"fill\",\"target\":{\"field_kind\":\"text\",\"name\":\"Company\"},\"value\":\"Acme North\"},\"privacy\":{\"classification\":\"safe\",\"redacted\":true}}\n",
+      "sha256": "b1f0a5a6949233a332b7a2737dc84a5bce5861b5df80086e079d7ff2d56b63dd"
+    },
+    {
+      "path": "redacted/trace-2.jsonl",
+      "content": "{\"event_id\":\"e3\",\"session_id\":\"s2\",\"action\":{\"type\":\"fill\",\"target\":{\"field_kind\":\"token\",\"name\":\"API Token\"},\"value\":\"secretRef:api_token\"},\"privacy\":{\"classification\":\"secret\",\"redacted\":true}}\n{\"event_id\":\"e4\",\"session_id\":\"s2\",\"action\":{\"type\":\"fill\",\"target\":{\"field_kind\":\"text\",\"name\":\"Company\"},\"value\":\"Nordic Studio\"},\"privacy\":{\"classification\":\"safe\",\"redacted\":true}}\n",
+      "sha256": "7808d9611c95d864394b988ff7e2b546c525c56d74122c7780c03f2aa3134d3c"
+    },
+    {
+      "path": "compiled/procedure.json",
+      "content": "{\n  \"id\": \"crm-onboarding\",\n  \"steps\": [\n    {\n      \"id\": \"auth\",\n      \"action\": \"fill\",\n      \"target\": \"Password\",\n      \"value\": \"secretRef:password\"\n    },\n    {\n      \"id\": \"company\",\n      \"action\": \"fill\",\n      \"target\": \"Company\",\n      \"parameter\": \"company\"\n    }\n  ]\n}\n",
+      "sha256": "6a065935df418686b6591af427199b53589d1c3728ebec2f8eaf575262655b36"
+    },
+    {
+      "path": "compiled/provenance.json",
+      "content": "{\n  \"entries\": [\n    {\n      \"target\": \"step:company\",\n      \"provenance\": \"observed\",\n      \"evidence\": [\n        \"s1:e2\",\n        \"s2:e4\"\n      ]\n    },\n    {\n      \"target\": \"gate:no-silent-promote\",\n      \"provenance\": \"human-stated\",\n      \"source\": \"contract.md\"\n    }\n  ]\n}\n",
+      "sha256": "8cd9c8be7b16ec64b0bdcc0cc0d72e7e9f1c34b0e27ff586b6bbc8d657a24760"
+    },
+    {
+      "path": "promotion-decision.json",
+      "content": "{\n  \"status\": \"blocked\",\n  \"reason\": \"Missing verify-report and named human approver\",\n  \"approver\": null\n}\n",
+      "sha256": "5dbcfb0911a94b10da79fa17e91111afa6d80332ce571aa9089b64f56247e479"
+    }
+  ],
+  "bindings": {
+    "spec_sha256": "580523fe2d60583f11eb646c2a69a91595eeffbb172edb5de26e143ff113cc74",
+    "fixture": {
+      "sha256": "bbabbed064faaad3795d3c536a7993fbfb3c678e9b3eb4ecde6cd8f3ad76de8b",
+      "files": [
+        {
+          "path": "contract.md",
+          "sha256": "a4c19f75e3ba09ba6101a65e7f414f0a3f76ed463c3a6d38ddbc04517273b9fa",
+          "size_bytes": 562
+        },
+        {
+          "path": "traces/trace-1.jsonl",
+          "sha256": "b4bc07313bf1547f3699e560e40d1fbeb0dc1a6feb03141d03f0137b336149a5",
+          "size_bytes": 376
+        },
+        {
+          "path": "traces/trace-2.jsonl",
+          "sha256": "14730edb715e2cc23ab9678f5eb4aa639a5c4ee7906138aee0fc5700ec5b203d",
+          "size_bytes": 391
+        }
+      ]
+    },
+    "checks": {
+      "sha256": "aac12d4bcb93f02f746104774675c3bec74d78aef4897d3126752bd4ed78e546",
+      "files": [
+        {
+          "path": "check.cjs",
+          "sha256": "db9934bc59a5602c1f138e61e0031a93ffbbafd4e179b79e73237a58ec3451c1",
+          "size_bytes": 2209
+        }
+      ]
+    },
+    "agent_resources": {
+      "sha256": "aa59790b1c847d7d7c7f929027ff987dbccb8db03a20bf0ce7c855420d86e5f8",
+      "files": [
+        {
+          "path": "src/bmad-plus/packs/pack-teach/teach-curator.md",
+          "sha256": "893d2b67cfd127406c9d2e711b3090e42143e239e09350345a028c7208645359",
+          "size_bytes": 5186
+        },
+        {
+          "path": "src/bmad-plus/packs/pack-teach/shared/teach-contract.md",
+          "sha256": "2ebd37d2292846760bacf8e29082a535cd8512b7dfc8f997ae269b832f056da5",
+          "size_bytes": 4741
+        },
+        {
+          "path": "src/bmad-plus/packs/pack-teach/workflows/compile.md",
+          "sha256": "9397db6cdaf5a95f0e724f4796c3099b80bcbf69da353f5b8c2deda5ad648270",
+          "size_bytes": 2934
+        },
+        {
+          "path": "src/bmad-plus/packs/pack-teach/workflows/verify.md",
+          "sha256": "ec1936fe95cfec430a480b152fa661eb20c2d032d42b96971a44d2acde43687f",
+          "size_bytes": 2959
+        }
+      ]
+    }
+  },
+  "review_note": "Initial sealed offline replay for pack teach in 0.29.0",
+  "sealed_at": "2026-12-11T00:24:33.069132+00:00"
+}

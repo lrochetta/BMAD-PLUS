@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmad-plus.rochetta.fr/schemas/teach/provenance.schema.json",
+  "title": "BMAD+ Teach Skill Provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_id",
+    "version",
+    "created_at",
+    "demo_sessions",
+    "assertions"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "skill_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "single_demo_hypothesis": { "type": "boolean" },
+    "demo_sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["session_id", "trace_sha256", "event_count", "redacted"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "trace_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "event_count": { "type": "integer", "minimum": 1 },
+          "redacted": { "type": "boolean", "const": true }
+        }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "statement", "evidence_refs"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["human-stated", "observed", "model-hypothesis"]
+          },
+          "statement": { "type": "string", "minLength": 1 },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "approved_by": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "promotion": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["promoted", "revoked"] },
+        "approver": { "type": "string" },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "skill_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "report_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "revoked_at": { "type": ["string", "null"] },
+        "revoke_reason": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

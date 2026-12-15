@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bmad-plus/ghostwriter/source-check/1",
+  "title": "Ghostwriter offline source check",
+  "description": "Structural checks of references and citation markers, computed without any network access. A format-valid status means that an identifier is well formed. It never means that the work exists, that the address answers, or that the source supports the claim. Offsets count Unicode code points from 0, end exclusive; lines and columns count from 1. In list mode, offsets are relative to each reference text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "engineVersion",
+    "mode",
+    "status",
+    "verification",
+    "input",
+    "counts",
+    "references",
+    "markers",
+    "findings",
+    "notes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "engineVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "mode": {
+      "enum": [
+        "document",
+        "list"
+      ]
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "truncated",
+        "invalid-input"
+      ]
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "network",
+        "scope"
+      ],
+      "properties": {
+        "network": {
+          "const": false
+        },
+        "scope": {
+          "const": "format-only"
+        }
+      }
+    },
+    "input": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bytes",
+            "codePoints"
+          ],
+          "properties": {
+            "bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "codePoints": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "references"
+          ],
+          "properties": {
+            "references": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "references",
+        "referencesByStatus",
+        "markers",
+        "unresolvedMarkers",
+        "findings",
+        "bySeverity",
+        "byCode"
+      ],
+      "properties": {
+        "references": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "referencesByStatus": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unchecked",
+            "format-valid",
+            "format-invalid",
+            "needs-human"
+          ],
+          "properties": {
+            "unchecked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format-valid": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "format-invalid": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "needs-human": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "markers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unresolvedMarkers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "info",
+            "minor",
+            "major"
+          ],
+          "properties": {
+            "info": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minor": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "major": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "byCode": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/code"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/marker"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": [
+        "unchecked",
+        "format-valid",
+        "format-invalid",
+        "needs-human"
+      ]
+    },
+    "code": {
+      "enum": [
+        "isbn-checksum",
+        "isbn-length",
+        "isbn-character",
+        "isbn-prefix",
+        "doi-syntax",
+        "url-syntax",
+        "url-scheme-unsafe",
+        "url-scheme-other",
+        "url-credentials",
+        "url-local-host",
+        "url-idn",
+        "duplicate-reference",
+        "duplicate-reference-label",
+        "reference-empty",
+        "reference-not-cited",
+        "marker-without-reference",
+        "marker-range",
+        "author-date-unmatched",
+        "source-request-open"
+      ]
+    },
+    "identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value",
+        "start",
+        "end",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "doi",
+            "isbn",
+            "url"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "description": "DOI or ISBN digits as written; for a URL, a display form without credentials, query values or fragment."
+        },
+        "normalized": {
+          "type": "string",
+          "pattern": "^97[89]\\d{10}$",
+          "description": "ISBN-13 form of a valid ISBN."
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "unchecked",
+            "format-valid",
+            "format-invalid",
+            "needs-human"
+          ]
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "start",
+        "end",
+        "line",
+        "column",
+        "identifiers",
+        "citedBy",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Number as written, ^label for a footnote, or #position for an unnumbered entry."
+        },
+        "kind": {
+          "enum": [
+            "numbered",
+            "listed",
+            "footnote"
+          ]
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "citedBy": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "unchecked",
+            "format-valid",
+            "format-invalid",
+            "needs-human"
+          ]
+        },
+        "duplicateOf": {
+          "type": "string",
+          "minLength": 1
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Present only when excerpts were requested."
+        }
+      }
+    },
+    "marker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "label",
+        "start",
+        "end",
+        "line",
+        "column",
+        "targets",
+        "status"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "numeric",
+            "footnote",
+            "author-date",
+            "source-request"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "enum": [
+            "format-valid",
+            "needs-human"
+          ]
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "severity",
+        "status",
+        "action",
+        "start",
+        "end",
+        "line",
+        "column",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "minor",
+            "major"
+          ]
+        },
+        "status": {
+          "enum": [
+            "format-invalid",
+            "needs-human"
+          ]
+        },
+        "action": {
+          "enum": [
+            "report",
+            "verify"
+          ]
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "referenceId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relatedId": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

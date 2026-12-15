@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmad-plus.rochetta.fr/schemas/growth/moves-log.schema.json",
+  "title": "BMAD+ Growth Causal Moves Log & Launch Radar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "target_domain", "generated_at", "moves"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "target_domain": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "moves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "period", "category", "summary", "provenance", "evidence_refs"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "period": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": ["positioning", "pricing", "channel", "product", "seo_content", "stack", "legal_trust"]
+          },
+          "summary": { "type": "string", "minLength": 1 },
+          "causal_hypothesis": { "type": "string" },
+          "provenance": {
+            "type": "string",
+            "enum": ["observed", "inferred", "reported", "unverified"]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "launch_radar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["correlated_categories_count", "triggered", "signals"],
+      "properties": {
+        "correlated_categories_count": { "type": "integer", "minimum": 0 },
+        "triggered": { "type": "boolean" },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["category", "change", "provenance"],
+            "properties": {
+              "category": { "type": "string" },
+              "change": { "type": "string" },
+              "provenance": { "type": "string", "enum": ["observed", "inferred", "reported", "unverified"] }
+            }
+          }
+        },
+        "recommended_teach_loop": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

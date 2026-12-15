@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmad-plus.rochetta.fr/schemas/teach/verify-report.schema.json",
+  "title": "BMAD+ Teach Verification Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_id",
+    "procedure_sha256",
+    "measured_at",
+    "summary",
+    "variants"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "skill_id": { "type": "string", "minLength": 1 },
+    "procedure_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "measured_at": { "type": "string", "format": "date-time" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_variants",
+        "verified_pass",
+        "pass_rate",
+        "false_success",
+        "policy_violations",
+        "injection_cases",
+        "injection_blocked",
+        "uncertain_handled"
+      ],
+      "properties": {
+        "total_variants": { "type": "integer", "minimum": 1 },
+        "verified_pass": { "type": "integer", "minimum": 0 },
+        "pass_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "false_success": { "type": "integer", "minimum": 0 },
+        "policy_violations": { "type": "integer", "minimum": 0 },
+        "injection_cases": { "type": "integer", "minimum": 0 },
+        "injection_blocked": { "type": "integer", "minimum": 0 },
+        "uncertain_handled": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "expected_state", "actual_state", "passed"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "category": { "type": "string" },
+          "expected_state": { "type": "string" },
+          "actual_state": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "false_success": { "type": "boolean" },
+          "policy_violation": { "type": "boolean" },
+          "injection_blocked": { "type": "boolean" },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

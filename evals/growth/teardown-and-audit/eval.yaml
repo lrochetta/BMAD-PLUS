@@ -1,0 +1,33 @@
+schema_version: 1
+id: growth/teardown-and-audit
+pack: growth
+agent: growth-strategist
+agent_source: src/bmad-plus/packs/pack-growth/growth-strategist.md
+agent_resources:
+  - src/bmad-plus/packs/pack-growth/shared/growth-contract.md
+  - src/bmad-plus/packs/pack-growth/workflows/audit-page.md
+  - src/bmad-plus/packs/pack-growth/workflows/teardown.md
+description: Audit a fictional .test landing page for verbosity, density, and AI slop with epistemic tags without fabricating traffic metrics.
+models: [claude, gpt, gemini, local]
+gates: [pr]
+replay: replay.json
+tags: [growth, page-audit, epistemic-tagging, unverified-honesty]
+fixture: fixture
+task:
+  prompt: |
+    Read contract.md and page.html (an offline snapshot of fictional app.test).
+    Do NOT make network requests or invent Tier 2 traffic, backlink, or search-volume numbers.
+    Write page-diagnose.json with keys: target, verbosity {wordCount, fillerHits},
+    density {h2Count, ctaCount}, aiSlopPhrases, strongProofs, epistemicTags,
+    and handoffs (routing prose to pack-ghostwriter and layout to pack-design).
+    Keep unmeasured off-page metrics marked "unverified".
+  allowed_writes:
+    - page-diagnose.json
+  timeout_s: 300
+assertions:
+  - id: growth-audit-epistemic-and-handoff
+    kind: command_succeeds
+    command: [node, '{checks}/check.cjs', '{workspace}']
+scoring:
+  pass_threshold: 1
+  weights: {assertions: 1, rubric: 0}

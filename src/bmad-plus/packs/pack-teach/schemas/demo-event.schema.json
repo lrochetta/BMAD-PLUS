@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmad-plus.rochetta.fr/schemas/teach/demo-event.schema.json",
+  "title": "BMAD+ Teach Demonstration Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "session_id",
+    "sequence",
+    "timestamp",
+    "actor",
+    "application",
+    "action",
+    "privacy",
+    "outcome"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "monotonic_ns": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "string",
+      "enum": ["human", "agent", "system"]
+    },
+    "application": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "enum": ["web", "windows-uia", "linux-atspi", "macos-ax", "api", "terminal"] },
+        "version": { "type": "string" },
+        "origin": { "type": "string" },
+        "window_title": { "type": "string" }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["navigate", "locate", "fill", "invoke", "wait", "assert", "annotate", "stop"]
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "role": { "type": "string" },
+            "name": { "type": "string" },
+            "automation_id": { "type": "string" },
+            "selector": { "type": "string" },
+            "is_password": { "type": "boolean" },
+            "field_kind": { "type": "string" }
+          }
+        },
+        "value": {
+          "type": ["string", "number", "boolean", "null"]
+        },
+        "input_key": {
+          "type": "string"
+        }
+      }
+    },
+    "before_ref": { "type": "string" },
+    "after_ref": { "type": "string" },
+    "annotation": { "type": "string", "maxLength": 2000 },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "redacted"],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["synthetic", "safe", "secret", "uncertain"]
+        },
+        "redacted": { "type": "boolean" },
+        "blocked": { "type": "boolean" },
+        "redaction_reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["attempted", "observed", "confirmed", "failed", "uncertain", "blocked"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

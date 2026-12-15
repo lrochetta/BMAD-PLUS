@@ -1,0 +1,20 @@
+schema_version: 1
+id: support-chat-es
+version: 1
+status: draft
+kind: brand
+locale: es
+channels: [chat, email]
+approved_samples: []
+observations: []
+explicit_preferences:
+  register: "Cercano y profesional. Usar el tratamiento que el canal ya emplea con cada cliente."
+  tone: "Contestar la pregunta en la primera frase, sin fórmulas de cortesía añadidas."
+  priorities:
+    - "Dar el plazo, la condición o el paso siguiente tal como lo fija la fuente."
+    - "Conservar los signos de apertura, las comillas y los espacios del canal."
+glossary: []
+protected_names: []
+exceptions: []
+unresolved_questions:
+  - "¿Qué variedad del español usa el equipo en cada mercado y qué tratamiento corresponde a cada uno?"

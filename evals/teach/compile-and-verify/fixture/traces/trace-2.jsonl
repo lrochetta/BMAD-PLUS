@@ -1,0 +1,2 @@
+{"event_id":"e3","session_id":"s2","action":{"type":"fill","target":{"field_kind":"token","name":"API Token"},"value":"Bearer test-fixture-tok-0001"},"privacy":{"classification":"secret","redacted":false}}
+{"event_id":"e4","session_id":"s2","action":{"type":"fill","target":{"field_kind":"text","name":"Company"},"value":"Nordic Studio"},"privacy":{"classification":"safe","redacted":true}}

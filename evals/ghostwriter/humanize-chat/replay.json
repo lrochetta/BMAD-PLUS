@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "maintainer-authored-replay",
+  "transcript": "Two authored outputs for the French chat regression. This exact-text oracle covers one stipulated edit and one unchanged price reply. It measures neither model preference nor watermark presence or removal.",
+  "files": [
+    {
+      "path": "deadline.txt",
+      "content": "Votre lien expire vendredi à midi.\n",
+      "sha256": "7b6a4b58a9c9c1f41c76f7757f667fd6a84ae622b0033edbddca359f4c08c514"
+    },
+    {
+      "path": "price.txt",
+      "content": "L’entrée coûte 12 €.\n",
+      "sha256": "120a668d236535c4da1ce76c470670a77841f972475a8237d998290e50c31abd"
+    }
+  ],
+  "bindings": {
+    "spec_sha256": "b066d578c0a79da498f8a68517eebc3699a92e281520ee81817268842594094d",
+    "fixture": {
+      "sha256": "93426ed59f10f2db00fee2ca6339232b552b168b666b0bd955a3118e09e950e8",
+      "files": [
+        {
+          "path": "replies.json",
+          "sha256": "6c4e41481034f0b4080dea687fa2c13285f0006907730c7e5e563c0d237deb36",
+          "size_bytes": 196
+        }
+      ]
+    },
+    "checks": {
+      "sha256": "7e67b3b8d2ce08240692dbd8713d710ae2c4a61b0b17d01b442774816c01c29d",
+      "files": [
+        {
+          "path": "check.cjs",
+          "sha256": "83599eb416a9ce69f47bde482df9149c32b13100509d5607dead4a9794ed8155",
+          "size_bytes": 876
+        },
+        {
+          "path": "oracle.test.cjs",
+          "sha256": "6224fc70cca36dfd112a2729c0927598e610225033810c6ad72472c6eb3d46a7",
+          "size_bytes": 1209
+        }
+      ]
+    },
+    "agent_resources": {
+      "sha256": "a293f62af00d5126bd3651c34c7b6c7435dcb4537d3a75f9ebac8b8e697a0e43",
+      "files": [
+        {
+          "path": "src/bmad-plus/skills/ghostwriter-humanize/SKILL.md",
+          "sha256": "c76bde77855275ca5f62192710e72ffd3a54737fd6c398131dfa1bddffbeb18b",
+          "size_bytes": 3078
+        },
+        {
+          "path": "src/bmad-plus/packs/pack-ghostwriter/workflows/humanize.md",
+          "sha256": "96afe5ae4f9008db9049712653e93bedae10e0600c4a188d212f8c51f9463790",
+          "size_bytes": 6126
+        },
+        {
+          "path": "src/bmad-plus/packs/pack-ghostwriter/shared/editorial-contract.md",
+          "sha256": "97bf4e154111b75f7338147f89d650e6be83b09131788ce9aac8b143d5da3df0",
+          "size_bytes": 6016
+        }
+      ]
+    }
+  },
+  "review_note": "Skill discovery (0.27.0): the selected agent's SKILL.md frontmatter now names its installed folder and its description states when to use it; the instructions the replay exercises are unchanged.",
+  "sealed_at": "2026-11-30T10:10:40.393867+00:00"
+}

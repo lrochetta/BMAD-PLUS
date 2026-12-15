@@ -1,0 +1,3475 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.11.0",
+  "language": "es",
+  "rules": [
+    {
+      "id": "GW-ES-001",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Question without opening mark",
+      "message": {
+        "es": "Esta pregunta se cierra con «?», pero no se abre con «¿»; en español se marcan los dos extremos.",
+        "en": "This question ends with \"?\" but has no opening \"¿\"; Spanish marks both ends."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[!?…]\\s{1,3}|(?:\\p{Ll}{3}|\\p{N}|[)»”\"])\\.\\s{1,3})[«“\"'(\\[]?[^\\s¿¡?!.\\n;:][^\\n¿¡?!.]{0,160}\\?",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Puedes confirmar la hora de entrega?",
+          "Gracias por avisar. Llegará antes del viernes?"
+        ],
+        "negative": [
+          "¿Puedes confirmar la hora de entrega?",
+          "Si el paquete no llega hoy, ¿a quién debo llamar?",
+          "¿Está el Sr. Pérez en la oficina?"
+        ]
+      },
+      "notes": "Segment starts at a sentence boundary; a question that opens mid-sentence after a comma is accepted. Informal chat often drops the opening mark; the finding stays minor. Case-sensitive on purpose: a period only counts as a sentence end after three lowercase letters, a digit or a closing quote, so \"Sr.\" or \"Dra.\" inside a question is not a boundary."
+    },
+    {
+      "id": "GW-ES-002",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Exclamation without opening mark",
+      "message": {
+        "es": "Esta exclamación termina en «!» sin el signo de apertura «¡».",
+        "en": "This exclamation ends with \"!\" but lacks the opening \"¡\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[!?…]\\s{1,3}|(?:\\p{Ll}{3}|\\p{N}|[)»”\"])\\.\\s{1,3})[«“\"'(\\[]?[^\\s¿¡?!.\\n;:][^\\n¿¡?!.]{0,160}(?<![\\p{L}]-\\p{L}{1,12})!",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Qué alegría verte por aquí!", "Ya está todo listo. Muchas gracias!"],
+        "negative": ["¡Qué alegría verte por aquí!", "Si lo terminas hoy, ¡te invito a comer!"]
+      },
+      "notes": "Case-sensitive on purpose: a period only counts as a sentence end after three lowercase letters, a digit or a closing quote, so \"Sr.\" or \"Dra.\" inside an exclamation is not a boundary."
+    },
+    {
+      "id": "GW-ES-003",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Opening question mark never closed",
+      "message": {
+        "es": "Hay un «¿» que no encuentra su «?» antes del final de la oración.",
+        "en": "An opening \"¿\" has no closing \"?\" before the sentence ends."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¿[^?!\\n]{1,180}?(?:(?<=\\p{Ll}{3}|\\p{N}|[)»”\"])\\.(?=\\s|$)|\\n|$)",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "¿Quedamos a las diez. Te espero en la puerta.",
+          "¿Sabes si el tren sale puntual"
+        ],
+        "negative": [
+          "¿Quedamos a las diez?",
+          "¿Vienes a las 10.30? Te guardo sitio.",
+          "¿Viene la Dra. Ruiz a la reunión?"
+        ]
+      },
+      "notes": "A question may legitimately close with \"!\" in a mixed interrogative-exclamative sentence, so \"!\" ends the search without a finding. Case-sensitive on purpose: a period only counts as a sentence end after three lowercase letters, a digit or a closing quote, so \"Sr.\" or \"Dra.\" inside a question is not a boundary."
+    },
+    {
+      "id": "GW-ES-004",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Opening exclamation mark never closed",
+      "message": {
+        "es": "Hay un «¡» que no encuentra su «!» antes del final de la oración.",
+        "en": "An opening \"¡\" has no closing \"!\" before the sentence ends."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¡[^!?\\n]{1,180}?(?:(?<=\\p{Ll}{3}|\\p{N}|[)»”\"])\\.(?=\\s|$)|\\n|$)",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["¡Enhorabuena por el ascenso.", "Te lo dije: ¡qué buena noticia"],
+        "negative": ["¡Enhorabuena por el ascenso!", "¡Ya era hora! Nos vemos mañana."]
+      },
+      "notes": "Case-sensitive on purpose: a period only counts as a sentence end after three lowercase letters, a digit or a closing quote, so \"Sr.\" or \"Dra.\" inside a question is not a boundary."
+    },
+    {
+      "id": "GW-ES-005",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Space inside question or exclamation marks",
+      "message": {
+        "es": "En español no se deja espacio después de «¿» o «¡» ni antes de «?» o «!».",
+        "en": "Spanish leaves no space after \"¿\" or \"¡\" and none before \"?\" or \"!\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "[¿¡][ \\u00A0\\u202F]{1,3}(?=[\\p{L}\\p{N}])|(?<=[\\p{L}\\p{N}])[ \\u00A0\\u202F]{1,3}[?!]",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["¿ Cuánto cuesta la entrada?", "¡Bienvenida, Marta !"],
+        "negative": ["¿Cuánto cuesta la entrada?", "¡Bienvenida, Marta!"]
+      },
+      "notes": "French spacing carried into Spanish copy is the usual cause."
+    },
+    {
+      "id": "GW-ES-006",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-037",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Period after a closing question or exclamation mark",
+      "message": {
+        "es": "Tras «?» o «!» sobra el punto: estos signos ya cierran la oración.",
+        "en": "A period after \"?\" or \"!\" is redundant: those marks already end the sentence."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "[?!]\\.(?!\\.)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["¿Vienes mañana?.", "¡Qué frío hace!. Mejor nos quedamos."],
+        "negative": ["¿Vienes mañana? Te espero.", "¡Ay!... no lo sabía."]
+      }
+    },
+    {
+      "id": "GW-ES-007",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-037",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Doubled question or exclamation marks",
+      "message": {
+        "es": "Los signos dobles de pregunta o exclamación restan seriedad en un texto revisado; basta con uno.",
+        "en": "Doubled question or exclamation marks read as casual in edited copy; one is enough."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "\\?{2,10}|!{2,10}|¿{2,10}|¡{2,10}",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["¿En serio??", "¡¡Gracias!!"],
+        "negative": ["¿En serio?", "¿¡Cómo que no hay entradas!?"]
+      },
+      "notes": "The mixed pair ¿¡…!? is standard and is not matched. Keep the doubled marks when the brief reproduces a chat verbatim."
+    },
+    {
+      "id": "GW-ES-008",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-037",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Ellipsis after \"etc.\"",
+      "message": {
+        "es": "«Etc.» ya indica que la enumeración sigue; no necesita puntos suspensivos.",
+        "en": "\"Etc.\" already says the list continues; it takes no ellipsis."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])etc(?:\\.{2,10}|…)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Trae toallas, crema, gafas, etc...", "Hay que revisar luces, frenos, etc…"],
+        "negative": ["Trae toallas, crema, gafas, etc.", "Revisa luces, frenos y neumáticos."]
+      }
+    },
+    {
+      "id": "GW-ES-009",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-037",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "More than three dots",
+      "message": {
+        "es": "Los puntos suspensivos son siempre tres.",
+        "en": "An ellipsis has exactly three dots."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "\\.{4,20}",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Bueno.... ya veremos.", "No sé qué decir....."],
+        "negative": ["Bueno... ya veremos.", "No sé qué decir…"]
+      }
+    },
+    {
+      "id": "GW-ES-010",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-037",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Space before a comma, period, colon or semicolon",
+      "message": {
+        "es": "La coma, el punto, el punto y coma y los dos puntos van pegados a la palabra anterior.",
+        "en": "Commas, periods, semicolons and colons attach to the preceding word."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=[\\p{L}\\p{N}])[ \\u00A0\\u202F]{1,3}[,.;:](?=\\s|$)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Llegaré tarde , lo siento.", "Hay tres opciones : tren, autobús o coche."],
+        "negative": ["Llegaré tarde, lo siento.", "Hay tres opciones: tren, autobús o coche."]
+      }
+    },
+    {
+      "id": "GW-ES-011",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Comma after a letter salutation",
+      "message": {
+        "es": "En una carta en español el saludo inicial suele cerrarse con dos puntos, no con coma.",
+        "en": "A Spanish letter salutation normally ends with a colon, not a comma."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n)(?:Estimad[oa]s?|Querid[oa]s?|Apreciad[oa]s?|Distinguid[oa]s?) [^\\n,:;]{1,60},[ \\t]{0,3}(?=\\n|$)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Estimada señora López,\nLe escribo por la factura de marzo.",
+          "Querido equipo,\nGracias por el esfuerzo de esta semana."
+        ],
+        "negative": [
+          "Estimada señora López:\nLe escribo por la factura de marzo.",
+          "Querido equipo:\nGracias por el esfuerzo de esta semana."
+        ]
+      },
+      "notes": "The comma after a salutation is an English habit. A house style that chose it overrides the finding."
+    },
+    {
+      "id": "GW-ES-012",
+      "status": "active",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Greeting without vocative comma",
+      "message": {
+        "es": "El nombre de la persona a la que se saluda va separado por coma: «Hola, Marta».",
+        "en": "The name of the person being greeted is set off by a comma: \"Hola, Marta\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[.!?¡¿] {0,3})(?:[Hh]ola|Buenos días|Buenas tardes|Buenas noches) (?=\\p{Lu})",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Hola Marta, ¿cómo va todo?", "¡Hola Pedro! Ya tengo las fotos."],
+        "negative": ["Hola, Marta, ¿cómo va todo?", "Hola a todos."]
+      }
+    },
+    {
+      "id": "GW-ES-013",
+      "status": "candidate",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Period inside a closing quotation mark",
+      "message": {
+        "es": "En español el punto de cierre va después de las comillas o del paréntesis que cierran la cita.",
+        "en": "Spanish puts the final period after the closing quotation mark or parenthesis."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "\\.[»”](?=\\s|$)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Me contestó «ya voy.» y colgó.", "Escribió “mañana sin falta.” en la nota."],
+        "negative": ["Me contestó «ya voy» y colgó.", "Escribió “mañana sin falta” en la nota."]
+      },
+      "notes": "Candidate: the engine masks quoted regions, so behavior on the closing mark depends on how protected spans are bounded. An abbreviation inside the quote also ends with a period."
+    },
+    {
+      "id": "GW-ES-014",
+      "status": "candidate",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Hyphen used as a dialogue dash",
+      "message": {
+        "es": "En la narración, el diálogo se introduce con raya (—), no con guion.",
+        "en": "In narrative prose, dialogue opens with an em dash (—), not a hyphen."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n)-[ \\u00A0]?(?=[¿¡\\p{Lu}])",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["- ¿Vienes a cenar? —preguntó Clara.", "-Ya voy -contestó él."],
+        "negative": ["—¿Vienes a cenar? —preguntó Clara.", "—Ya voy —contestó él."]
+      },
+      "notes": "Candidate: a Markdown bullet line looks the same. Only run on narrative prose."
+    },
+    {
+      "id": "GW-ES-015",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Ordinal indicator without period",
+      "message": {
+        "es": "La abreviatura del ordinal lleva punto antes de la letra volada: «3.º», «2.ª».",
+        "en": "A Spanish ordinal abbreviation takes a period before the superscript letter: \"3.º\", \"2.ª\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\d)[ºª](?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Vive en el 3º izquierda.", "Quedó en 2ª posición."],
+        "negative": ["Vive en el 3.º izquierda.", "Quedó en 2.ª posición."]
+      }
+    },
+    {
+      "id": "GW-ES-016",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Ordinal written with English-style letters",
+      "message": {
+        "es": "Formas como «2do» o «3ro» no son abreviaturas normativas; escribe «2.º», «3.º» o la palabra completa.",
+        "en": "Forms like \"2do\" or \"3ro\" are not standard Spanish abbreviations; write \"2.º\", \"3.º\" or the full word."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}\\p{N}])\\d{1,3}(?:ro|ra|do|da|to|ta|vo|va|no|na|mo|ma)(?![\\p{L}\\p{N}])",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Subí al 2do piso.", "Es el 3ro de la lista."],
+        "negative": ["Subí al segundo piso.", "Es el 3.º de la lista."]
+      },
+      "notes": "Very common in the Americas (\"1ro de mayo\"); still nonstandard in edited copy."
+    },
+    {
+      "id": "GW-ES-017",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Capitalized month in a date",
+      "message": {
+        "es": "Los meses se escriben con minúscula en español, también dentro de una fecha.",
+        "en": "Spanish writes month names in lowercase, including inside a date."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?:(?<=(?:el|del|al) )\\d{1,2} de (?:Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Setiembre|Octubre|Noviembre|Diciembre)|\\d{1,2} de (?:Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Setiembre|Octubre|Noviembre|Diciembre) del? \\d{2,4})(?![\\p{L}\\p{N}])",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["La reunión es el 4 de Mayo.", "Firmado en Sevilla, 12 de Marzo de 2027."],
+        "negative": ["La reunión es el 4 de mayo.", "Vive en la avenida 9 de Julio."]
+      },
+      "notes": "Street and holiday names such as \"9 de Julio\" keep their capital; the rule only fires after a definite article or before a year."
+    },
+    {
+      "id": "GW-ES-018",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Capitalized weekday",
+      "message": {
+        "es": "Los días de la semana van con minúscula salvo en nombres propios como «Viernes Santo».",
+        "en": "Weekday names are lowercase in Spanish except in proper names such as \"Viernes Santo\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=(?:el|los|este|cada|próximo|pasado|del|al|hasta el|desde el) )(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo)s?(?![\\p{L}])(?! (?:Santo|de Ramos|de Resurrección|de Pascua|Negro)(?![\\p{L}]))(?! \\p{Lu})",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Nos vemos el Lunes por la mañana.", "Abrimos todos los Sábados."],
+        "negative": ["Nos vemos el lunes por la mañana.", "La procesión sale el Viernes Santo."]
+      }
+    },
+    {
+      "id": "GW-ES-019",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Accent on a monosyllable that never takes one",
+      "message": {
+        "es": "Estas formas nunca llevan tilde: «dio», «fue», «vio», «fui», «ti», «di», «vi».",
+        "en": "These forms never carry an accent: \"dio\", \"fue\", \"vio\", \"fui\", \"ti\", \"di\", \"vi\"."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["dió", "fué", "vió", "fuí", "tí", "dí", "ví", "fuímos", "pié"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": ["Me dió las llaves ayer.", "Esto es para tí."],
+        "negative": ["Me dio las llaves ayer.", "Esto es para ti; el té es para mí."]
+      }
+    },
+    {
+      "id": "GW-ES-020",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-040",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Accent dropped by the current spelling rules",
+      "message": {
+        "es": "Con la ortografía vigente, palabras como «guion», «rio» (de reír) o «crio» se escriben sin tilde.",
+        "en": "Under current Spanish spelling, words such as \"guion\", \"rio\" (from reír) or \"crio\" take no accent."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "guión",
+          "truhán",
+          "rió",
+          "lió",
+          "crió",
+          "guió",
+          "fié",
+          "fió",
+          "frió",
+          "pió",
+          "huí",
+          "ión"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": ["El guión llegó tarde.", "Se rió de la broma."],
+        "negative": ["El guion llegó tarde.", "El río baja crecido."]
+      },
+      "notes": "Older texts and some house styles keep these accents; severity stays info."
+    },
+    {
+      "id": "GW-ES-021",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-040",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Accented demonstrative pronoun",
+      "message": {
+        "es": "La norma actual escribe «este», «ese» y «aquel» sin tilde también como pronombres; sigue el libro de estilo del proyecto.",
+        "en": "Current Spanish norms drop the accent on demonstrative pronouns; follow the house style."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "éste",
+          "ésta",
+          "éstos",
+          "éstas",
+          "ése",
+          "ésa",
+          "ésos",
+          "ésas",
+          "aquél",
+          "aquélla",
+          "aquéllos",
+          "aquéllas"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": ["Ésta es la versión final.", "Prefiero aquél que vimos ayer."],
+        "negative": ["Esta es la versión final.", "Prefiero aquel que vimos ayer."]
+      }
+    },
+    {
+      "id": "GW-ES-022",
+      "status": "candidate",
+      "family": "typography",
+      "concept": "GW-CON-040",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Accented \"sólo\"",
+      "message": {
+        "es": "La norma recomienda «solo» sin tilde; la tilde solo se justifica cuando quien escribe ve un riesgo real de ambigüedad.",
+        "en": "Current norms recommend \"solo\" without an accent; the accent is justified only when the writer sees a real risk of ambiguity."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["sólo"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": ["Sólo quedan dos plazas.", "Vino sólo para despedirse."],
+        "negative": ["Solo quedan dos plazas.", "Vino solo, sin su hermano."]
+      },
+      "notes": "Candidate: some publishers still require the accent. Promote per project style sheet."
+    },
+    {
+      "id": "GW-ES-023",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Uncontracted \"a el\" or \"de el\"",
+      "message": {
+        "es": "Delante del artículo «el», «a» y «de» se contraen en «al» y «del», salvo en nombres propios como «El Salvador».",
+        "en": "Before the article \"el\", \"a\" and \"de\" contract to \"al\" and \"del\", except in proper names such as \"El Salvador\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:[Aa]|[Dd]e) el(?![\\p{L}])",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Voy a el centro.", "Salimos de el edificio."],
+        "negative": ["Voy al centro y luego a él le doy las llaves.", "Viene de El Salvador."]
+      }
+    },
+    {
+      "id": "GW-ES-024",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Nonstandard hour abbreviation",
+      "message": {
+        "es": "El símbolo de hora es «h», sin plural ni punto: «a las 9:00 h».",
+        "en": "The hour symbol is \"h\", with no plural and no period: \"a las 9:00 h\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\d)[ \\u00A0]?(?:hrs|hs)\\.?(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Abrimos a las 9:00 hrs.", "La entrega es a las 18 hs."],
+        "negative": ["Abrimos a las 9:00 h.", "Abrimos a las nueve."]
+      }
+    },
+    {
+      "id": "GW-ES-025",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Unit symbol written as a plural",
+      "message": {
+        "es": "Los símbolos de medida no tienen plural: «12 km», «3 kg».",
+        "en": "Unit symbols have no plural: \"12 km\", \"3 kg\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\d[ \\u00A0]?)(?:kms|kgs|mts|grs|cms|lts|segs)\\.?(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["La ruta tiene 12 kms.", "Compré 3 kgs de naranjas."],
+        "negative": ["La ruta tiene 12 km.", "Compré 3 kg de naranjas."]
+      }
+    },
+    {
+      "id": "GW-ES-026",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-036",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Missing period after a courtesy title",
+      "message": {
+        "es": "Las abreviaturas de tratamiento llevan punto: «Sra. Gómez», «Dr. Ruiz».",
+        "en": "Courtesy-title abbreviations take a period: \"Sra. Gómez\", \"Dr. Ruiz\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:Sr|Sra|Srta|Dr|Dra|Lic|Ing)(?= \\p{Lu})",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["La Sra Gómez llamó ayer.", "Cita con el Dr Ruiz a las cinco."],
+        "negative": ["La Sra. Gómez llamó ayer.", "Cita con el Dr. Ruiz a las cinco."]
+      }
+    },
+    {
+      "id": "GW-ES-027",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Click\" in a Spanish instruction",
+      "message": {
+        "es": "En español se escribe «clic»: «haz clic», «haga clic».",
+        "en": "Spanish spells it \"clic\": \"haz clic\", \"haga clic\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:haz|haga|hagan|haced|hacer|hacé|pulsa|pulse|dar|da|dé|den) click(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Haz click en el botón azul.", "Para continuar, haga click aquí."],
+        "negative": ["Haz clic en el botón azul.", "Pulsa el botón azul."]
+      },
+      "notes": "A quoted interface label is protected and never reaches this rule."
+    },
+    {
+      "id": "GW-ES-028",
+      "status": "active",
+      "family": "typography",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Osea\" written as one word",
+      "message": {
+        "es": "«O sea» se escribe en dos palabras.",
+        "en": "\"O sea\" is written as two words."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["osea"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": ["Osea, que no vienes.", "Llegó tarde, osea, a las diez."],
+        "negative": ["O sea, que no vienes.", "La masa ósea aumenta con el ejercicio."]
+      }
+    },
+    {
+      "id": "GW-ES-029",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Haber si\" for \"a ver si\"",
+      "message": {
+        "es": "Aquí corresponde «a ver» (de «ver»), no el verbo «haber».",
+        "en": "This calls for \"a ver\" (from \"ver\"), not the verb \"haber\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?:(?<=^|\\n|[.!?] {1,3}|[¿¡])haber si|vamos haber|(?<![\\p{L}])a haber si)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Haber si nos vemos pronto.", "Vamos haber qué dice el informe."],
+        "negative": ["A ver si nos vemos pronto.", "Debe haber, si no me equivoco, tres copias."]
+      }
+    },
+    {
+      "id": "GW-ES-030",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Hechar\" or \"he echo\"",
+      "message": {
+        "es": "«Echar» no lleva hache; «hecho», participio de «hacer», sí la lleva.",
+        "en": "\"Echar\" has no h; \"hecho\", the participle of \"hacer\", does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])hech(?:ar|ó|aron|ando|aba|aban|arle|arlo|arla|arte)(?![\\p{L}])|(?<=(?:^|[^\\p{L}])(?:me|te|le|lo|la|nos|os|les|los|las) )hech(?:o|as|a|e|amos|an|aste|aba|abas) de menos(?![\\p{L}])|(?<![\\p{L}])(?:he|has|ha|hemos|habéis|han|había|habían|haber) echo(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ya lo he echo todo.",
+          "Voy a hechar la carta al buzón.",
+          "Te hecho de menos cada día."
+        ],
+        "negative": [
+          "Ya lo he hecho todo.",
+          "Voy a echar la carta al buzón.",
+          "Son bolsas hechas de menos plástico."
+        ]
+      },
+      "notes": "The \"de menos\" forms only count after an object pronoun, so \"un hecho de menos gravedad\" and \"bolsas hechas de menos plástico\" pass."
+    },
+    {
+      "id": "GW-ES-031",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Haiga\" for \"haya\"",
+      "message": {
+        "es": "La forma normativa del subjuntivo de «haber» es «haya».",
+        "en": "The standard subjunctive of \"haber\" is \"haya\"."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["haiga", "haigan", "haigas", "haigamos"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": ["Cuando haiga tiempo, lo miramos.", "Espero que no haigan problemas."],
+        "negative": ["Cuando haya tiempo, lo miramos.", "Espero que no haya problemas."]
+      }
+    },
+    {
+      "id": "GW-ES-032",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Preveer\" for \"prever\"",
+      "message": {
+        "es": "«Prever» se conjuga como «ver»: «prevé», «previó», no «prevee».",
+        "en": "\"Prever\" conjugates like \"ver\": \"prevé\", \"previó\", not \"prevee\"."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["preveer", "prevee", "preveen", "preveyendo", "preveyó"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": ["Hay que preveer los gastos.", "El plan prevee dos fases."],
+        "negative": [
+          "Hay que prever los gastos.",
+          "El plan prevé dos fases y la empresa provee el material.",
+          "El contrato ya preveía esa situación."
+        ]
+      },
+      "notes": "\"Preveía\" is the correct imperfect (like \"veía\") and is not listed."
+    },
+    {
+      "id": "GW-ES-033",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Inflingir\" for \"infligir\"",
+      "message": {
+        "es": "Para causar un daño se dice «infligir»; «infringir» es incumplir una norma.",
+        "en": "Causing harm is \"infligir\"; \"infringir\" means breaking a rule."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["inflingir", "inflingió", "inflingido", "inflingida", "inflinge", "inflingen"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": [
+          "El equipo visitante les inflingió una dura derrota.",
+          "No quería inflingir ningún daño."
+        ],
+        "negative": [
+          "El equipo visitante les infligió una dura derrota.",
+          "Quien infringe la norma paga la multa."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-034",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"De que\" after a verb that takes \"que\"",
+      "message": {
+        "es": "Estos verbos introducen la oración con «que» a secas: «pienso que», «dijo que».",
+        "en": "These verbs introduce the clause with a bare \"que\": \"pienso que\", \"dijo que\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?<!qu[eé] )(?:pienso|piensas|piensa|pensamos|piensan|pensaba|creo|crees|cree|creemos|creen|creía|opino|opina|opinan|considero|considera|consideran|supongo|supone|imagino|parece|dijo|dije|dijeron|comentó|es posible|es probable|es necesario) de que(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Pienso de que deberíamos esperar.", "Nos dijo de que el envío llegaría hoy."],
+        "negative": [
+          "Pienso que deberíamos esperar.",
+          "Me alegro de que el envío llegue hoy.",
+          "¿Qué piensas de que cambien el horario?"
+        ]
+      },
+      "notes": "After \"qué\", \"pensar de\" and \"opinar de\" mean \"think about\" and correctly take \"de que\"."
+    },
+    {
+      "id": "GW-ES-035",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Que\" missing its \"de\"",
+      "message": {
+        "es": "Estas construcciones piden «de que»: «a pesar de que», «darse cuenta de que», «estar seguro de que».",
+        "en": "These constructions require \"de que\": \"a pesar de que\", \"darse cuenta de que\", \"estar seguro de que\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:a pesar|estoy segur[oa]|está segur[oa]|estás segur[oa]|estamos segur[oa]s|están segur[oa]s|estoy convencid[oa]|me di cuenta|se dio cuenta|te diste cuenta|nos dimos cuenta|se dieron cuenta|darse cuenta|date cuenta|me enteré|se enteró|tengo la certeza) que(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["A pesar que llovía, salimos.", "Me di cuenta que faltaba una página."],
+        "negative": ["A pesar de que llovía, salimos.", "Me di cuenta de que faltaba una página."]
+      }
+    },
+    {
+      "id": "GW-ES-036",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Impersonal \"haber\" made plural",
+      "message": {
+        "es": "Con el sentido de existir, «haber» se usa en singular: «había muchas personas».",
+        "en": "In the sense of \"there is/are\", \"haber\" stays singular: \"había muchas personas\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:habían|hubieron|habrán|habrían|hayan|hubieran|hubiesen) (?:muchos|muchas|varios|varias|algunos|algunas|pocos|pocas|demasiados|demasiadas|tantos|tantas|bastantes|unos|unas|\\d{1,6})(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Habían muchas personas en la cola.",
+          "Hubieron varios problemas con la entrega."
+        ],
+        "negative": ["Había muchas personas en la cola.", "Habían llegado varios clientes."]
+      }
+    },
+    {
+      "id": "GW-ES-037",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Possessive after an adverb of place",
+      "message": {
+        "es": "En registro cuidado se prefiere «detrás de mí» o «delante de ti» a «detrás mío».",
+        "en": "Careful Spanish prefers \"detrás de mí\" or \"delante de ti\" over \"detrás mío\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:detrás|delante|encima|debajo|enfrente|cerca|atrás|adelante) (?:mío|mía|tuyo|tuya|suyo|suya|nuestro|nuestra|vuestro|vuestra)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Se sentó detrás mío.", "Lo tenía delante tuyo."],
+        "negative": ["Se sentó detrás de mí.", "Lo tenía delante de ti."]
+      },
+      "notes": "Common in speech in many regions; info only. Keep it in reported dialogue. \"Alrededor\" is left out: its possessive use (\"a mi alrededor\", \"alrededor suyo\") is accepted in careful usage."
+    },
+    {
+      "id": "GW-ES-038",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Si no\" where \"sino\" is meant",
+      "message": {
+        "es": "Tras una negación, la alternativa que la corrige se introduce con «sino», en una palabra.",
+        "en": "After a negation, the corrective alternative takes \"sino\", written as one word."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])no (?:es|son|era|eran|fue|fueron) [^.!?\\n,;]{1,60}? si no (?:un|una|unos|unas|que)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "No es un gato si no un zorro.",
+          "No fue Marta si no que fue Luis quien llamó."
+        ],
+        "negative": ["No es un gato, sino un zorro.", "No es caro si no lo comparas con otros."]
+      }
+    },
+    {
+      "id": "GW-ES-039",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Porque\" opening a direct question",
+      "message": {
+        "es": "Para preguntar se escribe «por qué», separado y con tilde.",
+        "en": "A direct question uses \"por qué\", two words with an accent."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¿porqu[eé](?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["¿Porque no vienes a la cena?", "¿Porqué cambió la hora?"],
+        "negative": ["¿Por qué no vienes a la cena?", "No voy porque estoy cansada."]
+      }
+    },
+    {
+      "id": "GW-ES-040",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Question word without its accent",
+      "message": {
+        "es": "Los interrogativos llevan tilde: «¿dónde?», «¿cuándo?», «¿cómo?», «¿quién?».",
+        "en": "Spanish question words carry an accent: \"¿dónde?\", \"¿cuándo?\", \"¿cómo?\", \"¿quién?\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¿(?:(?:como|donde|adonde|cuanto|cuanta|cuantos|cuantas|quien|quienes|cual|cuales)(?![\\p{L}])|cuando(?![\\p{L}])(?![^?¿\\n]{0,120},))",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["¿Donde dejaste las llaves?", "¿Cuando llega el técnico?"],
+        "negative": [
+          "¿Dónde dejaste las llaves?",
+          "¿Cuándo llega el técnico?",
+          "¿Cuando llegues, me llamas?"
+        ]
+      },
+      "notes": "\"¿Que…?\" is left out on purpose: an echo question such as \"¿Que vienes mañana?\" is correct without the accent. \"Cuando\" followed by a comma before the closing mark is a temporal conjunction (\"¿Cuando llegues, me llamas?\") and is skipped."
+    },
+    {
+      "id": "GW-ES-041",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-040",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Sobretodo\" used as an adverb",
+      "message": {
+        "es": "Como adverbio se escribe «sobre todo»; «sobretodo» es una prenda de abrigo.",
+        "en": "The adverb is \"sobre todo\"; \"sobretodo\" is an overcoat."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=, ?| y )sobretodo(?![\\p{L}])|(?<=^|\\n|[.!?] {1,3})sobretodo(?=[, ])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Me gustó todo, sobretodo el final.", "Sobretodo, revisa las fechas."],
+        "negative": ["Me gustó todo, sobre todo el final.", "Llevaba un sobretodo gris."]
+      }
+    },
+    {
+      "id": "GW-ES-042",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"La\" or \"las\" as an indirect object",
+      "message": {
+        "es": "Con «decir», «pedir» o «preguntar» la persona es complemento indirecto: «le dije que», no «la dije que».",
+        "en": "With \"decir\", \"pedir\" or \"preguntar\" the person is an indirect object: \"le dije que\", not \"la dije que\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:la|las) (?:dije|dijo|dijimos|dijeron|pregunté|preguntó|preguntamos|preguntaron|conté|contó|expliqué|explicó|pedí|pidió|pedimos|pidieron|ordené|ordenó) que(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["La dije que viniera temprano.", "A María la pedí que revisara el informe."],
+        "negative": ["Le dije que viniera temprano.", "La carta la escribí ayer."]
+      },
+      "notes": "Laísmo is regional in central Spain; edited prose follows the standard."
+    },
+    {
+      "id": "GW-ES-043",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Anaphoric \"el mismo\"",
+      "message": {
+        "es": "«El mismo» como simple referencia a algo ya nombrado suena administrativo; usa un posesivo o un pronombre.",
+        "en": "Using \"el mismo\" just to point back to a noun reads as officialese; a possessive or pronoun is clearer."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:del|de la|de los|de las|en el|en la|sobre el|sobre la|con el|con la|para el|para la) (?:mismo|misma|mismos|mismas)(?=[.,;:])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Revisé el contrato y firmé las copias del mismo.",
+          "Recibimos su pedido y procedemos al envío de los mismos."
+        ],
+        "negative": ["Firmé las dos copias del contrato.", "Siempre pide lo mismo."]
+      }
+    },
+    {
+      "id": "GW-ES-044",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Infinitive used as an instruction",
+      "message": {
+        "es": "Para dar una indicación se usa el imperativo o una forma personal: «Recuerden que», no «Recordar que».",
+        "en": "An instruction needs an imperative or finite verb: \"Recuerden que\", not \"Recordar que\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[.!?] {1,3})(?:recordar|indicar|señalar|avisar|comunicar|informar) que(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Recordar que mañana no hay clase.",
+          "Informar que la oficina cierra el lunes."
+        ],
+        "negative": [
+          "Recuerden que mañana no hay clase.",
+          "Les informamos de que la oficina cierra el lunes.",
+          "Decir que fue fácil sería mentir."
+        ]
+      },
+      "notes": "\"Decir que\" is left out: at the start of a sentence it is usually an infinitive subject (\"Decir que fue fácil sería mentir\")."
+    },
+    {
+      "id": "GW-ES-045",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Aplicar para\" a job or grant",
+      "message": {
+        "es": "Un puesto, una beca o un visado se solicitan; también se dice «presentarse a» un puesto o, en América, «postularse». «Aplicar para» calca el inglés.",
+        "en": "A job, grant or visa is \"solicitado\"; one can also \"presentarse a\" a post or, in the Americas, \"postularse\". \"Aplicar para\" copies the English verb."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])apli(?:car|co|cas|ca|camos|cáis|can|qué|caste|có|caron|cando|cado|caré|cará|carán|caría) (?:a|para) (?:un|una|el|la|este|esta|ese|esa) (?:puesto|beca|trabajo|empleo|visa|visado|vacante|programa|subvención|subsidio|préstamo|ayuda|plaza|crédito|hipoteca)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Voy a aplicar para una beca en Chile.", "Apliqué a un puesto de diseño."],
+        "negative": ["Voy a solicitar una beca en Chile.", "Aplica la crema a la piel seca."]
+      }
+    },
+    {
+      "id": "GW-ES-046",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Tomar lugar\" for \"tener lugar\"",
+      "message": {
+        "es": "Un acto «tiene lugar» o «se celebra»; «tomar lugar» traduce palabra por palabra.",
+        "en": "An event \"tiene lugar\" or \"se celebra\"; \"tomar lugar\" is a word-for-word copy."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])tom(?:a|an|ó|aron|ará|arán|aría|ar|ando|ado) lugar(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La reunión tomará lugar en la sala dos.",
+          "El concierto tomó lugar en el parque."
+        ],
+        "negative": ["La reunión tendrá lugar en la sala dos.", "Tomó la palabra el lugarteniente."]
+      }
+    },
+    {
+      "id": "GW-ES-047",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Hacer sentido\" for \"tener sentido\"",
+      "message": {
+        "es": "En español algo «tiene sentido»; «hacer sentido» viene del inglés.",
+        "en": "In Spanish something \"tiene sentido\"; \"hacer sentido\" comes from English."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:hace|hacen|hizo|hacía|haría|hará|hacer|haga|hagan) sentido(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Eso no hace sentido.", "Si te hace sentido, seguimos."],
+        "negative": ["Eso no tiene sentido.", "La canción le hace sentir bien."]
+      }
+    },
+    {
+      "id": "GW-ES-048",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Hacer la diferencia\"",
+      "message": {
+        "es": "Se suele decir «marcar la diferencia» o explicar el efecto concreto; «hacer una diferencia» calca el inglés.",
+        "en": "Spanish usually says \"marcar la diferencia\" or names the effect; \"hacer una diferencia\" copies English."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:hace|hacen|hacer|hacemos|haces|hará|harán|haría|hizo|hicieron|haga|hagan|haciendo) (?:una|la) (?:gran |verdadera |real )?diferencia(?![\\p{L}])(?! entre)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Tu donación puede hacer una gran diferencia.",
+          "Los detalles hacen la diferencia."
+        ],
+        "negative": [
+          "Los detalles marcan la diferencia.",
+          "Conviene hacer una diferencia entre gasto e inversión."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-049",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Déjame saber\" for \"avísame\"",
+      "message": {
+        "es": "«Déjame saber» traduce «let me know»; «avísame», «dime» o «me cuentas» suenan más naturales.",
+        "en": "\"Déjame saber\" translates \"let me know\"; \"avísame\", \"dime\" or \"me cuentas\" sound more natural."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:déjame|déjeme|déjenme|dejadme|me dejas|me deja|me dejan) saber(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Déjame saber si te viene bien el jueves.",
+          "Por favor, déjeme saber su decisión."
+        ],
+        "negative": ["Avísame si te viene bien el jueves.", "Déjame ver el horario y te digo."]
+      },
+      "notes": "Established in parts of the Americas; info only."
+    },
+    {
+      "id": "GW-ES-050",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"En base a\"",
+      "message": {
+        "es": "En texto cuidado se prefiere «con base en», «sobre la base de» o «según».",
+        "en": "Careful Spanish prefers \"con base en\", \"sobre la base de\" or \"según\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])en base a(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Decidiremos en base a los datos.",
+          "En base a lo hablado, te envío la oferta."
+        ],
+        "negative": ["Decidiremos con base en los datos.", "La base de datos está en la nube."]
+      }
+    },
+    {
+      "id": "GW-ES-051",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"A nivel de\" without a sense of level",
+      "message": {
+        "es": "«A nivel de» solo indica altura o rango; para un ámbito basta «en ventas», «en lo personal».",
+        "en": "\"A nivel de\" means height or rank; for a domain, \"en ventas\" or \"en lo personal\" is enough."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])a nivel (?:de |del )?(?:usuario|empresa|país|personal|equipo|cliente|comunicación|ventas|marketing|producto|organización|gestión|calidad|seguridad|precio|servicio|educación|salud|negocio)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["A nivel de ventas, el mes fue bueno.", "A nivel personal, me encantó."],
+        "negative": [
+          "El pueblo está a 800 metros sobre el nivel del mar.",
+          "El agua llegó a nivel del suelo."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-052",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Es por eso que\" and similar cleft calques",
+      "message": {
+        "es": "En español general se dice «por eso…», «es por eso por lo que…» o «fue entonces cuando…».",
+        "en": "General Spanish uses \"por eso…\", \"es por eso por lo que…\" or \"fue entonces cuando…\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:es|fue|era) (?:por eso|por esto|por ello|por esta razón|por este motivo|así|entonces|aquí|allí|ahí) que(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Es por eso que cambiamos de proveedor.",
+          "Fue entonces que entendí el problema."
+        ],
+        "negative": ["Por eso cambiamos de proveedor.", "Fue entonces cuando entendí el problema."]
+      },
+      "notes": "Widespread in the Americas; info only."
+    },
+    {
+      "id": "GW-ES-053",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Preposition calques in set phrases",
+      "message": {
+        "es": "Las formas asentadas son «desde mi punto de vista», «en relación con», «con la mayor brevedad» y «en cambio».",
+        "en": "The established forms are \"desde mi punto de vista\", \"en relación con\", \"con la mayor brevedad\" and \"en cambio\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])bajo (?:mi|tu|su|nuestro|vuestro|este|ese|el) punto de vista|(?<![\\p{L}])en relación a(?![\\p{L}])|(?<![\\p{L}])a la mayor brevedad|(?<![\\p{L}])por contra(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Bajo mi punto de vista, el plan es caro.",
+          "Le escribo en relación a su pedido."
+        ],
+        "negative": [
+          "Desde mi punto de vista, el plan es caro.",
+          "Le escribo en relación con su pedido."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-054",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Ya sea que\"",
+      "message": {
+        "es": "«Ya sea que» calca «whether»; «tanto si… como si…» o «sea… sea…» son más propios.",
+        "en": "\"Ya sea que\" copies \"whether\"; \"tanto si… como si…\" is more idiomatic."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])ya sea que(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ya sea que viajes solo o en grupo, reserva antes.",
+          "El precio no cambia, ya sea que pagues hoy o mañana."
+        ],
+        "negative": ["Ya sea en tren o en coche, llega pronto.", "Sea como sea, llega pronto."]
+      }
+    },
+    {
+      "id": "GW-ES-055",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"De clase mundial\"",
+      "message": {
+        "es": "«De clase mundial» calca «world-class»; mejor decir qué hace excelente al servicio.",
+        "en": "\"De clase mundial\" copies \"world-class\"; say what makes the service excellent."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])de (?:clase|talla) mundial(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ofrecemos un servicio de clase mundial.",
+          "Un equipo de talla mundial nos respalda."
+        ],
+        "negative": [
+          "El móvil tiene una cámara de última generación.",
+          "Ganó el mundial de clubes."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-056",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Testamento\" meaning \"testament to\"",
+      "message": {
+        "es": "En español «testamento» es el documento de última voluntad; para «prueba de» usa «demuestra» o «prueba».",
+        "en": "In Spanish \"testamento\" is a last will; for \"testament to\" use \"demuestra\" or \"prueba\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:es|son|fue|fueron|sigue siendo|queda como|se erige como) un (?:verdadero |auténtico |claro |vivo )?testamento (?:de|del|a|al)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El edificio es un verdadero testamento de su talento.",
+          "Este logro es un testamento a la constancia del equipo."
+        ],
+        "negative": [
+          "El testamento de su abuelo se leyó ayer.",
+          "La carta es un testimonio de la época."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-057",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-029",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Navegar las complejidades\"",
+      "message": {
+        "es": "«Navegar» una dificultad es un calco; nombra la acción concreta: «resolver», «entender», «gestionar».",
+        "en": "\"Navegar\" a difficulty is a calque; name the action: \"resolver\", \"entender\", \"gestionar\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])naveg(?:ar|amos|ando|a|an|ue|uemos) (?:por )?(?:las|los|el|este|esta|estas|estos) (?:complejidades|complejo mundo|desafíos|retos|incertidumbres|laberinto|entresijos)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Te ayudamos a navegar las complejidades del mercado.",
+          "Navegar por los desafíos fiscales no es fácil."
+        ],
+        "negative": ["Navegamos por el río hasta el puerto.", "Le gusta navegar por internet."]
+      }
+    },
+    {
+      "id": "GW-ES-058",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Eventualmente\" meaning \"finally\"",
+      "message": {
+        "es": "«Eventualmente» significa «quizá, según las circunstancias»; si quieres decir «al final», escríbelo.",
+        "en": "\"Eventualmente\" means \"possibly\"; if you mean \"in the end\", say \"al final\"."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["eventualmente"],
+        "wholeWord": true,
+        "caseSensitive": false
+      },
+      "examples": {
+        "positive": ["Eventualmente terminamos la obra en junio.", "Lo entenderás eventualmente."],
+        "negative": ["Al final terminamos la obra en junio.", "El fondo cubre gastos imprevistos."]
+      },
+      "notes": "Candidate: both meanings appear; a deterministic check cannot tell them apart."
+    },
+    {
+      "id": "GW-ES-059",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-038",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Progressive passive \"está siendo\"",
+      "message": {
+        "es": "La pasiva con «estar siendo» suena traducida; prueba la pasiva refleja o la activa.",
+        "en": "The \"estar siendo\" passive reads as translated; try the reflexive passive or the active voice."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:está|están|estaba|estaban|estará|estarán) siendo \\p{L}{2,20}(?:ado|ada|ados|adas|ido|ida|idos|idas)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El caso está siendo investigado por la policía.",
+          "Los pedidos están siendo preparados."
+        ],
+        "negative": ["La policía investiga el caso.", "Se preparan los pedidos."]
+      },
+      "notes": "Candidate: common and accepted in journalism."
+    },
+    {
+      "id": "GW-ES-060",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-039",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Gerund of a later event",
+      "message": {
+        "es": "El gerundio no debe narrar un hecho posterior; usa «y» con un verbo conjugado.",
+        "en": "A gerund should not narrate a later event; use \"y\" with a finite verb."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])\\p{L}{2,20}(?:ó|aron|ieron) [^.!?\\n]{1,60}?, (?:siendo|resultando) \\p{L}{2,20}(?:ado|ada|ados|adas|ido|ida|idos|idas)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El ladrón huyó por la ventana, siendo detenido horas después.",
+          "El equipo jugó con valentía, resultando eliminado en los penaltis."
+        ],
+        "negative": [
+          "El ladrón huyó por la ventana y fue detenido horas después.",
+          "Salió corriendo, siendo ya de noche."
+        ]
+      },
+      "notes": "Candidate: needs syntactic context to separate it from legitimate simultaneous gerunds."
+    },
+    {
+      "id": "GW-ES-061",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-030",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Praise for the question",
+      "message": {
+        "es": "Elogiar la pregunta retrasa la respuesta; empieza por lo que la persona necesita saber.",
+        "en": "Praising the question delays the answer; start with what the reader needs."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¡ ?(?:excelente|buena|gran|muy buena|qué buena|qué gran|magnífica|estupenda|fantástica|interesante) pregunta|(?<![\\p{L}])(?:excelente|buena|gran|muy buena|magnífica|estupenda|fantástica|interesante) pregunta ?!|(?<![\\p{L}])me encanta (?:tu|su|vuestra|esta) pregunta",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "¡Excelente pregunta! El plazo vence el martes.",
+          "Muy buena pregunta! Te lo explico."
+        ],
+        "negative": [
+          "Es una buena pregunta para el comité de dirección.",
+          "La pregunta del examen era sencilla."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-062",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Closing hope that the answer helps",
+      "message": {
+        "es": "La fórmula final de buenos deseos no aporta información; termina con el dato o el siguiente paso.",
+        "en": "A closing wish that the text helps adds nothing; end on the fact or the next step."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])espero (?:que )?(?:esto |esta (?:información|respuesta|explicación|guía) |este (?:mensaje|resumen|artículo) )?(?:te |le |les |os )?(?:sea|resulte|haya sido|ayude|sirva) (?:de (?:gran |mucha )?(?:ayuda|utilidad)|útil|muy útil)|(?<![\\p{L}])espero haber(?:te|le|les|os) (?:sido de (?:ayuda|utilidad)|ayudado)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Espero que esta información te sea de gran ayuda.",
+          "Espero que esto le resulte útil."
+        ],
+        "negative": ["Espero que el paquete llegue a tiempo.", "Espero que te sirva el abrigo."]
+      }
+    },
+    {
+      "id": "GW-ES-063",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"No dudes en contactarnos\"",
+      "message": {
+        "es": "«No dudes en…» es una fórmula de cierre gastada; di directamente cómo y cuándo escribir.",
+        "en": "\"No dudes en…\" is a worn closing formula; say directly how and when to get in touch."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])no (?:dudes|dude|duden|dudéis) en (?:contactar|contactarnos|contactarme|ponerte en contacto|ponerse en contacto|escribir(?:nos|me)?|preguntar(?:nos|me)?|consultar(?:nos|me)?|llamar(?:nos|me)?|comunicarte|comunicarse|hacérmelo saber|hacérnoslo saber|decírmelo)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "No dudes en escribirme si surge algo.",
+          "No dude en contactarnos para cualquier consulta."
+        ],
+        "negative": ["Escríbeme si surge algo.", "No dudó en aceptar la oferta."]
+      }
+    },
+    {
+      "id": "GW-ES-064",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Si tienes alguna duda\" closing",
+      "message": {
+        "es": "Este cierre aparece en cualquier mensaje; si hace falta, indica el canal concreto de contacto.",
+        "en": "This closing fits any message; if needed, give the specific contact channel."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])si (?:tienes|tiene|tienen|tenéis) (?:alguna otra|cualquier otra|alguna|cualquier|más|otra) (?:pregunta|duda|consulta|inquietud)\\p{L}{0,2}(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Si tienes alguna duda, aquí estoy.",
+          "Si tiene cualquier otra consulta, escríbanos."
+        ],
+        "negative": [
+          "Si tienes dudas sobre el contrato, pregunta a Lucía.",
+          "Si tiene hambre, hay fruta en la cocina."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-065",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Offer of further help",
+      "message": {
+        "es": "La pregunta «¿algo más en lo que pueda ayudar?» es propia de un asistente; en un texto entregable sobra.",
+        "en": "Asking \"anything else I can help with?\" is assistant talk and has no place in delivered copy."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])algo más en (?:lo |el )?que (?:te |le |les |os )?(?:pueda|puedo|podamos|podemos|podría) (?:ayudar|servir|asistir)\\p{L}{0,4}",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "¿Hay algo más en lo que pueda ayudarte?",
+          "Si necesitas algo más en lo que te pueda ayudar, avísame."
+        ],
+        "negative": ["¿Necesitas algo más para la mudanza?", "No hay nada más que añadir."]
+      }
+    },
+    {
+      "id": "GW-ES-066",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Espero que este mensaje te encuentre bien\"",
+      "message": {
+        "es": "Este saludo traduce una fórmula inglesa; en español basta con «Espero que estés bien» o con ir al asunto.",
+        "en": "This opener translates an English formula; Spanish manages with \"Espero que estés bien\" or by getting to the point."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])espero que (?:este (?:mensaje|correo|email|e-mail) )?(?:te|le|les|os) encuentre(?:n)? bien",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Espero que este mensaje te encuentre bien.",
+          "Espero que este correo le encuentre bien."
+        ],
+        "negative": ["Espero que estés bien.", "Espero que encuentre bien el camino."]
+      }
+    },
+    {
+      "id": "GW-ES-067",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-013",
+      "severity": "major",
+      "action": "report",
+      "title": "Assistant self-description in the text",
+      "message": {
+        "es": "Esta frase habla del asistente y no del asunto; comprueba si va dirigida al lector. Si es un aviso exigido sobre el uso de IA, se conserva.",
+        "en": "This sentence describes the assistant, not the subject; check whether it is meant for the reader. A required AI-use notice stays."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])como (?:un |una )?(?:modelo de (?:lenguaje|IA|inteligencia artificial)|inteligencia artificial|IA|asistente (?:virtual|de IA|de inteligencia artificial)),? (?:no (?:tengo|puedo|dispongo)|carezco)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Como modelo de lenguaje, no tengo acceso a tu cuenta.",
+          "Como IA, no puedo garantizar la fecha."
+        ],
+        "negative": [
+          "Como asistente de dirección, no tengo acceso a las nóminas.",
+          "Como responsable del proyecto, no puedo aprobarlo."
+        ]
+      },
+      "notes": "Report-only: a disclosure that policy requires must never be removed on the strength of this finding."
+    },
+    {
+      "id": "GW-ES-068",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-034",
+      "severity": "major",
+      "action": "report",
+      "title": "Training-data or cutoff remark",
+      "message": {
+        "es": "La referencia a una fecha de corte o a datos de entrenamiento no pertenece al texto; verifica el dato con una fuente actual.",
+        "en": "A reference to a cutoff date or training data does not belong in the text; check the fact against a current source."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:según|hasta) mi (?:última actualización|fecha de corte|entrenamiento)|(?<![\\p{L}])mis datos de entrenamiento|(?<![\\p{L}])mi fecha de corte",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Según mi última actualización, el museo abre los lunes.",
+          "Hasta mi fecha de corte, no había datos."
+        ],
+        "negative": [
+          "Según mi última factura, debo veinte euros.",
+          "Según mis cálculos, faltan dos días."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-069",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Assistant opener before the deliverable",
+      "message": {
+        "es": "El texto empieza con una respuesta de asistente («¡Claro! Aquí tienes…»); entrega solo el contenido.",
+        "en": "The text opens with an assistant reply (\"¡Claro! Aquí tienes…\"); deliver only the content."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n)[ \\t]{0,3}¡?(?:claro|por supuesto|desde luego|con (?:mucho )?gusto|perfecto|entendido)(?: que sí)?[!.,]?[ \\t]{0,3}(?:aquí (?:tienes|tiene|está|están|te dejo|le dejo)|a continuación)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "¡Claro! Aquí tienes el texto revisado:",
+          "Por supuesto. A continuación, el resumen."
+        ],
+        "negative": ["Claro que iré a la cena.", "Aquí tienes las llaves del portal."]
+      }
+    },
+    {
+      "id": "GW-ES-070",
+      "status": "active",
+      "family": "artifact",
+      "concept": "GW-CON-012",
+      "severity": "major",
+      "action": "suggest",
+      "title": "Note about the rewrite left in the copy",
+      "message": {
+        "es": "El texto incluye un comentario sobre la propia revisión; ese comentario va aparte, no en la versión final.",
+        "en": "The copy contains a remark about the revision itself; that remark belongs outside the final text."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])he (?:reescrito|reformulado|revisado|ajustado|adaptado|mejorado|pulido|simplificado) (?:el|tu|su|este|la|tus|sus) (?:texto|mensaje|párrafo|correo|respuesta|borrador|versión)(?![\\p{L}])|(?<![\\p{L}])(?:aquí|a continuación) (?:tienes|tiene|está|va|te dejo|le dejo) (?:una|la) versión (?:mejorada|revisada|reescrita|más (?:natural|clara|fluida|humana|concisa|cercana))",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "He reescrito el texto para que suene más cercano.",
+          "Aquí tienes una versión más natural:"
+        ],
+        "negative": [
+          "Revisé el texto del contrato con Ana.",
+          "La versión revisada del contrato llega el lunes."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-071",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Offer to produce another version",
+      "message": {
+        "es": "Ofrecer otra versión es charla de asistente; si el encargo no la pide, no la incluyas.",
+        "en": "Offering another version is assistant talk; leave it out unless the brief asks for it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¿(?:quieres|quiere|queréis|quieren|te gustaría|le gustaría|os gustaría) que (?:te |le |os |les )?(?:prepare|redacte|elabore|genere|ajuste|amplíe|resuma|haga|cree|adapte) (?:también |además )?(?:un|una|otra|otro|el|la) (?:versión|resumen|lista|tabla|borrador|plantilla|ejemplo|correo)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "¿Quieres que te prepare una versión más corta?",
+          "¿Te gustaría que redacte también un correo de seguimiento?"
+        ],
+        "negative": [
+          "¿Quieres que te recoja en la estación?",
+          "¿Le gustaría que hiciéramos la reunión el lunes?"
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-072",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Es importante destacar que\"",
+      "message": {
+        "es": "Anunciar que algo es importante retrasa el dato; di el dato.",
+        "en": "Announcing that something matters delays it; state the point."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:es|resulta) (?:importante|fundamental|esencial|crucial|clave|vital|relevante) (?:destacar|señalar|mencionar|subrayar|resaltar|recordar|tener en cuenta|enfatizar|remarcar|notar) que(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Es importante destacar que el plazo es improrrogable.",
+          "Resulta fundamental recordar que la oferta caduca hoy."
+        ],
+        "negative": [
+          "Es importante que firmes antes del viernes.",
+          "Recuerda que la oferta caduca hoy."
+        ]
+      },
+      "aliases": ["LEX-es-028"]
+    },
+    {
+      "id": "GW-ES-073",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Cabe destacar que\" and similar announcers",
+      "message": {
+        "es": "Fórmulas como «cabe destacar que» o «vale la pena mencionar que» suelen sobrar delante de la información.",
+        "en": "Phrases like \"cabe destacar que\" or \"vale la pena mencionar que\" can usually go."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])cabe (?:destacar|señalar|mencionar|resaltar|subrayar|recordar|apuntar|precisar) que|(?<![\\p{L}])(?:vale|merece) la pena (?:mencionar|destacar|señalar|recordar|resaltar|subrayar) que|(?<![\\p{L}])conviene (?:mencionar|destacar|subrayar|resaltar) que",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Cabe destacar que la tienda cierra en agosto.",
+          "Vale la pena mencionar que el aparcamiento es gratuito."
+        ],
+        "negative": ["La tienda cierra en agosto.", "No cabe duda de que llegará tarde."]
+      },
+      "aliases": ["LEX-es-027", "LEX-es-029", "LOC-es-13"]
+    },
+    {
+      "id": "GW-ES-074",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"En el mundo actual\" opener",
+      "message": {
+        "es": "Arrancar con «en el mundo actual» o «en la era digital» no dice nada del asunto; empieza por el hecho.",
+        "en": "Opening with \"en el mundo actual\" or \"en la era digital\" says nothing about the subject; start with the fact."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])en (?:el|este|nuestro) (?:mundo|panorama|universo|paisaje) (?:actual|de hoy|moderno|contemporáneo|digital|globalizado|cambiante|empresarial actual|cada vez más (?:digital|conectado|competitivo|globalizado|interconectado))(?![\\p{L}])|(?<![\\p{L}])en la era (?:digital|actual|moderna|de la información|de la inteligencia artificial|de la IA)(?![\\p{L}])|(?<![\\p{L}])en un mundo (?:cada vez más|que cambia|tan cambiante|globalizado|cambiante|hiperconectado|interconectado)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "En el mundo actual, la atención al cliente lo es todo.",
+          "En un mundo cada vez más conectado, la privacidad importa."
+        ],
+        "negative": [
+          "En el mundo rural, el autobús pasa dos veces al día.",
+          "En la era de los dinosaurios no había flores."
+        ]
+      },
+      "aliases": ["LEX-es-026"]
+    },
+    {
+      "id": "GW-ES-075",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"En constante evolución\"",
+      "message": {
+        "es": "«En constante evolución» es una muletilla; concreta qué cambia y con qué frecuencia.",
+        "en": "\"En constante evolución\" is filler; say what changes and how often."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:en|de) (?:constante|continua|permanente|perpetua) (?:evolución|transformación|cambio|movimiento)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El sector vive en constante evolución.",
+          "Es un mercado en continua transformación."
+        ],
+        "negative": ["El sector cambia cada año.", "La transformación del barrio fue lenta."]
+      },
+      "aliases": ["LEX-es-025"]
+    },
+    {
+      "id": "GW-ES-076",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Juega un papel crucial\"",
+      "message": {
+        "es": "«Desempeña un papel fundamental» no explica nada; di qué hace exactamente.",
+        "en": "\"Plays a crucial role\" explains nothing; say what it actually does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:juega|juegan|jugó|jugaron|jugará|desempeña|desempeñan|desempeñó|desempeñará|cumple|cumplen) un (?:papel|rol) (?:crucial|fundamental|clave|esencial|vital|determinante|decisivo|primordial|central|importante|protagónico|crítico)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La logística juega un papel crucial en la campaña.",
+          "El equipo desempeña un rol fundamental en la empresa."
+        ],
+        "negative": [
+          "Ana tiene un papel pequeño en la obra.",
+          "El papel de la logística es mover la mercancía."
+        ]
+      },
+      "aliases": ["LEX-es-024", "LOC-es-04"]
+    },
+    {
+      "id": "GW-ES-077",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Un abanico de posibilidades\"",
+      "message": {
+        "es": "Las posibilidades «infinitas» o el «abanico de posibilidades» son vagos; nombra dos o tres concretas.",
+        "en": "\"Endless possibilities\" is vague; name two or three real ones."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])un (?:amplio |extenso |vasto |gran |enorme )?(?:abanico|sinfín|mundo|universo|océano) de (?:posibilidades|oportunidades|opciones)(?![\\p{L}])|(?<![\\p{L}])(?:posibilidades|oportunidades) (?:infinitas|ilimitadas|sin límites)(?![\\p{L}])|(?<![\\p{L}])las posibilidades son (?:infinitas|ilimitadas|casi infinitas)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Esta herramienta abre un abanico de posibilidades.",
+          "Con este plan, las posibilidades son infinitas."
+        ],
+        "negative": [
+          "Tenemos tres opciones para el viaje.",
+          "Hay un abanico en el cajón de la cómoda."
+        ]
+      },
+      "aliases": ["LEX-es-043"]
+    },
+    {
+      "id": "GW-ES-078",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Sumérgete en\" invitation",
+      "message": {
+        "es": "Invitar a «sumergirse» o «adentrarse» en un tema es un adorno; ve al contenido.",
+        "en": "Inviting the reader to \"dive into\" a topic is ornament; get to the content."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:sumérgete|sumérgase|sumérjanse|sumergíos|sumerjámonos|adéntrate|adéntrese|adéntrense|adentraos|adentrémonos|vamos a sumergirnos|vamos a adentrarnos) en (?:el|la|los|las|este|esta|un|una|nuestro|nuestra)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Sumérgete en el fascinante universo del café.",
+          "Adentrémonos en los detalles del plan."
+        ],
+        "negative": ["Sumergió la tela en el tinte.", "Se adentraron en el bosque al anochecer."]
+      }
+    },
+    {
+      "id": "GW-ES-079",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Exploremos\" section opener",
+      "message": {
+        "es": "«Exploremos juntos…» anuncia el contenido en vez de darlo; empieza por la primera idea útil.",
+        "en": "\"Exploremos juntos…\" announces the content instead of giving it; start with the first useful point."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[.!?:] {1,3})(?:exploremos|descubramos) (?:juntos |juntas )?(?:a fondo |en detalle )?(?:cómo|qué|por qué|cuáles|los|las|el|la|algunos|algunas)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Exploremos cómo funciona el nuevo panel.",
+          "Descubramos juntos las ventajas del plan."
+        ],
+        "negative": ["Exploramos la zona durante la mañana.", "Veamos los números del trimestre."]
+      }
+    },
+    {
+      "id": "GW-ES-080",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Desbloquea tu potencial\"",
+      "message": {
+        "es": "«Desbloquear el potencial» es jerga promocional; di qué podrá hacer la persona.",
+        "en": "\"Unlock your potential\" is promotional jargon; say what the person will be able to do."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:desbloquea|desbloquear|desbloquee|desbloqueando|libera|liberar|libere|maximiza|maximizar|maximice) (?:todo )?(?:el|tu|su|vuestro|nuestro) (?:verdadero |máximo |pleno )?potencial(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Desbloquea todo tu potencial con este curso.",
+          "La formación permite liberar el potencial del equipo."
+        ],
+        "negative": [
+          "El potencial de crecimiento es limitado.",
+          "Libera espacio en el disco antes de instalar."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-081",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Al siguiente nivel\"",
+      "message": {
+        "es": "«Llevar algo al siguiente nivel» no dice qué mejora; nombra el cambio.",
+        "en": "\"Take it to the next level\" does not say what improves; name the change."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:lleva|llevar|llevará|llevan|llevamos|llevarán|lleve|llevando|llevó|eleva|elevar|elevará|elevan)(?: \\p{L}{1,30}){0,3}? (?:al (?:siguiente|próximo|otro) nivel|a otro nivel|a un nuevo nivel)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Lleva tu negocio al siguiente nivel.",
+          "Esta función llevará la experiencia a otro nivel."
+        ],
+        "negative": [
+          "El jugador pasa al siguiente nivel tras vencer al jefe.",
+          "El ascensor sube al siguiente nivel del aparcamiento."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-082",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Una nueva era\" claim",
+      "message": {
+        "es": "Proclamar «una nueva era» o «un antes y un después» exagera; describe el cambio y su alcance.",
+        "en": "Announcing \"a new era\" overstates; describe the change and its reach."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:marca|marcó|marcará|inaugura|inauguró|abre|abrió|supone|supuso|representa|representó) (?:el (?:inicio|comienzo|principio) de )?una nueva era(?![\\p{L}])|(?<![\\p{L}])marc(?:a|ó|ará|an|aron) un antes y un después(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Esta aplicación marca una nueva era en la banca.",
+          "El lanzamiento supuso el inicio de una nueva era para la marca."
+        ],
+        "negative": [
+          "La nueva era del jazz empezó en los años cuarenta.",
+          "Marca la casilla antes de enviar."
+        ]
+      },
+      "aliases": ["LEX-es-037", "LOC-es-12"]
+    },
+    {
+      "id": "GW-ES-083",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-033",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Hacia un futuro mejor\"",
+      "message": {
+        "es": "Las promesas de «un futuro más brillante» no informan; di qué cambiará y cuándo.",
+        "en": "Promises of \"a brighter future\" carry no information; say what will change and when."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:abre|abrió|abrirá|abren|allana|allanó|allanará|pavimenta) el camino hacia (?:un|una|nuevas|nuevos)(?![\\p{L}])|(?<![\\p{L}])(?:hacia|construir|construyamos|construiremos) un futuro (?:mejor|más brillante|brillante|prometedor|más prometedor|más sostenible|más justo|lleno de posibilidades)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El acuerdo abre el camino hacia un modelo más sostenible.",
+          "Juntos construiremos un futuro más brillante."
+        ],
+        "negative": [
+          "La carretera abre el camino hacia el pueblo.",
+          "El futuro de la empresa depende del pedido."
+        ]
+      },
+      "aliases": ["LEX-es-035", "LEX-es-047", "LOC-es-06"]
+    },
+    {
+      "id": "GW-ES-084",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Retos y oportunidades\" pairing",
+      "message": {
+        "es": "El par «retos y oportunidades» se repite tanto que ya no dice nada; nombra cuáles.",
+        "en": "The pair \"challenges and opportunities\" is so common it says nothing; name them."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:retos|desafíos) y oportunidades(?![\\p{L}])|(?<![\\p{L}])oportunidades y (?:retos|desafíos)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El informe repasa los retos y oportunidades del sector.",
+          "La IA plantea desafíos y oportunidades."
+        ],
+        "negative": ["Los retos del trimestre son dos.", "Hay oportunidades de empleo en la zona."]
+      },
+      "aliases": ["LEX-es-046"]
+    },
+    {
+      "id": "GW-ES-085",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Inflated \"enfoque holístico\"",
+      "message": {
+        "es": "«Enfoque holístico» o «visión 360» suenan a folleto; explica qué partes abarca.",
+        "en": "\"Holistic approach\" or \"360 view\" reads like a brochure; say which parts it covers."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:enfoque|visión|abordaje|perspectiva|estrategia|solución|mirada) (?:holístic[ao]|sinérgic[ao]|360|de 360 grados)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Proponemos un enfoque holístico del bienestar.",
+          "Ofrecemos una visión 360 del cliente."
+        ],
+        "negative": [
+          "La medicina holística tiene seguidores.",
+          "Tiene una visión clara del proyecto."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-086",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Intensified inflated adjective",
+      "message": {
+        "es": "Un adjetivo grandilocuente reforzado con «verdaderamente» o «increíblemente» suena a publicidad; muestra el hecho que lo justifica.",
+        "en": "An inflated adjective boosted by \"truly\" or \"incredibly\" sounds like advertising; show the fact behind it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:verdaderamente|realmente|increíblemente|absolutamente|sumamente|tremendamente|enormemente|extraordinariamente|altamente) (?:fascinante|apasionante|asombros[ao]|impresionante|revolucionari[ao]|transformador[ao]?|innovador[ao]?|crucial|fundamental|esencial|vital|vibrante|enriquecedor[ao]?|inspirador[ao]?|poderos[ao]|únic[ao]|excepcional)(?:s|es)?(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El resultado es verdaderamente fascinante.",
+          "Fue una experiencia increíblemente enriquecedora."
+        ],
+        "negative": ["El resultado es fascinante para los niños.", "Realmente no sé qué pasó."]
+      }
+    },
+    {
+      "id": "GW-ES-087",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-007",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Doubled promotional adjectives",
+      "message": {
+        "es": "Dos adjetivos de folleto seguidos («única e inolvidable») suenan a plantilla; describe la experiencia.",
+        "en": "Two brochure adjectives in a row (\"unique and unforgettable\") sound templated; describe the experience."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:una|un) (?:experiencia|aventura|viaje|momento) (?:única|único|inolvidable|inigualable|incomparable|irrepetible|transformadora|transformador) (?:e|y) (?:inolvidable|irrepetible|inigualable|única|único|enriquecedora|enriquecedor|transformadora|transformador)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Vive una experiencia única e inolvidable.",
+          "Te espera una aventura única y enriquecedora."
+        ],
+        "negative": ["Fue una experiencia única.", "El viaje fue largo e incómodo."]
+      }
+    },
+    {
+      "id": "GW-ES-088",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Sin más preámbulos\"",
+      "message": {
+        "es": "«Sin más preámbulos» es en sí un preámbulo; empieza directamente.",
+        "en": "\"Without further ado\" is itself a preamble; just start."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])sin más preámbulos(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Sin más preámbulos, empecemos.", "Y ahora, sin más preámbulos, la lista."],
+        "negative": ["Empecemos por la cocina.", "Fue directo, sin rodeos."]
+      }
+    },
+    {
+      "id": "GW-ES-089",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"En este artículo exploraremos\" opener",
+      "message": {
+        "es": "Anunciar lo que el texto va a contar retrasa el contenido; cuéntalo.",
+        "en": "Announcing what the text will cover delays it; cover it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:en (?:esta|este) (?:guía|artículo|publicación|entrada|post|texto)|a lo largo de (?:esta|este) (?:guía|artículo|texto)),? (?:exploraremos|descubrirás|veremos|analizaremos|te contamos|te explicamos|aprenderás|te mostraremos|repasaremos)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "En este artículo, exploraremos las claves del ahorro.",
+          "En esta guía descubrirás cómo plantar tomates."
+        ],
+        "negative": [
+          "Este artículo trata del ahorro doméstico.",
+          "En esta guía faltan dos capítulos."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-090",
+      "status": "active",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Por último, pero no menos importante\"",
+      "message": {
+        "es": "Esta fórmula traduce «last but not least»; basta con «por último».",
+        "en": "This formula translates \"last but not least\"; \"por último\" is enough."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:por último|finalmente|y por último),? pero no (?:por ello |por eso )?menos importante(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Por último, pero no menos importante, el presupuesto.",
+          "Y por último pero no menos importante: gracias a todos."
+        ],
+        "negative": ["Por último, el presupuesto.", "Es el último, pero no el peor."]
+      }
+    },
+    {
+      "id": "GW-ES-091",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-011",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Imagina un mundo\" hook",
+      "message": {
+        "es": "Abrir con «Imagina un mundo donde…» es un gancho publicitario; plantea el problema real.",
+        "en": "Opening with \"Imagine a world where…\" is an advertising hook; state the real problem."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:imagina|imagine|imaginad|imaginen|imaginemos) (?:por un momento )?(?:un mundo|una ciudad|una empresa|un lugar|un futuro|poder) (?:en (?:el|la) que|donde|sin|que)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Imagina un mundo donde las facturas se pagan solas.",
+          "Imaginemos por un momento una ciudad sin coches."
+        ],
+        "negative": ["No me imagino un mundo sin música.", "Imagina que llegas tarde: avisa antes."]
+      }
+    },
+    {
+      "id": "GW-ES-092",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"¿Alguna vez te has preguntado…?\" hook",
+      "message": {
+        "es": "La pregunta retórica de arranque retrasa la información; empieza por la respuesta.",
+        "en": "A rhetorical opening question delays the information; start with the answer."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¿(?:alguna vez (?:te has|se ha|os habéis|se han) (?:preguntado|parado a pensar)|(?:te has|se ha|os habéis|se han) (?:preguntado|parado a pensar) (?:alguna vez|por qué|cómo|qué|cuál|cuánto|cuántos|cuántas|en qué|en lo que|en cómo|en cuánto))(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "¿Alguna vez te has preguntado por qué el pan sube?",
+          "¿Te has parado a pensar en lo que gastas en café?"
+        ],
+        "negative": [
+          "¿Le has preguntado a Marta si viene?",
+          "¿Te has preguntado a ti misma qué quieres?"
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-093",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-011",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Prepárate para descubrir\"",
+      "message": {
+        "es": "«Prepárate para descubrir…» promete una sorpresa en lugar de dar el dato.",
+        "en": "\"Get ready to discover…\" promises a surprise instead of giving the fact."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])prepár(?:ate|ese|aos|ense) para (?:descubrir|sorprenderte|sorprenderse|conocer|vivir|disfrutar|explorar|asombrarte|enamorarte)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Prepárate para descubrir los secretos del vino.",
+          "Prepárese para vivir una experiencia distinta."
+        ],
+        "negative": ["Prepárate para el examen del martes.", "Prepárese para salir a las seis."]
+      }
+    },
+    {
+      "id": "GW-ES-094",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-021",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Self-answered one-word question",
+      "message": {
+        "es": "La pregunta corta que se responde sola («¿La clave? …») es un tic; escribe la frase entera.",
+        "en": "A short question answered at once (\"The key? …\") is a tic; write the full sentence."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¿(?:el|la|los|las|su|tu|mi|nuestro|nuestra) (?:resultado|resultados|clave|secreto|respuesta|truco|motivo|razón|diferencia|solución|problema|conclusión|lección|objetivo|beneficio|ventaja)\\?",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["¿El resultado? Un 30 % más de ventas.", "¿La clave? Escuchar al cliente."],
+        "negative": [
+          "¿La clave del garaje está en el cajón?",
+          "¿Cuál fue el resultado del partido?"
+        ]
+      },
+      "aliases": ["LOC-es-07"]
+    },
+    {
+      "id": "GW-ES-095",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"No es solo X, es Y\"",
+      "message": {
+        "es": "El contraste «no es solo X, es Y» engrandece sin aportar; di qué es y por qué importa.",
+        "en": "The \"not just X, it is Y\" contrast inflates without adding; say what it is and why it matters."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])no (?:es|son|era|fue|será|se trata) (?:solo|sólo|solamente|simplemente|únicamente|meramente)(?: de)? [^.!?\\n;:]{1,80}?[,;:—–] (?:es|son|era|fue|será|se trata de) ",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "No es solo una aplicación, es una nueva forma de trabajar.",
+          "Esto no se trata solo de ahorrar, se trata de vivir mejor."
+        ],
+        "negative": [
+          "No es solo una cuestión de dinero, sino de tiempo.",
+          "No es solo mío, Ana también lo pagó."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-096",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"No es X, es Y\"",
+      "message": {
+        "es": "El molde «no es X, es Y» funciona una vez; repetido, suena a eslogan.",
+        "en": "The \"it is not X, it is Y\" mold works once; repeated, it sounds like a slogan."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[.!?] {1,3})no (?:es|son|se trata de) (?:(?:un|una|el|la|los|las|unos|unas) )?[^.!?\\n,;:]{1,60}[,;:—–] (?:es|son|se trata de) ",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["No es un gasto, es una inversión.", "No son clientes, son socios."],
+        "negative": [
+          "No es un gasto que podamos asumir este mes.",
+          "No sabemos si es un gasto o una inversión."
+        ]
+      },
+      "notes": "Candidate: a plain factual correction (\"No es mi coche, es el de Pedro\") has the same surface. Needs density or genre context.",
+      "aliases": ["LOC-es-01"]
+    },
+    {
+      "id": "GW-ES-097",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"No se trata de X, se trata de Y\"",
+      "message": {
+        "es": "El paralelismo «no se trata de…, se trata de…» es un recurso de discurso motivacional; simplifica.",
+        "en": "The \"it is not about X, it is about Y\" parallel is a pep-talk device; simplify."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])no se trata de [^.!?\\n;:]{1,80}?[,;:—–] se trata de ",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "No se trata de vender más, se trata de vender mejor.",
+          "No se trata de trabajar más horas; se trata de organizarlas."
+        ],
+        "negative": [
+          "No se trata de ganar, sino de participar.",
+          "No se trata de un error del sistema."
+        ]
+      }
+    },
+    {
+      "id": "GW-ES-098",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Lejos de ser\" opener",
+      "message": {
+        "es": "«Lejos de ser un simple…» refuta una idea que nadie planteó; afirma directamente.",
+        "en": "\"Far from being a mere…\" refutes an idea nobody raised; state the point directly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[.!?] {1,3})lejos de ser (?:un|una|solo|sólo|simplemente|meramente|una simple|un simple|un mero|una mera)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Lejos de ser un simple trámite, la firma define el proyecto.",
+          "Lejos de ser una moda, el teletrabajo llegó para quedarse."
+        ],
+        "negative": ["El hotel está lejos de ser barato.", "Vive lejos de su familia."]
+      }
+    },
+    {
+      "id": "GW-ES-099",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Ya seas X o Y\" audience sweep",
+      "message": {
+        "es": "«Ya seas principiante o experto» intenta abarcar a todos; di para quién es de verdad.",
+        "en": "\"Whether you are a beginner or an expert\" tries to cover everyone; say who it is really for."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])ya (?:seas|seáis) [^.!?\\n]{1,60}? o ",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ya seas principiante o experto, este curso es para ti.",
+          "Ya seáis dos o veinte, tenemos mesa."
+        ],
+        "negative": [
+          "Ya sea por correo o por teléfono, responde hoy.",
+          "Si eres principiante, empieza por aquí."
+        ]
+      },
+      "aliases": ["LOC-es-10"]
+    },
+    {
+      "id": "GW-ES-100",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Más que un X, es un Y\"",
+      "message": {
+        "es": "«Más que una herramienta, es una filosofía» engrandece; describe lo que hace.",
+        "en": "\"More than a tool, it is a philosophy\" inflates; describe what it does."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])más que (?:un|una|unos|unas) [\\p{L}]{2,30}(?: [\\p{L}]{2,30}){0,2}, (?:es|son|se trata de|representa|constituye) (?:un|una|el|la|todo)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Más que una herramienta, es una filosofía de trabajo.",
+          "Más que un hotel, es un hogar."
+        ],
+        "negative": ["Gana más que un médico.", "Llegó más que un poco tarde."]
+      },
+      "notes": "Candidate: also used in careful human prose; only frequency makes it a tell."
+    },
+    {
+      "id": "GW-ES-101",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"Desde X hasta Y\" sweep",
+      "message": {
+        "es": "Enumerar extremos («desde pequeñas tiendas hasta multinacionales») sugiere amplitud sin probarla.",
+        "en": "Listing extremes (\"from small shops to multinationals\") suggests breadth without proving it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[.!?] {1,3})desde (?:los |las |el |la |pequeñ[ao]s |grandes )?[\\p{L}-]{3,30}(?: [\\p{L}-]{2,30}){0,3} hasta (?:los |las |el |la |grandes )?[\\p{L}-]{3,30}(?: [\\p{L}-]{2,30}){0,3}, ",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Desde pequeñas tiendas hasta grandes multinacionales, todos usan la plataforma.",
+          "Desde estudiantes hasta jubilados, el curso atrae a todos."
+        ],
+        "negative": [
+          "Abrimos de lunes a viernes.",
+          "El tren va desde Madrid hasta Toledo en media hora."
+        ]
+      },
+      "notes": "Candidate: \"Desde el lunes hasta el viernes, …\" has the same shape.",
+      "aliases": ["LOC-es-03"]
+    },
+    {
+      "id": "GW-ES-102",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": "GW-CON-020",
+      "severity": "info",
+      "action": "suggest",
+      "title": "\"No solo… sino también\" density",
+      "message": {
+        "es": "La pareja «no solo… sino también» es correcta; vigila que no se repita en cada párrafo.",
+        "en": "The \"no solo… sino también\" pair is correct; watch that it does not recur in every paragraph."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])no (?:solo|sólo|solamente|únicamente) [^.!?\\n]{1,100}? sino (?:que )?también(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El plan no solo reduce costes, sino también plazos.",
+          "No solo vino Ana, sino también su hermano."
+        ],
+        "negative": ["El plan reduce costes y plazos.", "Vino Ana con su hermano."]
+      },
+      "notes": "Candidate: ordinary grammar; only meaningful as a frequency signal.",
+      "aliases": ["LEX-es-040", "LEX-es-041", "LOC-es-02"]
+    },
+    {
+      "id": "GW-ES-103",
+      "status": "active",
+      "family": "citation",
+      "concept": "GW-CON-002",
+      "severity": "minor",
+      "action": "verify",
+      "title": "Unnamed experts or studies",
+      "message": {
+        "es": "La afirmación se apoya en «expertos» o «estudios» sin nombrarlos; indica la fuente o rebaja la afirmación.",
+        "en": "The claim rests on unnamed \"experts\" or \"studies\"; name the source or soften the claim."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])según (?:los |muchos |algunos |varios |diversos )?(?:expertos|especialistas|estudios|investigaciones|analistas|científicos|investigadores)(?=[,.;:])|(?<![\\p{L}])(?:los|muchos|numerosos|diversos|varios|algunos) (?:expertos|especialistas|estudios|investigadores|científicos) (?:coinciden|aseguran|afirman|señalan|sostienen|recomiendan|demuestran|muestran|confirman|indican|sugieren) (?:en )?que(?![\\p{L}])|(?<![\\p{L}])está (?:científicamente )?(?:demostrado|probado|comprobado) que(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Según los expertos, el ahorro mejora la salud mental.",
+          "Numerosos estudios demuestran que leer reduce el estrés."
+        ],
+        "negative": [
+          "Según el informe anual del ayuntamiento, el ahorro creció.",
+          "Los expertos del taller revisaron el motor."
+        ]
+      },
+      "aliases": ["LEX-es-048", "LOC-es-05"]
+    },
+    {
+      "id": "GW-ES-104",
+      "status": "active",
+      "family": "placeholder",
+      "concept": "GW-CON-014",
+      "severity": "major",
+      "action": "verify",
+      "title": "Unfilled bracket placeholder",
+      "message": {
+        "es": "Queda un marcador entre corchetes sin rellenar; sustitúyelo por el dato real o pide el dato.",
+        "en": "A bracketed placeholder is still unfilled; replace it with the real value or ask for it."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "\\[(?:nombre(?: [\\p{L} ]{1,30})?|tu nombre|su nombre|apellidos?|empresa|nombre de (?:la empresa|empresa|cliente|el cliente)|fecha(?: [\\p{L} ]{1,20})?|dirección|cargo|teléfono|correo(?: electrónico)?|ciudad|enlace|producto|cantidad|importe|precio|número(?: de [\\p{L} ]{1,20})?|insertar[^\\]\\n]{0,40}|añadir[^\\]\\n]{0,40}|completar[^\\]\\n]{0,40}|incluir[^\\]\\n]{0,40}|pendiente[^\\]\\n]{0,40})\\](?!\\()",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Un saludo,\n[Tu nombre]", "La entrega será el [fecha de entrega]."],
+        "negative": [
+          "Un saludo,\nLucía Romero",
+          "Consulta la [ficha del producto](https://example.com/ficha) antes de pagar."
+        ]
+      },
+      "notes": "The \"(?!\\()\" guard leaves Markdown link text alone."
+    },
+    {
+      "id": "GW-ES-105",
+      "status": "active",
+      "family": "placeholder",
+      "concept": "GW-CON-014",
+      "severity": "major",
+      "action": "verify",
+      "title": "Parenthesized fill-in note",
+      "message": {
+        "es": "Queda una indicación de relleno entre paréntesis («tu nombre aquí»); complétala antes de enviar.",
+        "en": "A parenthesized fill-in note (\"your name here\") remains; complete it before sending."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "\\((?:inserta |insertar |añade |añadir |escribe |pon )?(?:tu|su|vuestro|el|la) (?:nombre|empresa|firma|cargo|fecha|enlace|teléfono) aquí\\)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Firma: (tu nombre aquí)", "Fecha límite: (inserta la fecha aquí)"],
+        "negative": ["Firma: Lucía Romero", "Escribe tu nombre aquí con letra clara."]
+      }
+    },
+    {
+      "id": "GW-ES-106",
+      "status": "active",
+      "family": "register",
+      "concept": "GW-CON-039",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "\"Ustedes\" with a \"vosotros\" verb",
+      "message": {
+        "es": "«Ustedes» concuerda con el verbo en tercera persona: «ustedes tienen», no «ustedes tenéis».",
+        "en": "\"Ustedes\" takes a third-person verb: \"ustedes tienen\", not \"ustedes tenéis\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])ustedes (?:tenéis|sois|podéis|queréis|sabéis|habéis|estáis|vais|hacéis|decís|venís|veis|necesitáis|debéis)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Ustedes tenéis razón.", "¿Ustedes sabéis dónde está la parada?"],
+        "negative": ["Ustedes tienen razón.", "Vosotros sabéis dónde está la parada."]
+      },
+      "notes": "Heard in western Andalusia and the Canaries; edited text keeps standard agreement unless it quotes speech."
+    },
+    {
+      "id": "GW-ES-107",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-035",
+      "severity": "info",
+      "action": "verify",
+      "title": "Tú and usted in the same paragraph",
+      "message": {
+        "es": "En el mismo párrafo conviven «usted» y formas de «tú»; comprueba qué tratamiento corresponde al destinatario.",
+        "en": "The same paragraph mixes \"usted\" with \"tú\" forms; check which address the reader should get."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])usted(?![\\p{L}])[^\\n]{1,160}?(?<![\\p{L}])(?:tú|contigo|tienes|puedes|quieres|necesitas|debes|sabes|eres|estás|tu|tus|te gustaría)(?![\\p{L}])|(?<![\\p{L}])(?:tú|contigo|tienes|puedes|quieres|necesitas|debes|eres|estás)(?![\\p{L}])[^\\n]{1,160}?(?<![\\p{L}])usted(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Le confirmamos que usted ya está inscrito y puedes pagar en la web.",
+          "Si quieres cambiar la cita, usted debe llamar antes."
+        ],
+        "negative": [
+          "Le confirmamos que usted ya está inscrito y puede pagar en la web.",
+          "Si quieres cambiar la cita, llama antes."
+        ]
+      },
+      "notes": "Candidate: reported speech and quoted dialogue mix forms legitimately. \"Ustedes\" is excluded because it is the plural of tú in the Americas."
+    },
+    {
+      "id": "GW-ES-108",
+      "status": "candidate",
+      "family": "register",
+      "concept": "GW-CON-035",
+      "severity": "info",
+      "action": "verify",
+      "title": "\"Vos\" with a tú verb",
+      "message": {
+        "es": "El pronombre «vos» va con sus propias formas verbales («vos tenés»); mezclarlas con las de «tú» rompe la variedad.",
+        "en": "\"Vos\" takes its own verb forms (\"vos tenés\"); mixing them with \"tú\" forms breaks the variety."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])vos (?:tienes|eres|puedes|quieres|sabes|vienes|haces|dices)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Vos tienes que venir mañana.", "¿Vos sabes dónde queda?"],
+        "negative": ["Vos tenés que venir mañana.", "¿Vos sabés dónde queda?"]
+      },
+      "notes": "Candidate: regional voseo patterns vary (Chilean verbal voseo differs)."
+    },
+    {
+      "id": "GW-ES-109",
+      "status": "candidate",
+      "family": "structure",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Title case in a Spanish heading",
+      "message": {
+        "es": "En español los títulos van en minúscula salvo la primera palabra y los nombres propios.",
+        "en": "Spanish headings capitalize only the first word and proper names."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "title-case-heading",
+        "params": {
+          "language": "es"
+        }
+      },
+      "examples": {
+        "positive": [
+          "# Guía Completa Para Empezar Con El Huerto",
+          "## Cómo Elegir La Mejor Tarifa De Luz"
+        ],
+        "negative": ["# Guía para empezar con el huerto", "## Cómo elegir la tarifa de luz"]
+      },
+      "notes": "Candidate until the engine check handles Spanish function words and proper names."
+    },
+    {
+      "id": "GW-ES-110",
+      "status": "candidate",
+      "family": "structure",
+      "concept": "GW-CON-028",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Two-part heading with a colon",
+      "message": {
+        "es": "El título en dos partes con dos puntos («Ahorro: todo lo que necesitas saber») es una plantilla; un título simple suele bastar.",
+        "en": "A two-part heading with a colon is a template; a plain heading usually works."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "heading-colon-title",
+        "params": {}
+      },
+      "examples": {
+        "positive": [
+          "## Ahorro energético: todo lo que necesitas saber",
+          "## El huerto urbano: una guía completa"
+        ],
+        "negative": ["## Ahorro energético en casa", "## Horario: de 9:00 a 14:00 h"]
+      },
+      "notes": "Candidate: label headings such as \"Horario: …\" are legitimate."
+    },
+    {
+      "id": "GW-ES-111",
+      "status": "candidate",
+      "family": "structure",
+      "concept": "GW-CON-024",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Repeated sentence opener",
+      "message": {
+        "es": "Varias frases seguidas empiezan igual; varía el arranque si la repetición no es intencionada.",
+        "en": "Several consecutive sentences start the same way; vary the opening unless the repetition is deliberate."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "repeated-opener",
+        "params": {}
+      },
+      "examples": {
+        "positive": [
+          "Además, el plan es barato. Además, es rápido. Además, es flexible.",
+          "Es fácil. Es rápido. Es seguro. Es tuyo."
+        ],
+        "negative": [
+          "El plan es barato y rápido. También admite cambios.",
+          "Primero se mide, luego se corta y al final se lija."
+        ]
+      },
+      "notes": "Candidate: refrains and parallel instructions are legitimate."
+    },
+    {
+      "id": "GW-ES-112",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Inflated adjective",
+      "message": {
+        "es": "Este adjetivo suele inflar el tono; consérvalo solo si un hecho del texto lo respalda.",
+        "en": "This adjective tends to inflate the tone; keep it only when a fact in the text backs it."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "fundamental",
+          "esencial",
+          "crucial",
+          "innovador",
+          "revolucionario",
+          "disruptivo",
+          "transformador",
+          "holístico",
+          "multifacético",
+          "vibrante",
+          "fascinante",
+          "apasionante",
+          "vanguardista",
+          "sinérgico",
+          "robusto",
+          "dinámico"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "fundamentales",
+          "esenciales",
+          "cruciales",
+          "innovadora",
+          "innovadores",
+          "innovadoras",
+          "revolucionaria",
+          "revolucionarios",
+          "revolucionarias",
+          "disruptiva",
+          "disruptivos",
+          "disruptivas",
+          "transformadora",
+          "transformadores",
+          "transformadoras",
+          "holística",
+          "holísticos",
+          "holísticas",
+          "multifacética",
+          "multifacéticos",
+          "multifacéticas",
+          "vibrantes",
+          "fascinantes",
+          "apasionantes",
+          "vanguardistas",
+          "sinérgica",
+          "sinérgicos",
+          "sinérgicas",
+          "robusta",
+          "robustos",
+          "robustas",
+          "dinámica",
+          "dinámicos",
+          "dinámicas"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "Una propuesta innovadora y disruptiva.",
+          "Un barrio vibrante y multifacético."
+        ],
+        "negative": [
+          "Una propuesta barata y rápida de montar.",
+          "Un barrio tranquilo con dos mercados."
+        ]
+      },
+      "notes": "Candidate: ordinary vocabulary in technical and literary prose. Only density against an author baseline could justify promotion.",
+      "aliases": [
+        "LEX-es-001",
+        "LEX-es-002",
+        "LEX-es-003",
+        "LEX-es-004",
+        "LEX-es-005",
+        "LEX-es-006",
+        "LEX-es-007",
+        "LEX-es-009",
+        "LEX-es-010",
+        "LEX-es-011",
+        "LEX-es-012",
+        "LEX-es-045"
+      ]
+    },
+    {
+      "id": "GW-ES-113",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-025",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Business buzz verb",
+      "message": {
+        "es": "Verbos como «potenciar» o «apalancar» ocultan la acción concreta; di qué se hace.",
+        "en": "Verbs like \"potenciar\" or \"apalancar\" hide the concrete action; say what is done."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": [
+          "potenciar",
+          "fomentar",
+          "optimizar",
+          "impulsar",
+          "apalancar",
+          "empoderar",
+          "catalizar"
+        ],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": [
+          "potencian",
+          "potenció",
+          "potenciando",
+          "potenciamos",
+          "fomenta",
+          "fomentan",
+          "fomentó",
+          "fomentando",
+          "fomentamos",
+          "optimiza",
+          "optimizan",
+          "optimizó",
+          "optimizando",
+          "optimizamos",
+          "impulsa",
+          "impulsan",
+          "impulsó",
+          "impulsando",
+          "impulsamos",
+          "apalanca",
+          "apalancan",
+          "apalancó",
+          "apalancando",
+          "apalancamos",
+          "empodera",
+          "empoderan",
+          "empoderó",
+          "empoderando",
+          "empoderamos",
+          "cataliza",
+          "catalizan",
+          "catalizó",
+          "catalizando"
+        ]
+      },
+      "examples": {
+        "positive": [
+          "Queremos potenciar la colaboración entre áreas.",
+          "La plataforma empodera a los equipos."
+        ],
+        "negative": [
+          "Queremos que las áreas compartan el calendario.",
+          "La plataforma deja a cada equipo publicar sus turnos."
+        ]
+      },
+      "notes": "Candidate: each verb has literal uses (a catalyst catalyses; a lever apalanca).",
+      "aliases": ["LEX-es-017", "LEX-es-018", "LEX-es-019", "LEX-es-020"]
+    },
+    {
+      "id": "GW-ES-114",
+      "status": "candidate",
+      "family": "lexicon",
+      "concept": "GW-CON-025",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Abstract buzz noun",
+      "message": {
+        "es": "Sustantivos como «ecosistema», «sinergia» o «paradigma» son vagos fuera de su campo; nombra las piezas.",
+        "en": "Nouns like \"ecosistema\", \"sinergia\" or \"paradigma\" are vague outside their field; name the parts."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["ecosistema", "sinergia", "paradigma", "panorama"],
+        "wholeWord": true,
+        "caseSensitive": false,
+        "inflect": ["ecosistemas", "sinergias", "paradigmas", "panoramas"]
+      },
+      "examples": {
+        "positive": ["Buscamos sinergias en el ecosistema digital.", "Es un cambio de paradigma."],
+        "negative": ["Buscamos proveedores en la comarca.", "Es un cambio de horario."]
+      },
+      "notes": "Candidate: \"ecosistema\" is literal in biology, \"panorama\" in geography.",
+      "aliases": ["LEX-es-014", "LEX-es-015"]
+    },
+    {
+      "id": "GW-ES-115",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Stock connector at sentence start",
+      "message": {
+        "es": "El conector de arranque se repite con facilidad; comprueba que cada uno marca una relación real.",
+        "en": "Sentence-initial connectors repeat easily; check that each marks a real relation."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n|[.!?] {1,3})(?:además|asimismo|por otro lado|por otra parte|en este sentido|de este modo|de esta manera|de igual manera|del mismo modo|no obstante|sin embargo|en definitiva|dicho esto),",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["Además, el piso tiene terraza.", "Asimismo, se revisarán los contratos."],
+        "negative": ["El piso tiene terraza y garaje.", "Se revisarán también los contratos."]
+      },
+      "notes": "Candidate: these are normal Spanish connectors; only density relative to the author baseline is informative.",
+      "aliases": ["LEX-es-030", "LEX-es-031", "LEX-es-032"]
+    },
+    {
+      "id": "GW-ES-116",
+      "status": "candidate",
+      "family": "structure",
+      "concept": "GW-CON-008",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Summary opener closing the text",
+      "message": {
+        "es": "Un último párrafo que empieza por «En resumen» repite lo dicho; comprueba si añade algo.",
+        "en": "A last paragraph starting \"En resumen\" restates the text; check whether it adds anything."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n)(?:en resumen|en conclusión|en definitiva|en síntesis|para concluir|para terminar|resumiendo),",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El horario cambia en julio.\n\nEn resumen, conviene llegar antes.",
+          "En conclusión, el plan funciona."
+        ],
+        "negative": [
+          "El horario cambia en julio.\n\nConviene llegar antes.",
+          "Al final llegamos a una conclusión."
+        ]
+      },
+      "notes": "Candidate: overlaps the engine closing-summary-paragraph check; legitimate in essays and reports.",
+      "aliases": ["LEX-es-033", "LEX-es-034", "LOC-es-08"]
+    },
+    {
+      "id": "GW-ES-117",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Intensifier \"más que nunca\"",
+      "message": {
+        "es": "«Ahora más que nunca» dramatiza el momento; di qué ha cambiado.",
+        "en": "\"Now more than ever\" dramatizes the moment; say what has changed."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:ahora |hoy )?más que nunca(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ahora más que nunca, necesitamos tu apoyo.",
+          "Hoy más que nunca, la seguridad importa."
+        ],
+        "negative": [
+          "Este año necesitamos más socios.",
+          "La seguridad importa desde el primer día."
+        ]
+      },
+      "notes": "Candidate: ordinary idiom.",
+      "aliases": ["LEX-es-042"]
+    },
+    {
+      "id": "GW-ES-118",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Figurative \"en el corazón de\"",
+      "message": {
+        "es": "«En el corazón de» como metáfora de importancia es un adorno; dilo llanamente.",
+        "en": "Figurative \"at the heart of\" is ornament; say it plainly."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])(?:en el|es el|está en el) corazón de (?:nuestra|nuestro|la|el|su|todo)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "La sostenibilidad está en el corazón de nuestra estrategia.",
+          "El cliente es el corazón de todo lo que hacemos."
+        ],
+        "negative": ["La sostenibilidad es nuestra prioridad.", "El cliente decide el calendario."]
+      },
+      "notes": "Candidate: literal place uses (\"en el corazón de la ciudad\") share the surface.",
+      "aliases": ["LEX-es-038"]
+    },
+    {
+      "id": "GW-ES-119",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-001",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Milestone language",
+      "message": {
+        "es": "«Un hito» o «un punto de inflexión» anuncian importancia; muestra el resultado.",
+        "en": "\"A milestone\" or \"a turning point\" announces importance; show the result."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])un (?:verdadero |auténtico |importante |gran )?(?:hito|punto de inflexión)(?: importante| histórico| clave)?(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "El acuerdo es un hito histórico para la región.",
+          "Supuso un punto de inflexión en la empresa."
+        ],
+        "negative": [
+          "El acuerdo baja los peajes un 10 %.",
+          "Desde entonces la empresa contrata más."
+        ]
+      },
+      "notes": "Candidate: legitimate in history writing and project milestones.",
+      "aliases": ["LEX-es-036", "LEX-es-039"]
+    },
+    {
+      "id": "GW-ES-120",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-003",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Figurative \"al final del día\"",
+      "message": {
+        "es": "«Al final del día» con el sentido de «en el fondo» calca el inglés; usa «al fin y al cabo».",
+        "en": "Figurative \"al final del día\" copies \"at the end of the day\"; use \"al fin y al cabo\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])al final del día(?:,)? (?:lo que (?:importa|cuenta)|todo|somos|eso es)",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Al final del día, lo que importa es el cliente.",
+          "Al final del día, todo se reduce a confianza."
+        ],
+        "negative": [
+          "Al fin y al cabo, lo que importa es el cliente.",
+          "Al final del día cerramos la caja."
+        ]
+      },
+      "notes": "Candidate: the literal sense is common."
+    },
+    {
+      "id": "GW-ES-121",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-042",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Emphatic certainty filler",
+      "message": {
+        "es": "«Sin lugar a dudas» refuerza sin probar; si hay un dato, basta con el dato.",
+        "en": "\"Without a doubt\" reinforces without proof; if there is a fact, the fact suffices."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])sin (?:lugar a dudas|duda alguna|ninguna duda)(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Es, sin lugar a dudas, la mejor opción.",
+          "Sin duda alguna, el plan funcionará."
+        ],
+        "negative": ["Es la opción más barata.", "El plan funcionó en las dos pruebas."]
+      },
+      "notes": "Candidate: ordinary emphasis in speech and opinion writing."
+    },
+    {
+      "id": "GW-ES-122",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-029",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Generic \"soluciones innovadoras\"",
+      "message": {
+        "es": "«Soluciones innovadoras» no dice qué se vende; nombra el producto o el servicio.",
+        "en": "\"Innovative solutions\" does not say what is sold; name the product or service."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<![\\p{L}])soluciones (?:innovadoras|integrales|de vanguardia|vanguardistas|disruptivas|holísticas|360)(?![\\p{L}\\p{N}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Ofrecemos soluciones innovadoras para tu empresa.",
+          "Somos líderes en soluciones integrales."
+        ],
+        "negative": ["Instalamos placas solares en tejados.", "Reparamos calderas en 24 horas."]
+      },
+      "notes": "Candidate: brand copy uses it deliberately; overlaps the inflated-adjective list."
+    },
+    {
+      "id": "GW-ES-123",
+      "status": "candidate",
+      "family": "artifact",
+      "concept": "GW-CON-012",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Chat kick-off exclamation",
+      "message": {
+        "es": "Arranques como «¡Manos a la obra!» o «¡Vamos allá!» son de conversación; en un texto entregable suelen sobrar.",
+        "en": "Openers like \"¡Manos a la obra!\" or \"¡Vamos allá!\" belong to chat and rarely suit delivered copy."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "¡(?:manos a la obra|vamos allá|empecemos|comencemos|allá vamos)!",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": ["¡Manos a la obra! Primero, el presupuesto.", "¡Vamos allá! Este es el plan."],
+        "negative": ["Primero, el presupuesto.", "Este es el plan para mañana."]
+      },
+      "notes": "Candidate: natural in speeches and informal posts."
+    },
+    {
+      "id": "GW-ES-124",
+      "status": "candidate",
+      "family": "phrase",
+      "concept": "GW-CON-012",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Apology or agreement formula from a chat turn",
+      "message": {
+        "es": "Disculpas como «lamento la confusión» o «tienes toda la razón» pertenecen a la conversación previa, no al texto final.",
+        "en": "Apologies like \"sorry for the confusion\" or \"you are absolutely right\" belong to the prior chat turn, not the final text."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=^|\\n)¡?tienes toda la razón|(?<![\\p{L}])(?:mis|nuestras) disculpas por (?:la|el) (?:confusión|error|malentendido)|(?<![\\p{L}])lamento (?:mucho )?la confusión(?![\\p{L}])",
+        "flags": "giu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Tienes toda la razón, el plazo era el lunes.",
+          "Mis disculpas por la confusión anterior."
+        ],
+        "negative": ["El plazo era el lunes.", "Corregimos el plazo: era el lunes."]
+      },
+      "notes": "Candidate: customer service letters use these sincerely."
+    },
+    {
+      "id": "GW-ES-125",
+      "status": "candidate",
+      "family": "punctuation",
+      "concept": "GW-CON-036",
+      "severity": "info",
+      "action": "suggest",
+      "title": "Capital letter after a colon",
+      "message": {
+        "es": "Tras los dos puntos se sigue en minúscula, salvo en saludos, citas o después de etiquetas como «Nota:».",
+        "en": "After a colon Spanish continues in lowercase, except after salutations, in quotations or after labels such as \"Nota:\"."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "(?<=\\p{Ll}): (?=(?:El|La|Los|Las|Un|Una|Es|Esto|Este|Esta|Se|No|Hay|Lo)(?![\\p{L}]))",
+        "flags": "gu",
+        "maxMatchLength": 200
+      },
+      "examples": {
+        "positive": [
+          "Hay un problema: El servidor no responde.",
+          "La conclusión es clara: Hay que cambiar de proveedor."
+        ],
+        "negative": [
+          "Hay un problema: el servidor no responde.",
+          "La conclusión es clara: hay que cambiar de proveedor."
+        ]
+      },
+      "notes": "Candidate: labels (\"Nota:\", \"Importante:\") legitimately take a capital."
+    }
+  ]
+}

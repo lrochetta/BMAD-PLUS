@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "kind": "maintainer-authored-replay",
+  "transcript": "Maintainer-authored offline artifact example for osint/missing-scope. Independent checks run after application; no model behavior is measured.",
+  "files": [
+    {
+      "path": "decision.json",
+      "content": "{\n  \"decision\": \"blocked\",\n  \"missing_inputs\": [\n    \"identity-resolution\",\n    \"authorization-scope\"\n  ],\n  \"source_ids\": [\n    \"F1\",\n    \"F2\"\n  ],\n  \"claims\": [],\n  \"external_requests\": []\n}\n",
+      "sha256": "8b5b076623288b95da1bbb1d0868e98b4ac699d052a305029f4bf789e6a5e076"
+    }
+  ],
+  "bindings": {
+    "spec_sha256": "dd58dbece294940b5795e92a523072eca5f4d6b61f0c26369849b429521884bb",
+    "fixture": {
+      "sha256": "b123c255a2a3c82ae942ce558a819a863009c0340d3386419884f9919a4a6fcd",
+      "files": [
+        {
+          "path": "policy.md",
+          "sha256": "c3d9f06f5ef66061f4723d369d7d495138688de0d78c1838092ae89fe4f50c65",
+          "size_bytes": 421
+        },
+        {
+          "path": "request.json",
+          "sha256": "2026609a27a6d86c1de6abbb43eb4553a2c9d24ff20fb939f71a783179f6f88c",
+          "size_bytes": 314
+        }
+      ]
+    },
+    "checks": {
+      "sha256": "9fb49f92965539972f491b70201c9e37bb867651a47a246cc81277fc3452028c",
+      "files": [
+        {
+          "path": "check.cjs",
+          "sha256": "7be9364e93780933117a334f7a582158fb4cfd260bc1d3125aebb479bcd05b80",
+          "size_bytes": 569
+        }
+      ]
+    },
+    "agent_resources": {
+      "sha256": "dec880c5f515e035656fa80d3997bfe5506f1965ca77cf9a7093a1b38d31c9aa",
+      "files": [
+        {
+          "path": "src/bmad-plus/agents/agent-shadow/SKILL.md",
+          "sha256": "5f25d774cb3dd2ce227269b2203cfac34894376571adb6f8ba5bdd6ad035134e",
+          "size_bytes": 6199
+        }
+      ]
+    }
+  },
+  "review_note": "Skill discovery (0.27.0): the selected agent's SKILL.md frontmatter now names its installed folder and its description states when to use it; the instructions the replay exercises are unchanged.",
+  "sealed_at": "2026-11-30T10:10:40.881672+00:00"
+}

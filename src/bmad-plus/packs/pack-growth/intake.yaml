@@ -1,0 +1,86 @@
+schema_version: 1
+id: growth-brief
+pack: growth
+title: Growth Intelligence & Strategy brief
+language: user
+max_per_message: 3
+sections:
+  - id: scope
+    title: Target, workflow mode, and company stage
+    questions:
+      - id: workflow
+        ask: Which Growth workflow should we run (teardown, audit-page, landscape, offer-and-funnel, gtm-plan, council, or watch)?
+        kind: choice
+        choices: [teardown, audit-page, landscape, offer-and-funnel, gtm-plan, council, watch]
+        must_have: true
+        risk_if_unknown: Running the wrong workflow wastes recon calls or produces a strategy brief when a page CRO audit was needed.
+        feeds: [brief.md#workflow]
+      - id: target_domain
+        ask: What is the primary target domain, product URL, or company to analyze?
+        kind: text
+        must_have: true
+        risk_if_unknown: Without a concrete target domain or URL, recon, diffing, and competitive baselines cannot be anchored to observed evidence.
+        feeds: [brief.md#target]
+      - id: user_domain
+        ask: What is your own site or product domain (and core offer in one sentence)?
+        kind: text
+        must_have: true
+        risk_if_unknown: Recommendations, gap filtering, and cross-pack handoffs cannot be tailored to your actual product or domain.
+        feeds: [brief.md#user-site]
+      - id: stage
+        ask: What is your current growth stage?
+        kind: choice
+        choices: [pre-launch, early-revenue, scaling]
+        must_have: true
+        risk_if_unknown: A scaling-stage multi-channel playbook will overwhelm a pre-launch team, while pre-launch tactics stall a scaling company.
+        feeds: [brief.md#stage]
+      - id: team_capacity
+        ask: What weekly team capacity and runnable channels are available for execution?
+        kind: text
+        default: "Lean team (<= 10h/week; SEO, landing-page CRO, and founder-led outreach)"
+        after: [stage]
+        feeds: [brief.md#capacity]
+
+  - id: market
+    title: Competitors and target geographies
+    questions:
+      - id: competitor_domains
+        ask: Which 3 to 5 competitor domains should be compared (optional for single-page audits)?
+        kind: list
+        after: [workflow]
+        suggest: "List 3-5 direct or adjacent competitor domains (e.g., acme.com, rival.io)"
+        feeds: [brief.md#competitors]
+      - id: markets
+        ask: Which target markets and locales are in scope (e.g., fr-FR, en-US)?
+        kind: list
+        default: [fr-FR, en-US]
+        feeds: [brief.md#markets]
+
+  - id: governance
+    title: Connected data sources, budget cap, and Go-Inside consent
+    questions:
+      - id: tier1_sources
+        ask: Which Tier 1 owner-authenticated sources are connected (gsc, ga4, plausible, bing, or none)?
+        kind: list
+        default: [none]
+        feeds: [brief.md#tier1-sources]
+      - id: tier2_adapters
+        ask: Which Tier 2 paid competitive/AI-visibility adapters are authorized (openseo, dataforseo, ahrefs, semrush, ai-visibility, or none)?
+        kind: list
+        default: [none]
+        feeds: [brief.md#tier2-adapters]
+      - id: budget_cap_usd
+        ask: What is the maximum USD spend cap per run for Tier 2 adapter calls (default 5 USD)?
+        kind: number
+        min: 0
+        max: 500
+        default: 5
+        after: [tier2_adapters]
+        feeds: [brief.md#budget-cap]
+      - id: go_inside_consent
+        ask: If inspecting behind a trial signup or demo gate (Go-Inside), how is human consent handled?
+        kind: choice
+        choices: [not-needed, confirmed-real-identity, pending-human-approval]
+        must_have: true
+        risk_if_unknown: Attempting trial signups or demo bookings without explicit human consent and real user-domain identity violates pack-growth governance.
+        feeds: [brief.md#go-inside-gate]

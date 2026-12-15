@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.11.0",
+  "language": "*",
+  "rules": [
+    {
+      "id": "GW-COM-001",
+      "status": "active",
+      "family": "unicode",
+      "concept": "GW-CON-002",
+      "severity": "minor",
+      "action": "report",
+      "title": "Hidden format character",
+      "message": {
+        "en": "A character here is invisible; check whether the destination needs it."
+      },
+      "detector": {
+        "type": "codepoints",
+        "ranges": [
+          ["U+00A0", "U+00A0"],
+          ["U+200B", "U+200D"],
+          ["U+2060", "U+2064"],
+          ["U+FEFF", "U+FEFF"],
+          ["U+E0000", "U+E007F"]
+        ]
+      },
+      "examples": {
+        "positive": [
+          "Two\u200bwords share a hidden gap.",
+          "A tagged\udb40\udc41\udb40\udc42 word."
+        ],
+        "negative": ["Prix\u00a0: 12\u202f€ la place.", "Une équipe 👩\u200d💻 au travail."]
+      }
+    },
+    {
+      "id": "GW-COM-002",
+      "status": "active",
+      "family": "placeholder",
+      "concept": null,
+      "severity": "major",
+      "action": "verify",
+      "title": "Unfilled template slot",
+      "message": {
+        "en": "This bracketed slot looks like a template field that was never filled in."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "\\[(?:insert|add|your|insérer|ajouter|votre)[ \\p{L}]{0,40}\\]",
+        "flags": "giu",
+        "maxMatchLength": 60
+      },
+      "examples": {
+        "positive": [
+          "Dear [Insert name], thanks for your order.",
+          "Bonjour [votre prénom], merci."
+        ],
+        "negative": ["See [1] for details.", "The array [a, b] is sorted."]
+      }
+    },
+    {
+      "id": "GW-COM-003",
+      "status": "active",
+      "family": "formatting",
+      "concept": null,
+      "severity": "info",
+      "action": "suggest",
+      "title": "Pictograph in a heading",
+      "message": {
+        "en": "A pictograph decorates this heading."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "emoji-heading"
+      },
+      "examples": {
+        "positive": [
+          "## 🚀 Getting started\n\nInstall the tool first.",
+          "# Notes ✨\n\nA short page."
+        ],
+        "negative": [
+          "## Getting started\n\nThe rocket 🚀 appears in this sentence only.",
+          "# Release notes © 2026\n\nA plain heading."
+        ]
+      }
+    },
+    {
+      "id": "GW-COM-004",
+      "status": "active",
+      "family": "punctuation",
+      "concept": null,
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Dense em dashes",
+      "message": {
+        "en": "Em dashes come thick here; some asides may read better as commas or full stops."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "em-dash-density"
+      },
+      "examples": {
+        "positive": [
+          "The plan — as drafted — leaves gaps — and the budget — stays open.",
+          "Le budget — déjà serré — ne couvre pas tout — loin de là."
+        ],
+        "negative": [
+          "The plan, as drafted, leaves gaps — the budget is fine.",
+          "— Tu viens ? demanda-t-elle.\n— Oui, j’arrive.\n— Alors dépêche-toi."
+        ]
+      }
+    },
+    {
+      "id": "GW-COM-005",
+      "status": "candidate",
+      "family": "formatting",
+      "concept": null,
+      "severity": "info",
+      "action": "suggest",
+      "title": "Two-part heading with a colon",
+      "message": {
+        "en": "This heading is split in two by a colon."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "heading-colon-title"
+      },
+      "examples": {
+        "positive": [
+          "## Pricing: what changes in May\n\nText.",
+          "# Onboarding: a field guide\n\nText."
+        ],
+        "negative": [
+          "## Pricing\n\nThe meeting starts at 10:30.",
+          "# Version 2.1\n\nNotes: see below."
+        ]
+      }
+    },
+    {
+      "id": "GW-COM-006",
+      "status": "deprecated",
+      "family": "placeholder",
+      "concept": null,
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Filler Latin",
+      "message": {
+        "en": "Filler text remains."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["lorem ipsum"]
+      },
+      "examples": {
+        "positive": [],
+        "negative": []
+      },
+      "replacedBy": "GW-COM-002"
+    },
+    {
+      "id": "GW-COM-007",
+      "status": "active",
+      "family": "formatting",
+      "concept": null,
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Bold lead on every bullet",
+      "message": {
+        "en": "Every bullet opens with a bold label; vary the list or turn it into prose."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "bullet-bold-lead"
+      },
+      "examples": {
+        "positive": [
+          "- **Speed:** builds finish sooner.\n- **Cost:** fewer machines.\n- **Safety:** no secrets on disk.",
+          "1. **Accès** : un seul compte.\n2. **Coût** : une machine de moins.\n3. **Suivi** : un journal par jour."
+        ],
+        "negative": [
+          "- Speed: builds finish sooner.\n- Cost: fewer machines.\n- Safety: no secrets on disk.",
+          "- **Speed:** builds finish sooner.\n- Cost goes down.\n- Nothing is stored."
+        ]
+      }
+    },
+    {
+      "id": "GW-COM-008",
+      "status": "candidate",
+      "family": "rhetoric",
+      "concept": null,
+      "severity": "info",
+      "action": "suggest",
+      "title": "Habitual triads",
+      "message": {
+        "en": "Lists of exactly three keep coming back."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "rule-of-three-list",
+        "params": {
+          "minOccurrences": 2,
+          "minShare": 0.3
+        }
+      },
+      "examples": {
+        "positive": [
+          "We value speed, clarity and care. Our team is small, focused and patient. Every release is tested, reviewed and signed.",
+          "Le service est rapide, clair et fiable. Notre équipe reste petite, stable et attentive."
+        ],
+        "negative": [
+          "We value speed and care. The release ships on Monday.",
+          "Bring bread, cheese, olives, wine and water to the picnic. It starts at noon."
+        ]
+      }
+    },
+    {
+      "id": "GW-COM-009",
+      "status": "active",
+      "family": "repetition",
+      "concept": null,
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Same sentence opener",
+      "message": {
+        "en": "Several sentences in a row open with the same word."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "repeated-opener"
+      },
+      "examples": {
+        "positive": [
+          "We met at nine. We agreed on the plan. We left at ten.",
+          "This tool is fast. This tool is cheap. This tool is safe."
+        ],
+        "negative": [
+          "We met at nine. The plan was agreed. We left at ten.",
+          "We met at nine. We agreed.\n\n## Next\n\nWe left at ten."
+        ]
+      }
+    },
+    {
+      "id": "GW-COM-010",
+      "status": "active",
+      "family": "typography",
+      "concept": null,
+      "severity": "info",
+      "action": "suggest",
+      "title": "Capitalised heading words",
+      "message": {
+        "en": "Most words in this heading are capitalised."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "title-case-heading"
+      },
+      "examples": {
+        "positive": [
+          "## How To Build Better Release Pipelines\n\nText.",
+          "# Comment Optimiser Votre Stratégie Marketing\n\nTexte."
+        ],
+        "negative": [
+          "## How to build better release pipelines\n\nText.",
+          "## Deploying to AWS with Docker\n\nText."
+        ]
+      }
+    },
+    {
+      "id": "GW-COM-011",
+      "status": "active",
+      "family": "rhetoric",
+      "concept": null,
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Closing recap",
+      "message": {
+        "en": "The last paragraph opens as a recap of what came before."
+      },
+      "detector": {
+        "type": "structure",
+        "check": "closing-summary-paragraph"
+      },
+      "examples": {
+        "positive": [
+          "First point.\n\nSecond point.\n\nIn conclusion, both points hold.",
+          "Premier point.\n\nDeuxième point.\n\nEn résumé, tout tient."
+        ],
+        "negative": [
+          "First point.\n\nSecond point.\n\nThe release ships on Monday.",
+          "In conclusion, this note is short."
+        ]
+      }
+    },
+    {
+      "id": "GW-COM-012",
+      "status": "active",
+      "family": "artifact",
+      "concept": null,
+      "severity": "major",
+      "action": "report",
+      "title": "Chat control token",
+      "message": {
+        "en": "A chat control token was left in the text."
+      },
+      "detector": {
+        "type": "regex",
+        "pattern": "<\\|[a-z_]{2,20}\\|>",
+        "flags": "gu",
+        "maxMatchLength": 30
+      },
+      "examples": {
+        "positive": ["Done.<|end_turn|>", "<|system|> Text follows."],
+        "negative": ["A | B | C table.", "Use <b>bold</b> sparingly."]
+      }
+    }
+  ]
+}

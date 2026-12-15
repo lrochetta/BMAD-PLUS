@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bmad-plus/ghostwriter/style-baseline/1",
+  "title": "Ghostwriter style baseline",
+  "description": "Computed by buildBaseline from approved samples of one author. It stores aggregate measures and sample hashes, never sample text. Do not edit it by hand: rebuild it from the samples.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "kind",
+    "toolVersion",
+    "language",
+    "segmenter",
+    "icu",
+    "status",
+    "minimums",
+    "samples",
+    "totalWords",
+    "metrics",
+    "functionWords"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "kind": {
+      "const": "ghostwriter-style-baseline"
+    },
+    "toolVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language": {
+      "enum": ["en", "fr", "es", "pt-BR"]
+    },
+    "segmenter": {
+      "enum": ["intl", "fallback", null]
+    },
+    "icu": {
+      "type": ["string", "null"]
+    },
+    "status": {
+      "enum": ["ok", "insufficient-data"]
+    },
+    "minimums": {
+      "type": "object",
+      "required": ["samples", "totalWords", "comparedWords"],
+      "additionalProperties": false,
+      "properties": {
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "totalWords": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "comparedWords": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "samples": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "required": ["sha256", "words"],
+        "additionalProperties": false,
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "words": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "totalWords": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "metrics": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "sentenceLength.mean",
+          "sentenceLength.cv",
+          "paragraphLength.cv",
+          "mattr.value",
+          "mtld.value",
+          "punctuation.per1000.comma",
+          "punctuation.per1000.semicolon",
+          "punctuation.per1000.colon",
+          "punctuation.per1000.period",
+          "punctuation.per1000.question",
+          "punctuation.per1000.exclamation",
+          "punctuation.per1000.ellipsis",
+          "punctuation.per1000.dash",
+          "punctuation.per1000.parenthesis",
+          "punctuation.per1000.quote",
+          "punctuation.entropy",
+          "openers.repeatedShare",
+          "ngrams.per1000",
+          "functionWords.rate"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/metric"
+      }
+    },
+    "functionWords": {
+      "type": "object",
+      "required": ["status", "listVersion", "words", "deltaBand", "leaveOneOut"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": ["ok", "insufficient-data"]
+        },
+        "listVersion": {
+          "type": "string"
+        },
+        "words": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "required": ["word", "mean", "sd"],
+            "additionalProperties": false,
+            "properties": {
+              "word": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mean": {
+                "type": "number",
+                "minimum": 0
+              },
+              "sd": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "deltaBand": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "leaveOneOut": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "metric": {
+      "type": "object",
+      "required": ["status", "n"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": ["ok", "insufficient-data"]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean": {
+          "type": "number"
+        },
+        "sd": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "required": ["mean", "sd"]
+      }
+    }
+  }
+}

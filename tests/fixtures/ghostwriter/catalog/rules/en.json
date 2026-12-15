@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026.11.0",
+  "language": "en",
+  "rules": [
+    {
+      "id": "GW-EN-001",
+      "status": "active",
+      "family": "lexicon",
+      "concept": "GW-CON-001",
+      "severity": "minor",
+      "action": "suggest",
+      "title": "Test adjective",
+      "message": {
+        "en": "Engine test word."
+      },
+      "detector": {
+        "type": "terms",
+        "terms": ["seamless", "seamlessly"]
+      },
+      "examples": {
+        "positive": ["A seamless upgrade.", "It works seamlessly."],
+        "negative": ["A smooth upgrade.", "The seams are visible."]
+      }
+    }
+  ]
+}

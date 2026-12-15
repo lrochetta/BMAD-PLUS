@@ -1,0 +1,13 @@
+# The end-to-end trial of a release score (evals/release-score/README.md).
+# One natural request, write tools allowed, in a fresh copy of evals/activation/fixture
+# with the measured build installed. It passes when the session ends normally, opens
+# one of the expected skills before its first write, and leaves a file matching every
+# expect_files pattern (paths relative to the project, fnmatch rules).
+# Change the request only on purpose: a new one starts a new comparison series.
+id: three-looks-fr
+prompt: "Avant qu'on refasse le site, propose-moi trois ambiances visuelles bien différentes pour cette page d'accueil, que je puisse choisir."
+model: sonnet
+max_turns: 60
+expect_skills: [design-moodboard]
+expect_files:
+  - ".atelier/moodboard/*.html"

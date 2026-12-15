@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bmad-plus.rochetta.fr/schemas/teach/adapter-mcp.schema.json",
+  "title": "BMAD+ Teach Desktop MCP Adapter Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "transport", "forbidden_tools", "tools"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "transport": { "type": "string", "const": "stdio" },
+    "forbidden_tools": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "privilege", "description", "inputSchema"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "teach.session.start",
+              "teach.session.stop",
+              "teach.list_targets",
+              "teach.observe",
+              "teach.act",
+              "teach.verify_state"
+            ]
+          },
+          "privilege": { "type": "string", "enum": ["read", "teach", "act"] },
+          "description": { "type": "string" },
+          "inputSchema": { "type": "object" }
+        }
+      }
+    }
+  },
+  "x-tools-spec": [
+    {
+      "name": "teach.session.start",
+      "privilege": "teach",
+      "description": "Start a consented, window-scoped observation session.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["target_app_id", "allowed_processes"],
+        "properties": {
+          "target_app_id": { "type": "string" },
+          "allowed_processes": { "type": "array", "items": { "type": "string" } },
+          "synthetic_only": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    {
+      "name": "teach.session.stop",
+      "privilege": "teach",
+      "description": "Stop an active observation session immediately.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id"],
+        "properties": {
+          "session_id": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "teach.list_targets",
+      "privilege": "read",
+      "description": "List visible permitted desktop windows and control targets.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session_id": { "type": "string" },
+          "process_filter": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "teach.observe",
+      "privilege": "read",
+      "description": "Observe the redacted UI accessibility tree of a permitted window.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id", "window_id"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "window_id": { "type": "string" },
+          "max_depth": { "type": "integer", "minimum": 1, "maximum": 16 }
+        }
+      }
+    },
+    {
+      "name": "teach.act",
+      "privilege": "act",
+      "description": "Execute a single policy-checked UI action when --allow-act and a valid approval digest are supplied.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id", "window_id", "action", "target"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "window_id": { "type": "string" },
+          "action": { "type": "string", "enum": ["locate", "fill", "invoke"] },
+          "target": { "type": "object" },
+          "value": { "type": "string" },
+          "approval_digest": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "teach.verify_state",
+      "privilege": "read",
+      "description": "Verify postconditions on a permitted window without mutating state.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["session_id", "window_id", "expect"],
+        "properties": {
+          "session_id": { "type": "string" },
+          "window_id": { "type": "string" },
+          "expect": { "type": "object" }
+        }
+      }
+    }
+  ]
+}
